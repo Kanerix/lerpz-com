@@ -10,6 +10,37 @@
 //! [`PortkeyConfig`] routes [`async-openai`](async_openai) requests through
 //! Portkey. The optional `rig` feature also provides [`build_client`], which
 //! builds a [`rig-core`](rig_core) client pointed at the gateway.
+//!
+//! Set `PORTKEY_BASE_URL` and `PORTKEY_API_KEY`, and use a model reference
+//! whose `@provider` slug matches a saved Portkey integration:
+//!
+//! ```no_run
+//! use async_openai::Client;
+//! use lerpz_ai::{
+//!     generation::{ChatGeneration, ChatMessage, ChatRequest, Family},
+//!     portkey::PortkeyConfig,
+//! };
+//! use secrecy::SecretString;
+//! use tokio_stream::StreamExt as _;
+//!
+//! # async fn example() -> Result<(), Box<dyn std::error::Error>> {
+//! let client = Client::with_config(PortkeyConfig::new(
+//!     std::env::var("PORTKEY_BASE_URL")?,
+//!     SecretString::from(std::env::var("PORTKEY_API_KEY")?),
+//! ));
+//! let request = ChatRequest {
+//!     model: "@openai/gpt-4o".to_string(),
+//!     messages: vec![ChatMessage::User("Hello".to_string())],
+//!     reasoning: None,
+//!     user: None,
+//! };
+//! let mut events = Family::Default.generate_chat(&client, request).await?;
+//! while let Some(event) = events.next().await {
+//!     println!("{:?}", event?);
+//! }
+//! # Ok(())
+//! # }
+//! ```
 
 mod chat;
 mod config;

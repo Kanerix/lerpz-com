@@ -1,7 +1,5 @@
 use std::future::Future;
 
-use async_openai::{Client, config::Config};
-
 use super::{UpstreamError, VideoStream};
 
 /// Routing details for Google's Vertex AI, used for Veo via Portkey.
@@ -82,13 +80,13 @@ impl VideoJob {
 
 /// Starts long-running video generation through a provider.
 pub trait VideoGeneration {
-    /// The configuration used by this provider's `async-openai` client.
-    type Config: Config;
+    /// The client used to send requests to this provider.
+    type Client;
 
     /// Creates a job for `request`. Call [`VideoJob::poll`] to await its result.
     fn generate_video(
         &self,
-        client: &Client<Self::Config>,
+        client: &Self::Client,
         request: VideoRequest,
     ) -> impl Future<Output = Result<VideoJob, UpstreamError>> + Send;
 }

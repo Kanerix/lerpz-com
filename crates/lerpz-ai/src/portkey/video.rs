@@ -22,11 +22,11 @@ const MAX_POLL_ATTEMPTS: usize = 90;
 const VIDEO_FORMAT: &str = "mp4";
 
 impl VideoGeneration for Family {
-    type Config = PortkeyConfig;
+    type Client = Client<PortkeyConfig>;
 
     async fn generate_video(
         &self,
-        client: &Client<Self::Config>,
+        client: &Self::Client,
         request: VideoRequest,
     ) -> Result<VideoJob, UpstreamError> {
         let (aspect_ratio, width, height) = resolve_aspect_ratio(request.aspect_ratio.as_deref());

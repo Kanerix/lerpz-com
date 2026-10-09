@@ -1,7 +1,5 @@
 use std::future::Future;
 
-use async_openai::{Client, config::Config};
-
 use super::{ChatStream, UpstreamError};
 
 /// A text message in a chat completion.
@@ -16,7 +14,7 @@ pub enum ChatMessage {
 /// Parameters for a streamed chat completion.
 #[derive(Debug, Clone)]
 pub struct ChatRequest {
-    /// Model (deployment name) to route the request to.
+    /// Model identifier in the provider's format.
     pub model: String,
     /// Conversation messages in order, including the latest user message.
     pub messages: Vec<ChatMessage>,
@@ -39,15 +37,15 @@ pub enum ChatEvent {
 
 /// Streams chat completions through a provider.
 pub trait ChatGeneration {
-    /// The configuration used by this provider's `async-openai` client.
-    type Config: Config;
+    /// The client used to send requests to this provider.
+    type Client;
 
     /// Starts streaming a chat completion for `request`.
     ///
     /// Start-up and stream failures are reported as classified upstream errors.
     fn generate_chat(
         &self,
-        client: &Client<Self::Config>,
+        client: &Self::Client,
         request: ChatRequest,
     ) -> impl Future<Output = Result<ChatStream, UpstreamError>> + Send;
 }

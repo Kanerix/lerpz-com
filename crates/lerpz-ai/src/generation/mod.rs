@@ -1,8 +1,8 @@
 //! Shared generation requests, events and provider traits.
 //!
-//! Each provider implements [`ChatGeneration`], [`ImageGeneration`] and
-//! [`VideoGeneration`] to turn requests into event streams. Persisting results
-//! and formatting them for transport is left to the caller.
+//! Providers implement the generation traits they support to turn requests
+//! into event streams or jobs. Persisting results and formatting them for
+//! transport is left to the caller.
 
 use std::pin::Pin;
 

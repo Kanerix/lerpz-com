@@ -6,6 +6,7 @@ version.workspace = true
 [features]
 # Provides the `portkey` module with helpers for the Portkey AI gateway.
 portkey = [
+    "dep:async-openai",
     "dep:secrecy",
     "dep:async-stream",
     "dep:base64",
@@ -17,6 +18,8 @@ portkey = [
     "dep:serde",
     "serde/derive",
 ]
+# Provides streamed chat generation through the LiteLLM SDK.
+litellm = ["dep:litellm-rust", "dep:async-stream"]
 # Provides `portkey::build_client`, a `rig-core` client pointed at the Portkey gateway.
 rig = ["portkey", "dep:rig-core"]
 
@@ -24,7 +27,8 @@ rig = ["portkey", "dep:rig-core"]
 thiserror = { workspace = true }
 serde = { workspace = true, optional = true }
 serde_json = { workspace = true }
-async-openai = { workspace = true, features = ["byot", "chat-completion", "image"] }
+async-openai = { workspace = true, optional = true, features = ["byot", "chat-completion", "image"] }
+litellm-rust = { workspace = true, optional = true }
 rig-core = { workspace = true, optional = true }
 http = { workspace = true, optional = true }
 secrecy = { workspace = true, optional = true }

@@ -80,11 +80,11 @@ struct ContentBlockDelta {
 type ChunkStream = Pin<Box<dyn Stream<Item = Result<StreamChunk, OpenAIError>> + Send>>;
 
 impl ChatGeneration for Family {
-    type Config = PortkeyConfig;
+    type Client = Client<PortkeyConfig>;
 
     async fn generate_chat(
         &self,
-        client: &Client<Self::Config>,
+        client: &Self::Client,
         request: ChatRequest,
     ) -> Result<ChatStream, UpstreamError> {
         let request = create_request(request)?;

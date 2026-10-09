@@ -1,7 +1,5 @@
 use std::future::Future;
 
-use async_openai::{Client, config::Config};
-
 use super::{ImageStream, UpstreamError};
 
 /// Parameters for an image generation request.
@@ -38,15 +36,15 @@ pub enum ImageEvent {
 
 /// Streams image generation through a provider.
 pub trait ImageGeneration {
-    /// The configuration used by this provider's `async-openai` client.
-    type Config: Config;
+    /// The client used to send requests to this provider.
+    type Client;
 
     /// Starts streaming image generation for `request`.
     ///
     /// An error here means the request could not be started at all.
     fn generate_image(
         &self,
-        client: &Client<Self::Config>,
+        client: &Self::Client,
         request: ImageRequest,
     ) -> impl Future<Output = Result<ImageStream, UpstreamError>> + Send;
 }

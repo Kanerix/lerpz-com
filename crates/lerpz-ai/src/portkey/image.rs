@@ -26,11 +26,11 @@ use crate::{
 const PARTIAL_IMAGES: u8 = 3;
 
 impl ImageGeneration for Family {
-    type Config = PortkeyConfig;
+    type Client = Client<PortkeyConfig>;
 
     async fn generate_image(
         &self,
-        client: &Client<Self::Config>,
+        client: &Self::Client,
         request: ImageRequest,
     ) -> Result<ImageStream, UpstreamError> {
         let request = create_request(request)?;
