@@ -9,7 +9,9 @@ use axum::{
 use base64::{Engine as _, engine::general_purpose::STANDARD as BASE64};
 use chrono::Utc;
 use image::ImageReader;
-use lerpz_ai::generation::{Family, ImageEvent, ImageGeneration, ImageRequest as ImageGenRequest};
+use lerpz_ai::gateway::{
+    ImageEvent, ImageGeneration, ImageRequest as ImageGenRequest, litellm::Provider,
+};
 use lerpz_axum::{
     middleware::azure::AzureAccessToken,
     problem::{HandlerResult, Problem, ProblemSchema},
@@ -69,7 +71,7 @@ pub struct ImageRequest {
             status = OK,
             description = "SSE stream of image generation events.\n\n\
                 Events:\n\
-                - `partial_image`: `{ b64, format }` partial render\n\
+                - `partial_image`: `{ b64, format }` partial render, when supported\n\
                 - `completed_image`: `{ b64, format }` final image\n\
                 - `saved`: `{ id }` persisted metadata\n\
                 - `error`: problem document describing the failure",
@@ -115,14 +117,6 @@ pub async fn handler(
         .unwrap_or(&CONFIG.DEFAULT_IMAGE_MODEL)
         .to_string();
 
-    let model_family = sqlx::query_scalar!(
-        "SELECT family FROM models WHERE deployment_name = $1 LIMIT 1",
-        &model_name,
-    )
-    .fetch_optional(&database)
-    .await?;
-    let family = Family::from_name(model_family.as_deref());
-
     let request = ImageGenRequest {
         prompt: body.prompt.clone(),
         model: model_name.clone(),
@@ -130,7 +124,7 @@ pub async fn handler(
         user: token.upn.clone(),
     };
 
-    let mut stream = family
+    let mut stream = Provider
         .generate_image(openai.as_ref(), request)
         .await
         .map_err(|err| {

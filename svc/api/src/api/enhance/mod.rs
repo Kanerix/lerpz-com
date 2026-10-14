@@ -79,7 +79,7 @@ async fn enhance_prompt(
     }
 
     let request = request_builder.build()?;
-    let response = openai.chat().create(request).await?;
+    let response = openai.openai().chat().create(request).await?;
 
     let enhanced = response
         .choices

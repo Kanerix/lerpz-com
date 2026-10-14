@@ -6,7 +6,7 @@ use axum::{
     extract::{Path, State},
     response::{Sse, sse::Event},
 };
-use lerpz_ai::generation::{ChatMessage, ChatRequest as GenerationChatRequest};
+use lerpz_ai::gateway::{ChatMessage, ChatRequest as GenerationChatRequest};
 use lerpz_axum::{
     middleware::azure::AzureAccessToken,
     problem::{HandlerResult, Problem, ProblemSchema},
@@ -134,6 +134,9 @@ pub async fn handler(
         }
     };
 
+    // Only the conversation's most recent user message can be edited. `id` is a
+    // uuidv7, so it is monotonic with insertion order: we use it both to locate
+    // that message and as the boundary for discarding everything after it.
     let latest_user_id = sqlx::query_scalar!(
         "SELECT id FROM messages
         WHERE conversation_id = $1 AND role = 'user'
@@ -156,6 +159,9 @@ pub async fn handler(
         }
     };
 
+    // Replace the message content and drop the stale reply(ies) that followed it
+    // in a single transaction, so an interrupted edit can't leave the
+    // conversation half-updated.
     tracing::trace!(%conv_id, %latest_user_id, "editing latest message");
     let mut tx = database.begin().await?;
     sqlx::query!(

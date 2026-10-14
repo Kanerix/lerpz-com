@@ -9,7 +9,7 @@
 use std::convert::Infallible;
 
 use axum::{http::StatusCode, response::sse::Event};
-use lerpz_ai::generation::{ChatEvent, ChatGeneration, ChatRequest, ChatStream, Family};
+use lerpz_ai::gateway::{ChatEvent, ChatGeneration, ChatRequest, ChatStream, litellm::Provider};
 use lerpz_axum::problem::{HandlerResult, Problem};
 use tokio_stream::{Stream, StreamExt as _};
 use uuid::Uuid;
@@ -35,8 +35,7 @@ pub(super) async fn start_completion_sse(
     database: DatabasePool,
     model_family: Option<String>,
 ) -> HandlerResult<impl Stream<Item = Result<Event, Infallible>>> {
-    let family = Family::from_name(model_family.as_deref());
-    let stream = family.generate_chat(openai.as_ref(), request).await?;
+    let stream = Provider.generate_chat(openai.as_ref(), request).await?;
 
     Ok(completion_sse(stream, conv_id, database, model_family))
 }

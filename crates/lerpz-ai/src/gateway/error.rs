@@ -113,6 +113,16 @@ pub fn classify_error(raw: &str) -> UpstreamError {
     UpstreamError::new_provider("The provider returned an unexpected error.")
 }
 
+#[cfg(feature = "litellm")]
+pub(crate) fn classify_openai_error(error: async_openai::error::OpenAIError) -> UpstreamError {
+    match error {
+        async_openai::error::OpenAIError::ApiError(error) => {
+            classify_error(&serde_json::json!({"error": error}).to_string())
+        }
+        other => classify_error(&other.to_string()),
+    }
+}
+
 /// Decides whether a parsed error payload was caused by the user's input.
 ///
 /// We treat an error as user-caused when the provider's error `type` names the
@@ -173,6 +183,20 @@ fn extract_between<'a>(haystack: &'a str, open: &str, close: &str) -> Option<&'a
 
 #[cfg(test)]
 mod tests {
+    #[cfg(feature = "litellm")]
+    #[test]
+    fn preserves_structured_openai_moderation_errors() {
+        let error = async_openai::error::OpenAIError::ApiError(
+            serde_json::from_value(serde_json::json!({
+                "message": "Blocked.", "code": "content_policy_violation",
+            }))
+            .expect("valid SDK error"),
+        );
+        let upstream = super::classify_openai_error(error);
+        assert!(upstream.is_user());
+        assert_eq!(upstream.message, "Blocked.");
+    }
+
     use super::{ErrorKind, classify_error, humanize_error};
 
     #[test]

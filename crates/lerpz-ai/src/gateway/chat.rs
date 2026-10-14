@@ -1,6 +1,12 @@
 use std::future::Future;
+use std::pin::Pin;
 
-use super::{ChatStream, UpstreamError};
+use tokio_stream::Stream;
+
+use super::UpstreamError;
+
+/// A boxed stream of chat completion events.
+pub type ChatStream = Pin<Box<dyn Stream<Item = Result<ChatEvent, UpstreamError>> + Send>>;
 
 /// A text message in a chat completion.
 #[derive(Debug, Clone)]

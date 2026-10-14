@@ -120,14 +120,19 @@ async fn analyze_bytes(
     let request = request_builder.build()?;
 
     tracing::trace!("requesting image analysis from model");
-    let response = openai.chat().create(request).await.map_err(|err| {
-        Problem::new(
-            StatusCode::INTERNAL_SERVER_ERROR,
-            "Analysis failed",
-            "The analysis request to the model failed.",
-        )
-        .with_error(err)
-    })?;
+    let response = openai
+        .openai()
+        .chat()
+        .create(request)
+        .await
+        .map_err(|err| {
+            Problem::new(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "Analysis failed",
+                "The analysis request to the model failed.",
+            )
+            .with_error(err)
+        })?;
 
     let content = response
         .choices

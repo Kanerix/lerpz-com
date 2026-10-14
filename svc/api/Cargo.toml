@@ -10,7 +10,7 @@ authors.workspace = true
 # Internal
 lerpz-axum = { workspace = true, features = ["azure", "oapi", "sse"] }
 lerpz-metadata = { workspace = true, features = ["postgres"] }
-lerpz-ai = { workspace = true, features = ["portkey"] }
+lerpz-ai = { workspace = true, features = ["litellm"] }
 lerpz-utils = { workspace = true }
 # Services
 aws-sdk-s3 = { workspace = true }
@@ -25,6 +25,7 @@ sqlx = { workspace = true, features = [
     "runtime-tokio-native-tls",
     "uuid",
 ] }
+
 # Axum, Tokio and Tower
 axum = { workspace = true, features = [
     "macros",

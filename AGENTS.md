@@ -48,8 +48,6 @@ descriptions and anything else written for a human to read.
   is Y", lists of three adjectives, and headings or bold text sprinkled through
   a few short paragraphs.
 - Use British spelling, as the rest of the repository does.
-- Do not overstate. If something was not tested or verified, write that instead
-  of claiming it works.
 
 ## Git conventions
 

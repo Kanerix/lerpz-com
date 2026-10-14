@@ -4,40 +4,46 @@ edition = "2024"
 version.workspace = true
 
 [features]
-# Provides the `portkey` module with helpers for the Portkey AI gateway.
-portkey = [
+default = []
+# Provides shared gateway contracts without a gateway implementation.
+gateway = ["dep:thiserror", "dep:serde_json", "dep:tokio-stream", "dep:tracing"]
+# Provides the `gateway::litellm` implementation.
+litellm = [
+    "gateway",
+    "dep:litellm-rust",
     "dep:async-openai",
-    "dep:secrecy",
+    "async-openai/video",
     "dep:async-stream",
+    "dep:secrecy",
     "dep:base64",
-    "dep:http",
-    "dep:reqwest",
-    "reqwest/json",
-    "dep:tokio",
-    "tokio/time",
+    "dep:image",
     "dep:serde",
     "serde/derive",
+    "dep:reqwest",
+    "reqwest/multipart",
+    "dep:tokio",
+    "tokio/time",
 ]
-# Provides streamed chat generation through the LiteLLM SDK.
-litellm = ["dep:litellm-rust", "dep:async-stream"]
-# Provides `portkey::build_client`, a `rig-core` client pointed at the Portkey gateway.
-rig = ["portkey", "dep:rig-core"]
+# Adds `build_client` for the LiteLLM `rig-core` integration.
+rig = ["litellm", "dep:rig-core"]
 
 [dependencies]
-thiserror = { workspace = true }
+thiserror = { workspace = true, optional = true }
 serde = { workspace = true, optional = true }
-serde_json = { workspace = true }
-async-openai = { workspace = true, optional = true, features = ["byot", "chat-completion", "image"] }
+serde_json = { workspace = true, optional = true }
+async-openai = { workspace = true, optional = true, features = ["byot", "chat-completion"] }
 litellm-rust = { workspace = true, optional = true }
 rig-core = { workspace = true, optional = true }
-http = { workspace = true, optional = true }
+
 secrecy = { workspace = true, optional = true }
 reqwest = { workspace = true, optional = true }
 tokio = { workspace = true, optional = true }
-tokio-stream = { workspace = true }
+tokio-stream = { workspace = true, optional = true }
 async-stream = { workspace = true, optional = true }
 base64 = { workspace = true, optional = true }
-tracing = { workspace = true }
+image = { workspace = true, optional = true, default-features = false, features = ["jpeg", "png", "webp"] }
+tracing = { workspace = true, optional = true }
+
 
 [lints]
 workspace = true

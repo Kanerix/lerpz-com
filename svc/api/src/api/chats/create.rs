@@ -5,7 +5,7 @@ use axum::{
     extract::State,
     response::{Sse, sse::Event},
 };
-use lerpz_ai::generation::{ChatMessage, ChatRequest as GenerationChatRequest};
+use lerpz_ai::gateway::{ChatMessage, ChatRequest as GenerationChatRequest};
 use lerpz_axum::{
     middleware::azure::AzureAccessToken,
     problem::{HandlerResult, ProblemSchema},

@@ -1,6 +1,12 @@
 use std::future::Future;
+use std::pin::Pin;
 
-use super::{ImageStream, UpstreamError};
+use tokio_stream::Stream;
+
+use super::UpstreamError;
+
+/// A boxed stream of image generation events.
+pub type ImageStream = Pin<Box<dyn Stream<Item = Result<ImageEvent, UpstreamError>> + Send>>;
 
 /// Parameters for an image generation request.
 #[derive(Debug, Clone)]

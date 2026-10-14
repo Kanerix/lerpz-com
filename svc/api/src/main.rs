@@ -6,19 +6,18 @@ use crate::state::AppState;
 use std::sync::Arc;
 use std::time::Duration;
 
-use async_openai::Client;
 use aws_sdk_s3::config::{BehaviorVersion, Credentials, Region};
 use axum::http::Method;
 use axum::response::{Html, IntoResponse, Redirect};
 use axum::{Json, routing::get};
-use lerpz_ai::portkey::PortkeyConfig;
+use lerpz_ai::gateway::litellm::{Client, LiteLLMConfig};
 use lerpz_axum::middleware::azure::AzureConfig;
 use lerpz_axum::middleware::instance::CaptureInstanceLayer;
 use lerpz_axum::oapi::EntraAuth;
 use lerpz_axum::shutdown_signal;
 use redis::aio::ConnectionManager;
 use scalar_api_reference::scalar_html;
-use secrecy::{ExposeSecret, SecretString};
+use secrecy::ExposeSecret;
 use serde_json::json;
 use sqlx::postgres::PgPoolOptions;
 use tower_http::cors::{Any, CorsLayer};
@@ -66,11 +65,10 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     )
     .await?;
 
-    let portkey_config = PortkeyConfig::new(
-        CONFIG.PORTKEY_BASE_URL.to_string(),
-        SecretString::from(CONFIG.PORTKEY_API_KEY.clone()),
-    );
-    let openai = Arc::new(Client::with_config(portkey_config));
+    let openai = Arc::new(Client::with_config(LiteLLMConfig::new(
+        CONFIG.LITELLM_BASE_URL.to_string(),
+        CONFIG.LITELLM_API_KEY.clone(),
+    ))?);
 
     let database = PgPoolOptions::new()
         .max_connections(5)

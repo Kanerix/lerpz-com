@@ -2870,7 +2870,7 @@ dependencies = [
  "async-openai",
  "async-stream",
  "base64 0.22.1",
- "http 1.5.0",
+ "image",
  "litellm-rust",
  "reqwest 0.12.28",
  "rig-core",

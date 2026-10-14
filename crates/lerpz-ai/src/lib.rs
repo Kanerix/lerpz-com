@@ -1,13 +1,11 @@
 //! Shared AI helpers for Lerpz services.
 //!
-//! The [`generation`] module defines shared requests, events and generation
-//! traits. Enable `portkey` for [Portkey](https://portkey.ai) gateway
-//! implementations, `litellm` for LiteLLM chat generation, or `rig` for its
-//! `rig-core` client integration.
+//! Gateway support is optional. Enable `gateway` for shared contracts, or a
+//! gateway implementation, which enables those contracts automatically:
 
-#[cfg(feature = "litellm")]
-pub mod litellm;
-#[cfg(feature = "portkey")]
-pub mod portkey;
+//! - `litellm`: LiteLLM proxy for chat, image and video.
+//!
+//! The `rig` feature enables LiteLLM and adds its `rig-core` client integration.
 
-pub mod generation;
+#[cfg(feature = "gateway")]
+pub mod gateway;

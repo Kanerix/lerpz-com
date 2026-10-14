@@ -1,13 +1,12 @@
 use std::sync::Arc;
 
-use async_openai::Client;
 use axum::extract::FromRef;
-use lerpz_ai::portkey::PortkeyConfig;
+use lerpz_ai::gateway::litellm::Client;
 use lerpz_axum::middleware::azure::AzureConfig;
 
 use crate::forge::ForgeClient;
 
-pub(crate) type OpenAI = Arc<Client<PortkeyConfig>>;
+pub(crate) type OpenAI = Arc<Client>;
 
 pub(crate) type DatabasePool = sqlx::PgPool;
 

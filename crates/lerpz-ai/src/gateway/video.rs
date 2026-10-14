@@ -1,19 +1,12 @@
 use std::future::Future;
+use std::pin::Pin;
 
-use super::{UpstreamError, VideoStream};
+use tokio_stream::Stream;
 
-/// Routing details for Google's Vertex AI, used for Veo via Portkey.
-#[cfg(feature = "portkey")]
-#[derive(Debug, Clone)]
-pub struct VertexConfig {
-    /// Vertex AI regional base URL, sent to Portkey as the
-    /// `x-portkey-custom-host`.
-    pub custom_host: String,
-    /// Google Cloud project id that owns the Vertex deployment.
-    pub project_id: String,
-    /// Vertex AI location/region.
-    pub location: String,
-}
+use super::UpstreamError;
+
+/// A boxed stream of video generation events.
+pub type VideoStream = Pin<Box<dyn Stream<Item = Result<VideoEvent, UpstreamError>> + Send>>;
 
 /// Parameters for a video generation request.
 #[derive(Debug, Clone)]
@@ -24,11 +17,8 @@ pub struct VideoRequest {
     pub model: String,
     /// Desired aspect ratio.
     pub aspect_ratio: Option<String>,
-    /// Clip length in seconds. Clamped to the range the provider supports.
+    /// Clip length in seconds. Accepted values depend on the provider.
     pub duration: Option<u16>,
-    /// Vertex AI routing, required by the Veo (Google) path through Portkey.
-    #[cfg(feature = "portkey")]
-    pub vertex: Option<VertexConfig>,
 }
 
 /// An event emitted while a video generation job completes.
@@ -64,8 +54,7 @@ pub struct VideoJob {
 
 impl VideoJob {
     /// Creates a job from the provider's operation identifier and poll stream.
-    #[cfg(feature = "portkey")]
-    pub(crate) fn new(operation_name: String, stream: VideoStream) -> Self {
+    pub fn new(operation_name: String, stream: VideoStream) -> Self {
         Self {
             operation_name,
             stream,

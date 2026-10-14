@@ -5,7 +5,7 @@ use axum::response::Html;
 use axum::response::{IntoResponse, Redirect};
 use axum::routing::get;
 use http::Method;
-use lerpz_ai::portkey::build_client;
+use lerpz_ai::gateway::portkey::build_client;
 use lerpz_axum::middleware::azure::AzureConfig;
 use lerpz_axum::shutdown_signal;
 use qdrant_client::Qdrant;

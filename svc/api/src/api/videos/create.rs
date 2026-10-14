@@ -5,8 +5,8 @@ use axum::{
     response::{IntoResponse, Response},
 };
 use chrono::Utc;
-use lerpz_ai::generation::{
-    Family, VertexConfig, VideoEvent, VideoGeneration, VideoRequest as VideoGenRequest,
+use lerpz_ai::gateway::{
+    VideoEvent, VideoGeneration, VideoRequest as VideoGenRequest, litellm::Provider,
 };
 use lerpz_axum::{
     middleware::azure::AzureAccessToken,
@@ -40,7 +40,7 @@ pub struct VideoRequest {
     ///
     /// Defaults to portrait (`9:16`) if not provided or unrecognised.
     aspect_ratio: Option<String>,
-    /// Clip length in seconds. Clamped to the range Veo supports (4-8).
+    /// Clip length in seconds. Supported values depend on the model.
     /// Defaults to 8 seconds.
     duration: Option<u16>,
 }
@@ -132,35 +132,24 @@ pub async fn handler(
         .unwrap_or(&CONFIG.DEFAULT_VIDEO_MODEL)
         .to_string();
 
-    // Resolve the model's family so generation can be dispatched to the right
-    // provider behaviour. Unknown models fall back to the default family.
-    let model_family = sqlx::query_scalar!(
-        "SELECT family FROM models WHERE deployment_name = $1 LIMIT 1",
-        &model_name,
-    )
-    .fetch_optional(&database)
-    .await?;
-    let family = Family::from_name(model_family.as_deref());
-
     let request = VideoGenRequest {
         prompt: body.prompt.clone(),
         model: model_name.clone(),
-        aspect_ratio: body.aspect_ratio.clone(),
-        duration: body.duration,
-        // The Google/Veo path runs on Vertex AI's native endpoint and needs the
-        // project/region and custom host; other families ignore this.
-        vertex: matches!(family, Family::Google).then(|| VertexConfig {
-            custom_host: CONFIG.VERTEX_BASE_URL.to_string(),
-            project_id: CONFIG.VERTEX_PROJECT_ID.to_string(),
-            location: CONFIG.VERTEX_LOCATION.to_string(),
-        }),
+        aspect_ratio: Some(
+            match body.aspect_ratio.as_deref().map(str::trim) {
+                Some("16:9" | "landscape") => "16:9",
+                _ => "9:16",
+            }
+            .to_string(),
+        ),
+        duration: Some(body.duration.unwrap_or(8)),
     };
 
     tracing::debug!(%oid, model = %model_name, "creating video generation job");
 
     // Kick off the provider render. A failure here means the job could not be
     // created at all, so surface it synchronously rather than via a job record.
-    let job = family.generate_video(openai.as_ref(), request).await.map_err(|upstream| {
+    let job = Provider.generate_video(openai.as_ref(), request).await.map_err(|upstream| {
         if upstream.is_user() {
             tracing::warn!(%oid, model = %model_name, reason = %upstream.message, "provider rejects video generation");
         } else {
@@ -231,7 +220,7 @@ async fn run_job(
     prompt: String,
     model_name: String,
     operation_name: String,
-    job: lerpz_ai::generation::VideoJob,
+    job: lerpz_ai::gateway::VideoJob,
     database: DatabasePool,
     redis: RedisConnection,
     s3: S3Client,
