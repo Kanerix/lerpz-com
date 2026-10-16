@@ -1,11 +1,11 @@
 {
   "db_name": "PostgreSQL",
-  "query": "SELECT family FROM models WHERE deployment_name = $1 LIMIT 1",
+  "query": "SELECT provider FROM models WHERE deployment_name = $1",
   "describe": {
     "columns": [
       {
         "ordinal": 0,
-        "name": "family",
+        "name": "provider",
         "type_info": "Varchar"
       }
     ],
@@ -18,5 +18,5 @@
       false
     ]
   },
-  "hash": "8276cddf4756e63e3c4d3f82266d9d1d784bfd21b1cda03151b44a2da21fdf3a"
+  "hash": "4fa006261d194b02a654db5e22f170f3909207639693a4dc49904d4c545265a6"
 }

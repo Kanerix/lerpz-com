@@ -33,18 +33,23 @@ pub(super) async fn start_completion_sse(
     request: ChatRequest,
     conv_id: Uuid,
     database: DatabasePool,
-    model_family: Option<String>,
 ) -> HandlerResult<impl Stream<Item = Result<Event, Infallible>>> {
+    let provider = sqlx::query_scalar!(
+        "SELECT provider FROM models WHERE deployment_name = $1",
+        &request.model,
+    )
+    .fetch_optional(&database)
+    .await?;
     let stream = Provider.generate_chat(openai.as_ref(), request).await?;
 
-    Ok(completion_sse(stream, conv_id, database, model_family))
+    Ok(completion_sse(stream, conv_id, provider, database))
 }
 
 fn completion_sse(
     mut stream: ChatStream,
     conv_id: Uuid,
+    provider: Option<String>,
     database: DatabasePool,
-    model_family: Option<String>,
 ) -> impl Stream<Item = Result<Event, Infallible>> {
     async_stream::stream! {
         let mut content_buf = String::new();
@@ -101,12 +106,12 @@ fn completion_sse(
         tracing::trace!(%conv_id, "persisting assistant message");
         let reasoning = (!reasoning_buf.is_empty()).then_some(reasoning_buf);
         let result = sqlx::query!(
-            "INSERT INTO messages (conversation_id, role, content, reasoning, model_family)
+            "INSERT INTO messages (conversation_id, role, content, reasoning, provider)
             VALUES ($1, 'assistant', $2, $3, $4)",
             &conv_id,
             &content_buf,
             reasoning.as_deref(),
-            model_family.as_deref(),
+            provider.as_deref(),
         )
         .execute(&database)
         .await;

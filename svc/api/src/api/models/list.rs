@@ -50,7 +50,6 @@ pub async fn handler(
             id,
             display_name,
             description,
-            family,
             deployment_name,
             provider,
             modalities,

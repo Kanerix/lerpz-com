@@ -4,8 +4,7 @@ CREATE TABLE models (
     -- identity
     display_name        VARCHAR(255)    NOT NULL,
     description         TEXT,
-    family              VARCHAR(255)    NOT NULL,
-    -- portkey routing
+    -- routing
     deployment_name     VARCHAR(255)    NOT NULL,
     provider            VARCHAR(255)    NOT NULL,
     -- capabilities
@@ -23,5 +22,4 @@ CREATE TRIGGER update_timestamp
     FOR EACH ROW
     EXECUTE FUNCTION update_timestamp();
 
-CREATE INDEX idx_models_family ON models(family);
 CREATE INDEX idx_models_provider ON models(provider);

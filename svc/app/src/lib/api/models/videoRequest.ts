@@ -9,7 +9,7 @@ export interface VideoRequest {
      */
   aspect_ratio?: string | null;
   /**
-     * Clip length in seconds. Clamped to the range Veo supports (4-8).
+     * Clip length in seconds. Supported values depend on the model.
      * Defaults to 8 seconds.
      * @minimum 0
      * @nullable

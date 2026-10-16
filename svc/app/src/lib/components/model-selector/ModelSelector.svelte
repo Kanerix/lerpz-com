@@ -11,8 +11,12 @@ import {
     Separator,
 } from "@lerpz/ui";
 import { cn } from "@lerpz/ui/lib/utils";
+import { tick } from "svelte";
 import { modelFavoritesStore } from "$lib/ai/model-favorites.svelte.js";
-import { modelFamilyLogoForTheme } from "$lib/ai/model-logo.svelte.js";
+import {
+    groupModelsByProvider,
+    modelProviderIcon,
+} from "$lib/ai/model-provider.js";
 import type { Model } from "$lib/ai/models.svelte.js";
 import { DEFAULT_REASONING_LEVEL, REASONING_LEVELS } from "./reasoning.js";
 
@@ -34,41 +38,37 @@ let {
     getAnchorRect?: () => DOMRect | null;
 } = $props();
 
-const sortedModels = $derived<Model[]>(
-    [...models].sort(
-        (a, b) =>
-            a.family.localeCompare(b.family) || a.label.localeCompare(b.label),
-    ),
-);
+const providers = $derived(groupModelsByProvider(models));
 
 let open = $state(false);
-// Which screen the popover is showing: the model list or a single model's page.
-let view = $state<"list" | "detail">("list");
-// Model highlighted by keyboard navigation while on the list.
-let previewValue = $state<string | null>(null);
-// Model whose detail page is currently open.
+let view = $state<"providers" | "models" | "detail">("providers");
+let providerValue = $state<string | null>(null);
 let detailValue = $state<string | null>(null);
+let listRef = $state<HTMLUListElement | null>(null);
+let detailBackButton = $state<HTMLButtonElement | null>(null);
 
 const selectedModel = $derived<Model | null>(
-    sortedModels.find((m) => m.value === value) ?? null,
+    models.find((m) => m.value === value) ?? null,
+);
+
+const activeProvider = $derived(
+    providers.find((provider) => provider.value === providerValue) ?? null,
 );
 
 const favoriteModels = $derived<Model[]>(
-    sortedModels.filter((m) => modelFavoritesStore.isFavorite(m.value)),
+    activeProvider?.models.filter((m) =>
+        modelFavoritesStore.isFavorite(m.value),
+    ) ?? [],
 );
 
 const nonFavoriteModels = $derived<Model[]>(
-    sortedModels.filter((m) => !modelFavoritesStore.isFavorite(m.value)),
+    activeProvider?.models.filter(
+        (m) => !modelFavoritesStore.isFavorite(m.value),
+    ) ?? [],
 );
 
-// Models in the order they appear in the list (favorites first).
-const visibleModels = $derived<Model[]>([
-    ...favoriteModels,
-    ...nonFavoriteModels,
-]);
-
 const detailModel = $derived<Model | null>(
-    sortedModels.find((m) => m.value === detailValue) ?? null,
+    models.find((m) => m.value === detailValue) ?? null,
 );
 
 const positioning = $derived({
@@ -80,21 +80,44 @@ const positioning = $derived({
 function handleOpenChange(details: { open: boolean }) {
     open = details.open;
     if (details.open) {
-        view = "list";
+        view = "providers";
+        providerValue = null;
         detailValue = null;
-        previewValue = value;
     }
 }
 
-function openDetail(modelValue: string | null) {
+async function focusListItem(itemValue: string | null) {
+    await tick();
+    const items = Array.from(
+        listRef?.querySelectorAll<HTMLButtonElement>("[data-picker-item]") ??
+            [],
+    );
+    const item = items.find((item) => item.dataset.pickerItem === itemValue);
+    (item ?? items[0])?.focus();
+}
+
+async function openProvider(provider: string) {
+    providerValue = provider;
+    view = "models";
+    await focusListItem(value);
+}
+
+async function backToProviders() {
+    view = "providers";
+    await focusListItem(providerValue);
+}
+
+async function openDetail(modelValue: string | null) {
     if (!modelValue) return;
     detailValue = modelValue;
     view = "detail";
+    await tick();
+    detailBackButton?.focus();
 }
 
-function backToList() {
-    view = "list";
-    previewValue = detailValue ?? value;
+async function backToList() {
+    view = "models";
+    await focusListItem(detailValue ?? value);
 }
 
 function selectModel(modelValue: string | null) {
@@ -114,47 +137,64 @@ function setReasoningLevel(level: string) {
 }
 
 function handleListKeydown(e: KeyboardEvent) {
-    const list = visibleModels;
-    if (list.length === 0) return;
-    const currentIndex = list.findIndex((m) => m.value === previewValue);
-    if (e.key === "ArrowDown") {
+    if (e.key === "ArrowLeft" && view === "models") {
         e.preventDefault();
-        const next = list[(currentIndex + 1 + list.length) % list.length];
-        if (next) previewValue = next.value;
-    } else if (e.key === "ArrowUp") {
-        e.preventDefault();
-        const prev = list[(currentIndex - 1 + list.length) % list.length];
-        if (prev) previewValue = prev.value;
-    } else if (e.key === "Enter" && previewValue) {
-        e.preventDefault();
-        openDetail(previewValue);
+        void backToProviders();
+        return;
     }
+
+    const items = Array.from(
+        listRef?.querySelectorAll<HTMLButtonElement>("[data-picker-item]") ??
+            [],
+    );
+    if (items.length === 0) return;
+    const currentIndex = items.indexOf(e.currentTarget as HTMLButtonElement);
+    let nextIndex: number;
+
+    switch (e.key) {
+        case "ArrowDown":
+            nextIndex = (currentIndex + 1) % items.length;
+            break;
+        case "ArrowUp":
+            nextIndex = (currentIndex - 1 + items.length) % items.length;
+            break;
+        case "Home":
+            nextIndex = 0;
+            break;
+        case "End":
+            nextIndex = items.length - 1;
+            break;
+        default:
+            return;
+    }
+
+    e.preventDefault();
+    items[nextIndex]?.focus();
 }
 </script>
 
 {#snippet modelRow(model: Model)}
   {@const isSelected = model.value === value}
-  {@const isPreview = model.value === previewValue}
   {@const isFavorite = modelFavoritesStore.isFavorite(model.value)}
-  <li role="option" aria-selected={isSelected}>
+  <li>
     <div
       class={cn(
         "flex w-full items-center gap-1 rounded-md pr-1 transition-colors",
-        "hover:bg-muted",
-        isPreview && "bg-muted",
+        "hover:bg-muted has-[:focus-visible]:bg-muted",
+        isSelected && "bg-muted",
       )}
     >
       <button
         type="button"
         class="flex min-w-0 grow cursor-pointer items-center gap-2 rounded-md py-2 pl-2.5 text-left text-sm"
-        onmouseenter={() => (previewValue = model.value)}
-        onfocus={() => (previewValue = model.value)}
+        data-picker-item={model.value ?? ""}
+        aria-current={isSelected ? "true" : undefined}
+        onkeydown={handleListKeydown}
         onclick={() => openDetail(model.value)}
       >
-        <img
-          src={modelFamilyLogoForTheme(model.family)}
-          alt=""
-          class="size-4 shrink-0 object-contain"
+        <Icon
+          icon={modelProviderIcon(model.provider)}
+          class="size-4 shrink-0"
         />
         <span class="min-w-0 grow truncate">{model.label}</span>
         {#if isSelected}
@@ -185,7 +225,12 @@ function handleListKeydown(e: KeyboardEvent) {
   </li>
 {/snippet}
 
-<Popover {open} onOpenChange={handleOpenChange} {positioning}>
+<Popover
+  {open}
+  onOpenChange={handleOpenChange}
+  {positioning}
+  initialFocusEl={() => listRef?.querySelector<HTMLButtonElement>("[data-picker-item]") ?? null}
+>
   <PopoverTrigger
     class={cn(
       "inline-flex h-9 items-center gap-1.5 rounded-4xl px-3 text-sm",
@@ -198,10 +243,9 @@ function handleListKeydown(e: KeyboardEvent) {
     {#if isModelsLoading}
       <Icon icon="fa6-solid:spinner" class="animate-spin" />
     {:else if selectedModel}
-      <img
-        src={modelFamilyLogoForTheme(selectedModel.family)}
-        alt=""
-        class="size-4 shrink-0 object-contain"
+      <Icon
+        icon={modelProviderIcon(selectedModel.provider)}
+        class="size-4 shrink-0"
       />
     {:else}
       <Icon icon="fa6-solid:robot" />
@@ -214,62 +258,114 @@ function handleListKeydown(e: KeyboardEvent) {
 
   <PopoverPositioner>
     <PopoverContent
-      class="flex h-2xl w-full max-w-lg min-w-3xs flex-col overflow-hidden rounded-xl p-0 text-left"
+      class="flex h-96 max-h-(--available-height) w-full max-w-lg min-w-3xs flex-col overflow-hidden rounded-xl p-0 text-left"
     >
-      {#if view === "list"}
-        <!-- Model list -->
+      {#if view === "providers"}
         <div
-          class="px-3 pt-3 pb-1.5 text-xs font-medium text-muted-foreground"
+          class="shrink-0 px-3 pt-3 pb-1.5 text-xs font-medium text-muted-foreground"
         >
-          Models
+          Providers
         </div>
-        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-        <ul
-          class="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto p-1.5"
-          tabindex="0"
-          role="listbox"
-          aria-label="Available models"
-          onkeydown={handleListKeydown}
-        >
-          {#if isModelsLoading}
-            <li class="px-3 py-2 text-sm text-muted-foreground">
-              <Icon icon="fa6-solid:spinner" class="mr-1.5 inline animate-spin" />
-              Loading models…
-            </li>
-          {:else if sortedModels.length === 0}
-            <li class="px-3 py-2 text-sm text-muted-foreground">
-              No models available
-            </li>
-          {:else}
-            {#if favoriteModels.length > 0}
-              <li
-                aria-hidden="true"
-                class="px-2.5 pt-1 pb-1 text-xs font-medium text-muted-foreground"
-              >
-                Favorites
+        <ScrollArea orientation="vertical" class="min-h-0 flex-1">
+          <ul
+            bind:this={listRef}
+            class="flex flex-col gap-0.5 p-1.5"
+            aria-label="Available providers"
+          >
+            {#if isModelsLoading}
+              <li class="px-3 py-2 text-sm text-muted-foreground">
+                <Icon icon="fa6-solid:spinner" class="mr-1.5 inline animate-spin" />
+                Loading models…
               </li>
-              {#each favoriteModels as model (`fav-${model.value}`)}
+            {:else if providers.length === 0}
+              <li class="px-3 py-2 text-sm text-muted-foreground">
+                No models available
+              </li>
+            {:else}
+              {#each providers as provider (provider.value)}
+                {@const hasSelectedModel = provider.models.some((model) => model.value === value)}
+                <li>
+                  <button
+                    type="button"
+                    class="flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-2 text-left text-sm transition-colors hover:bg-muted focus-visible:bg-muted"
+                    data-picker-item={provider.value}
+                    onkeydown={handleListKeydown}
+                    onclick={() => openProvider(provider.value)}
+                  >
+                    <Icon icon={provider.icon} class="size-4 shrink-0" />
+                    <span class="min-w-0 grow truncate">{provider.label}</span>
+                    <span class="text-xs text-muted-foreground">{provider.models.length}</span>
+                    {#if hasSelectedModel}
+                      <Icon icon="fa6-solid:check" class="size-4 shrink-0 text-primary" />
+                    {/if}
+                    <Icon icon="fa6-solid:angle-right" class="size-3.5 shrink-0 opacity-40" />
+                  </button>
+                </li>
+              {/each}
+            {/if}
+          </ul>
+        </ScrollArea>
+      {:else if view === "models"}
+        <div class="flex shrink-0 items-center gap-2 border-b p-2">
+          <button
+            type="button"
+            class="flex shrink-0 cursor-pointer items-center gap-1.5 rounded-md px-2 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            onclick={backToProviders}
+          >
+            <Icon icon="fa6-solid:angle-left" class="size-3.5" />
+            Providers
+          </button>
+          {#if activeProvider}
+            <span class="min-w-0 truncate text-sm font-medium">{activeProvider.label}</span>
+          {/if}
+        </div>
+        <ScrollArea orientation="vertical" class="min-h-0 flex-1">
+          <ul
+            bind:this={listRef}
+            class="flex flex-col gap-0.5 p-1.5"
+            aria-label={`${activeProvider?.label ?? "Provider"} models`}
+          >
+            {#if isModelsLoading}
+              <li class="px-3 py-2 text-sm text-muted-foreground">
+                <Icon icon="fa6-solid:spinner" class="mr-1.5 inline animate-spin" />
+                Loading models…
+              </li>
+            {:else if !activeProvider}
+              <li class="px-3 py-2 text-sm text-muted-foreground">
+                No models available
+              </li>
+            {:else}
+              {#if favoriteModels.length > 0}
+                <li
+                  aria-hidden="true"
+                  class="px-2.5 pt-1 pb-1 text-xs font-medium text-muted-foreground"
+                >
+                  Favorites
+                </li>
+                {#each favoriteModels as model (`fav-${model.value}`)}
+                  {@render modelRow(model)}
+                {/each}
+                <li
+                  aria-hidden="true"
+                  class="px-2.5 pt-2 pb-1 text-xs font-medium text-muted-foreground"
+                >
+                  All models
+                </li>
+              {/if}
+              {#each nonFavoriteModels as model (model.value)}
                 {@render modelRow(model)}
               {/each}
-              <li
-                aria-hidden="true"
-                class="px-2.5 pt-2 pb-1 text-xs font-medium text-muted-foreground"
-              >
-                All models
-              </li>
             {/if}
-            {#each nonFavoriteModels as model (model.value)}
-              {@render modelRow(model)}
-            {/each}
-          {/if}
-        </ul>
+          </ul>
+        </ScrollArea>
       {:else if detailModel}
         {@const isDetailFavorite = modelFavoritesStore.isFavorite(
           detailModel.value,
         )}
         <!-- Single model page -->
-        <div class="flex items-center gap-2 border-b p-2">
+        <div class="flex shrink-0 items-center gap-2 border-b p-2">
           <button
+            bind:this={detailBackButton}
             type="button"
             class="flex cursor-pointer items-center gap-1.5 rounded-md px-2 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
             onclick={backToList}
@@ -297,23 +393,20 @@ function handleListKeydown(e: KeyboardEvent) {
           </button>
         </div>
 
-        <ScrollArea orientation="vertical" class="flex-1">
+        <ScrollArea orientation="vertical" class="min-h-0 flex-1">
           <div class="flex flex-col gap-4 p-4">
             <div class="flex items-start gap-3">
-              <img
-                src={modelFamilyLogoForTheme(detailModel.family)}
-                alt=""
-                class="size-9 shrink-0 object-contain"
+              <Icon
+                icon={modelProviderIcon(detailModel.provider)}
+                class="size-9 shrink-0"
               />
               <div class="flex min-w-0 grow flex-col gap-1">
                 <h3 class="text-base leading-tight font-semibold">
                   {detailModel.label}
                 </h3>
-                {#if detailModel.provider || detailModel.family}
+                {#if detailModel.provider}
                   <p class="text-xs text-muted-foreground">
-                    {[detailModel.provider, detailModel.family]
-                      .filter(Boolean)
-                      .join(" · ")}
+                    {detailModel.provider}
                   </p>
                 {/if}
               </div>
@@ -384,7 +477,7 @@ function handleListKeydown(e: KeyboardEvent) {
           </div>
         </ScrollArea>
 
-        <div class="border-t p-3">
+        <div class="shrink-0 border-t p-3">
           <Button
             class="w-full"
             variant={detailModel.value === value ? "secondary" : "default"}

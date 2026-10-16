@@ -5,7 +5,7 @@ import type { ModelSettings } from './modelSettings';
  * Parameters for creating a new model.
  */
 export interface CreateModelRequest {
-  /** Portkey deployment name used when routing requests. */
+  /** Model alias sent unchanged to the gateway. */
   deployment_name: string;
   /**
      * Optional longer description of the model.
@@ -14,11 +14,9 @@ export interface CreateModelRequest {
   description?: string | null;
   /** Human-readable name shown in UIs (e.g. `GPT-4o`). */
   display_name: string;
-  /** Provider family the model belongs to. */
-  family: string;
   /** Input/output modalities the model supports (e.g. `text`, `image`). Defaults to `[]`. */
   modalities?: string[];
-  /** Portkey provider slug the deployment lives under. */
+  /** Upstream provider recorded as catalogue metadata. */
   provider: string;
   settings?: null | ModelSettings;
 }

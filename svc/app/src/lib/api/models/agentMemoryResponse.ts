@@ -14,5 +14,6 @@ export interface AgentMemoryResponse {
   created_at?: string | null;
   /** Whether the matching agent has this memory mounted. */
   in_use: boolean;
+  /** Current availability of the memory. */
   status: AgentMemoryStatus;
 }

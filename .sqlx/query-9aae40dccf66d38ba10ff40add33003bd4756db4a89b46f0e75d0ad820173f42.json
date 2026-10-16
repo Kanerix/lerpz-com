@@ -1,6 +1,6 @@
 {
   "db_name": "PostgreSQL",
-  "query": "SELECT\n            id,\n            display_name,\n            description,\n            family,\n            deployment_name,\n            provider,\n            modalities,\n            settings,\n            created_at,\n            updated_at\n        FROM models\n        WHERE id = $1",
+  "query": "SELECT\n            id,\n            display_name,\n            description,\n            deployment_name,\n            provider,\n            modalities,\n            settings,\n            created_at,\n            updated_at\n        FROM models\n        ORDER BY display_name ASC",
   "describe": {
     "columns": [
       {
@@ -20,44 +20,37 @@
       },
       {
         "ordinal": 3,
-        "name": "family",
-        "type_info": "Varchar"
-      },
-      {
-        "ordinal": 4,
         "name": "deployment_name",
         "type_info": "Varchar"
       },
       {
-        "ordinal": 5,
+        "ordinal": 4,
         "name": "provider",
         "type_info": "Varchar"
       },
       {
-        "ordinal": 6,
+        "ordinal": 5,
         "name": "modalities",
         "type_info": "TextArray"
       },
       {
-        "ordinal": 7,
+        "ordinal": 6,
         "name": "settings",
         "type_info": "Jsonb"
       },
       {
-        "ordinal": 8,
+        "ordinal": 7,
         "name": "created_at",
         "type_info": "Timestamptz"
       },
       {
-        "ordinal": 9,
+        "ordinal": 8,
         "name": "updated_at",
         "type_info": "Timestamptz"
       }
     ],
     "parameters": {
-      "Left": [
-        "Uuid"
-      ]
+      "Left": []
     },
     "nullable": [
       false,
@@ -68,9 +61,8 @@
       false,
       false,
       false,
-      false,
       false
     ]
   },
-  "hash": "d70a79eb96a489d7ffeadd313146da59caebcbe1110bc4825081b04f69d25cd7"
+  "hash": "9aae40dccf66d38ba10ff40add33003bd4756db4a89b46f0e75d0ad820173f42"
 }

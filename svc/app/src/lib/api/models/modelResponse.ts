@@ -2,12 +2,12 @@
 import type { ModelSettings } from './modelSettings';
 
 /**
- * An AI model that can be routed to via Portkey.
+ * An AI model available through the LiteLLM proxy.
  */
 export interface ModelResponse {
   /** Timestamp of when the model was created. */
   created_at: string;
-  /** Portkey deployment name used when routing requests. */
+  /** LiteLLM model alias sent unchanged to the proxy. */
   deployment_name: string;
   /**
      * Optional longer description of the model.
@@ -16,13 +16,11 @@ export interface ModelResponse {
   description?: string | null;
   /** Human-readable name shown in UIs. */
   display_name: string;
-  /** Provider family the model belongs to. */
-  family: string;
   /** Unique model identifier. */
   id: string;
   /** Input/output modalities the model supports. */
   modalities: string[];
-  /** Portkey provider slug the deployment lives under. */
+  /** Upstream provider recorded as catalogue metadata. */
   provider: string;
   /** Provider/runtime settings as a JSON object. */
   settings: ModelSettings;

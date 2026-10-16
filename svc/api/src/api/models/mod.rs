@@ -25,7 +25,7 @@ pub struct ModelSettings {
     pub reasoning: bool,
 }
 
-/// An AI model that can be routed to via Portkey.
+/// An AI model available through the LiteLLM proxy.
 #[derive(Debug, Serialize, ToSchema)]
 pub struct ModelResponse {
     /// Unique model identifier.
@@ -34,11 +34,9 @@ pub struct ModelResponse {
     pub display_name: String,
     /// Optional longer description of the model.
     pub description: Option<String>,
-    /// Provider family the model belongs to.
-    pub family: String,
-    /// Portkey deployment name used when routing requests.
+    /// LiteLLM model alias sent unchanged to the proxy.
     pub deployment_name: String,
-    /// Portkey provider slug the deployment lives under.
+    /// Upstream provider recorded as catalogue metadata.
     pub provider: String,
     /// Input/output modalities the model supports.
     pub modalities: Vec<String>,

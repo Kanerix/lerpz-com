@@ -120,21 +120,13 @@ pub async fn handler(
     .execute(&database)
     .await?;
 
-    let model_family = sqlx::query_scalar!(
-        "SELECT family FROM models WHERE deployment_name = $1 LIMIT 1",
-        model,
-    )
-    .fetch_optional(&database)
-    .await?;
-
     let request = GenerationChatRequest {
         model: model.to_string(),
         messages: vec![ChatMessage::User(prompt)],
         reasoning,
         user: token.upn.clone(),
     };
-    let reply_stream =
-        start_completion_sse(openai, request, conv_id, database, model_family).await?;
+    let reply_stream = start_completion_sse(openai, request, conv_id, database).await?;
 
     let sse_stream = async_stream::stream! {
         yield Ok(Event::default()

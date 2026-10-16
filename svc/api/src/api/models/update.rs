@@ -29,13 +29,10 @@ pub struct UpdateModelRequest {
     /// Longer description of the model.
     #[serde(default)]
     description: Option<String>,
-    /// Provider family the model belongs to.
-    #[serde(default)]
-    family: Option<String>,
-    /// Portkey deployment name used when routing requests.
+    /// Model alias sent unchanged to the gateway.
     #[serde(default)]
     deployment_name: Option<String>,
-    /// Portkey provider slug the deployment lives under.
+    /// Upstream provider recorded as catalogue metadata.
     #[serde(default)]
     provider: Option<String>,
     /// Input/output modalities the model supports (e.g. `text`, `image`).
@@ -112,17 +109,15 @@ pub async fn handler(
         r#"UPDATE models SET
             display_name = COALESCE($2, display_name),
             description = COALESCE($3, description),
-            family = COALESCE($4, family),
-            deployment_name = COALESCE($5, deployment_name),
-            provider = COALESCE($6, provider),
-            modalities = COALESCE($7, modalities),
-            settings = COALESCE($8, settings)
+            deployment_name = COALESCE($4, deployment_name),
+            provider = COALESCE($5, provider),
+            modalities = COALESCE($6, modalities),
+            settings = COALESCE($7, settings)
         WHERE id = $1
         RETURNING
             id,
             display_name,
             description,
-            family,
             deployment_name,
             provider,
             modalities,
@@ -132,7 +127,6 @@ pub async fn handler(
         &id,
         body.display_name.as_deref(),
         body.description.as_deref(),
-        body.family.as_deref(),
         body.deployment_name.as_deref(),
         body.provider.as_deref(),
         body.modalities.as_deref(),

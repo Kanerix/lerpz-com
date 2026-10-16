@@ -11,10 +11,10 @@ export interface ConversationMessage {
   /** Unique message identifier. */
   id: string;
   /**
-     * Family of the AI model that generated the message (assistant messages only).
+     * Hosting provider of the model that generated the message (assistant messages only).
      * @nullable
      */
-  model_family?: string | null;
+  provider?: string | null;
   /**
      * Reasoning / chain-of-thought trace, when the model produced one.
      * @nullable

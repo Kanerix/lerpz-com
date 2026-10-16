@@ -143,6 +143,9 @@ setAiContext({
     get chatMessages() {
         return chat.messages;
     },
+    get chatProvider() {
+        return chat.provider;
+    },
     get isChatLoading() {
         return chat.isLoading;
     },
@@ -234,12 +237,13 @@ const showChatbox = $derived(
       const reasoning = model?.reasoning
         ? (args.modelSettings.reasoning ?? DEFAULT_REASONING_LEVEL)
         : null;
-      const family = model?.family || null;
+
+      const provider = model?.provider ?? null;
       if (chatboxStore.editingMessageId) {
-        editChat(args.prompt, { model: args.model, reasoning, family });
+        editChat(args.prompt, { model: args.model, reasoning, provider });
         chatboxStore.stopEditing();
       } else {
-        sendChat(args.prompt, { model: args.model, reasoning, family });
+        sendChat(args.prompt, { model: args.model, reasoning, provider });
       }
     }}
     onEnhance={enhanceChat}

@@ -33,7 +33,7 @@ CREATE TABLE messages (
     content             TEXT            NOT NULL,
     reasoning           TEXT,
     -- generation
-    model_family        VARCHAR(255),
+    provider            VARCHAR(255),
     -- other
     created_at          TIMESTAMPTZ     DEFAULT CURRENT_TIMESTAMP,
     updated_at          TIMESTAMPTZ     DEFAULT CURRENT_TIMESTAMP

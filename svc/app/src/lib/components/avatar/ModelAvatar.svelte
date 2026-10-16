@@ -1,29 +1,28 @@
 <script lang="ts">
 import Icon from "@iconify/svelte";
-import { Avatar, AvatarFallback, AvatarImage } from "@lerpz/ui";
+import { Avatar, AvatarFallback } from "@lerpz/ui";
 import { cn } from "@lerpz/ui/lib/utils";
-import { modelFamilyLogoForTheme } from "$lib/ai/model-logo.svelte.js";
+import { modelProviderIcon } from "$lib/ai/model-provider.js";
 
 let {
-    family = null,
+    provider = null,
     label,
     size = "sm",
     class: className,
 }: {
-    family?: string | null;
+    provider?: string | null;
     label?: string;
     size?: "sm" | "default" | "lg";
     class?: string;
 } = $props();
-
-const logo = $derived(modelFamilyLogoForTheme(family));
 </script>
 
-<Avatar {size} class={cn("shrink-0", className)}>
-  {#if logo}
-    <AvatarImage src={logo} alt={label ?? "AI"} class="object-contain p-1" />
-  {/if}
-  <AvatarFallback>
-    <Icon icon="fa6-solid:robot" class="size-3.5" />
+<Avatar {size} class={cn("shrink-0 rounded-none", className)}>
+  <AvatarFallback class="bg-transparent text-foreground">
+    <Icon
+      icon={modelProviderIcon(provider)}
+      class="size-full p-1"
+      aria-label={label ?? "AI"}
+    />
   </AvatarFallback>
 </Avatar>

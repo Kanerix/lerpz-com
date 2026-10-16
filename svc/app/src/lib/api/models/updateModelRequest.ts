@@ -8,7 +8,7 @@ import type { ModelSettings } from './modelSettings';
  */
 export interface UpdateModelRequest {
   /**
-     * Portkey deployment name used when routing requests.
+     * Model alias sent unchanged to the gateway.
      * @nullable
      */
   deployment_name?: string | null;
@@ -23,17 +23,12 @@ export interface UpdateModelRequest {
      */
   display_name?: string | null;
   /**
-     * Provider family the model belongs to.
-     * @nullable
-     */
-  family?: string | null;
-  /**
      * Input/output modalities the model supports (e.g. `text`, `image`).
      * @nullable
      */
   modalities?: string[] | null;
   /**
-     * Portkey provider slug the deployment lives under.
+     * Upstream provider recorded as catalogue metadata.
      * @nullable
      */
   provider?: string | null;

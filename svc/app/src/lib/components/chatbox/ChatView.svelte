@@ -15,6 +15,7 @@ import { cn } from "@lerpz/ui/lib/utils";
 import { useQueryClient } from "@tanstack/svelte-query";
 import { cubicOut } from "svelte/easing";
 import { prefersReducedMotion } from "svelte/motion";
+import type { ChatMessage } from "$lib/ai/chat.svelte.js";
 import { getAiContext } from "$lib/ai/context.svelte.js";
 import { deleteChatMessage, getChat } from "$lib/api/chats/chats.js";
 import type { ConversationMessage } from "$lib/api/models";
@@ -35,12 +36,14 @@ import ThinkingBlock from "./ThinkingBlock.svelte";
 
 let {
     messages = [],
+    model = null,
     isStreaming = false,
     error = null,
     onRetry,
     onDelete,
 }: {
-    messages: ConversationMessage[];
+    messages: ChatMessage[];
+    model?: string | null;
     isStreaming: boolean;
     error: string | null;
     onRetry?: () => void;
@@ -168,10 +171,15 @@ async function confirmDelete() {
     }
 }
 
-// Fallback family for assistant avatars: the currently selected model. Used for
-// the streaming placeholder and any message that predates per-message families.
-const selectedFamily = $derived(
-    ai.models.find((m) => m.value === chatboxStore.model)?.family ?? null,
+const selectedProvider = $derived(
+    ai.models.find((m) => m.value === chatboxStore.model)?.provider ?? null,
+);
+
+// Older messages may lack a provider, so use the conversation's model when known.
+const conversationProvider = $derived(
+    model == null
+        ? selectedProvider
+        : (ai.models.find((m) => m.value === model)?.provider ?? null),
 );
 
 // When a send fails, the last user message is the one that didn't go through.
@@ -303,7 +311,7 @@ const EXAMPLE_PROMPTS: PromptExample[] = [
 {#if messages.length === 0}
   <PromptStarter
     class="h-full min-h-[60vh]"
-    family={selectedFamily}
+    provider={selectedProvider}
     title="Start a conversation"
     description="Type a message below to begin chatting, or pick an example to get started. Your conversation will be saved automatically."
     examples={EXAMPLE_PROMPTS}
@@ -330,7 +338,7 @@ const EXAMPLE_PROMPTS: PromptExample[] = [
           {/if}
           <div class={cn("flex items-end gap-3 max-w-[80%]", message.role === "user" ? "justify-end" : "justify-start")}>
             {#if message.role === "assistant"}
-              <ModelAvatar family={message.model_family ?? selectedFamily} />
+              <ModelAvatar provider={message.provider ?? conversationProvider} />
             {/if}
 
             <div class={cn(
@@ -405,7 +413,7 @@ const EXAMPLE_PROMPTS: PromptExample[] = [
 
       {#if isStreaming && messages[messages.length - 1]?.role === "user"}
         <div in:bubbleIn={{ role: "assistant" }} class="flex gap-3 justify-start">
-          <ModelAvatar family={selectedFamily} />
+          <ModelAvatar provider={ai.chatProvider ?? selectedProvider} />
           <div class="bg-muted rounded-2xl rounded-bl-md px-4 py-3">
             <Icon icon="fa6-solid:spinner" class="size-4 animate-spin text-muted-foreground" />
           </div>

@@ -46,17 +46,13 @@ export type UseChatOptions = {
 export type SendChatOptions = {
     model?: string | null;
     reasoning?: string | null;
-    /**
-     * Family of the model handling this send (e.g. "openai"). Used to tag the
-     * streamed assistant message so its avatar reflects the model that
-     * generated it, independent of whichever model is selected later.
-     */
-    family?: string | null;
+    /** Provider handling this send, retained for the assistant avatar. */
+    provider?: string | null;
 };
 
 export function createChat(options: UseChatOptions = {}) {
     let conversationId = $state<string | null>(null);
-    let messages = $state<ConversationMessage[]>([]);
+    let messages = $state<ChatMessage[]>([]);
     let isLoading = $state(false);
     let isStreaming = $state(false);
     let isSaved = $state(false);
@@ -70,27 +66,18 @@ export function createChat(options: UseChatOptions = {}) {
     let assistantBuf = "";
     let reasoningBuf = "";
     let assistantMsgId = tempId();
-    // Family of the model driving the in-flight stream, applied to the assistant
-    // message so its avatar stays pinned to the generating model.
-    let pendingModelFamily: string | null = null;
+    let pendingProvider = $state<string | null>(null);
     let conversationIdRef: string | null = null;
 
-    // Callbacks via refs to avoid stale closures
     let onSaved = options.onSaved;
     let onError = options.onError;
 
-    // Remember the options of the most recent send so `retry()` can replay it
-    // with the same model/reasoning.
     let lastSendOptions: SendChatOptions = {};
 
     $effect(() => {
         return () => closeRef?.();
     });
 
-    // Remove the failed exchange, meaning the last user message and any
-    // partial assistant reply streamed before the error. Used when the user
-    // retries or sends a new message so a stale "not sent" bubble doesn't
-    // linger.
     function discardFailedExchange() {
         for (let i = messages.length - 1; i >= 0; i--) {
             if (messages[i]?.role === "user") {
@@ -100,9 +87,6 @@ export function createChat(options: UseChatOptions = {}) {
         }
     }
 
-    // Opens the SSE connection for a send or edit and wires the streaming state
-    // updates. Callers are responsible for preparing `messages` (adding or
-    // replacing the user message) before invoking this.
     function openStream(url: string, body: string) {
         isLoading = true;
         isStreaming = true;
@@ -147,7 +131,7 @@ export function createChat(options: UseChatOptions = {}) {
                                         role: "assistant",
                                         content: "",
                                         reasoning,
-                                        model_family: pendingModelFamily,
+                                        provider: pendingProvider,
                                         created_at: new Date().toISOString(),
                                     },
                                 ];
@@ -171,7 +155,7 @@ export function createChat(options: UseChatOptions = {}) {
                                         id,
                                         role: "assistant",
                                         content,
-                                        model_family: pendingModelFamily,
+                                        provider: pendingProvider,
                                         created_at: new Date().toISOString(),
                                     },
                                 ];
@@ -232,10 +216,8 @@ export function createChat(options: UseChatOptions = {}) {
         assistantBuf = "";
         reasoningBuf = "";
         assistantMsgId = tempId();
-        pendingModelFamily = sendOptions.family ?? null;
+        pendingProvider = sendOptions.provider ?? null;
 
-        // If the previous send failed, drop that unsent message before adding
-        // the new one instead of leaving it behind.
         if (error !== null) discardFailedExchange();
 
         const convId = conversationIdRef;
@@ -289,7 +271,7 @@ export function createChat(options: UseChatOptions = {}) {
         assistantBuf = "";
         reasoningBuf = "";
         assistantMsgId = tempId();
-        pendingModelFamily = sendOptions.family ?? null;
+        pendingProvider = sendOptions.provider ?? null;
 
         // Find the latest user message and truncate everything after it, since
         // the backend discards the stale reply when regenerating.
@@ -339,7 +321,6 @@ export function createChat(options: UseChatOptions = {}) {
             }
         }
         if (!failed) return;
-        // `send` discards the stale failed exchange before re-adding it.
         send(failed.content, lastSendOptions);
     }
 
@@ -350,6 +331,7 @@ export function createChat(options: UseChatOptions = {}) {
         reasoningBuf = "";
         conversationIdRef = null;
         conversationId = null;
+        pendingProvider = null;
         messages = [];
         isLoading = false;
         isStreaming = false;
@@ -358,9 +340,6 @@ export function createChat(options: UseChatOptions = {}) {
         errorValue = null;
     }
 
-    // Drop the given message and every message after it from local state. Used
-    // after the server confirms the same deletion so the view updates without a
-    // full reload. No-op when the id isn't present.
     function removeMessagesFrom(messageId: string) {
         const index = messages.findIndex((m) => m.id === messageId);
         if (index === -1) return;
@@ -374,6 +353,7 @@ export function createChat(options: UseChatOptions = {}) {
         reasoningBuf = "";
         conversationIdRef = id;
         conversationId = id;
+        pendingProvider = null;
         messages = msgs;
         isLoading = false;
         isStreaming = false;
@@ -388,6 +368,9 @@ export function createChat(options: UseChatOptions = {}) {
         },
         get messages() {
             return messages;
+        },
+        get provider() {
+            return pendingProvider;
         },
         get isLoading() {
             return isLoading;

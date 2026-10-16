@@ -22,11 +22,9 @@ pub struct CreateModelRequest {
     /// Optional longer description of the model.
     #[serde(default)]
     description: Option<String>,
-    /// Provider family the model belongs to.
-    family: String,
-    /// Portkey deployment name used when routing requests.
+    /// Model alias sent unchanged to the gateway.
     deployment_name: String,
-    /// Portkey provider slug the deployment lives under.
+    /// Upstream provider recorded as catalogue metadata.
     provider: String,
     /// Input/output modalities the model supports (e.g. `text`, `image`). Defaults to `[]`.
     #[serde(default)]
@@ -43,7 +41,7 @@ pub struct CreateModelRequest {
     operation_id = "create_model",
     tag = MODELS_TAG,
     summary = "Create a new model",
-    description = "Registers a new model and its Portkey routing configuration.",
+    description = "Registers a new model and its LiteLLM model alias.",
     request_body(
         content = CreateModelRequest,
         description = "Model creation parameters",
@@ -92,13 +90,12 @@ pub async fn handler(
     let model = sqlx::query_as!(
         ModelResponse,
         r#"INSERT INTO models
-            (display_name, description, family, deployment_name, provider, modalities, settings)
-        VALUES ($1, $2, $3, $4, $5, $6, $7)
+            (display_name, description, deployment_name, provider, modalities, settings)
+        VALUES ($1, $2, $3, $4, $5, $6)
         RETURNING
             id,
             display_name,
             description,
-            family,
             deployment_name,
             provider,
             modalities,
@@ -107,7 +104,6 @@ pub async fn handler(
             updated_at"#,
         &body.display_name,
         body.description.as_deref(),
-        &body.family,
         &body.deployment_name,
         &body.provider,
         &body.modalities,

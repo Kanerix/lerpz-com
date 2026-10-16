@@ -174,7 +174,7 @@ export const getCreateModelUrl = () => {
 }
 
 /**
- * Registers a new model and its Portkey routing configuration.
+ * Registers a new model and its LiteLLM model alias.
  * @summary Create a new model
  */
 export const createModel = async (createModelRequest: CreateModelRequest, options?: RequestInit): Promise<createModelResponse> => {

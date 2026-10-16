@@ -29,9 +29,9 @@ pub struct ConversationMessage {
     /// Reasoning / chain-of-thought trace, when the model produced one.
     #[serde(skip_serializing_if = "Option::is_none")]
     reasoning: Option<String>,
-    /// Family of the AI model that generated the message (assistant messages only).
+    /// Hosting provider of the model that generated the message (assistant messages only).
     #[serde(skip_serializing_if = "Option::is_none")]
-    model_family: Option<String>,
+    provider: Option<String>,
     /// Timestamp when the message was created.
     created_at: chrono::DateTime<Utc>,
 }
@@ -121,7 +121,7 @@ pub async fn handler(
     };
 
     let message_rows = sqlx::query!(
-        "SELECT id, role AS \"role: String\", content, reasoning, model_family, created_at
+        "SELECT id, role AS \"role: String\", content, reasoning, provider, created_at
         FROM messages
         WHERE conversation_id = $1
         ORDER BY created_at ASC",
@@ -137,7 +137,7 @@ pub async fn handler(
             role: r.role,
             content: r.content,
             reasoning: r.reasoning,
-            model_family: r.model_family,
+            provider: r.provider,
             created_at: r.created_at.unwrap_or_default(),
         })
         .collect();
@@ -151,4 +151,44 @@ pub async fn handler(
         created_at: conversation.created_at.unwrap_or_default(),
         updated_at: conversation.updated_at.unwrap_or_default(),
     }))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn message(provider: Option<&str>) -> ConversationMessage {
+        ConversationMessage {
+            id: Uuid::now_v7(),
+            role: "assistant".to_string(),
+            content: "hello".to_string(),
+            reasoning: None,
+            provider: provider.map(str::to_string),
+            created_at: Utc::now(),
+        }
+    }
+
+    #[test]
+    fn serialises_message_provider() {
+        let message = message(Some("azure_ai"));
+        let value = serde_json::to_value(&message).expect("message serialises");
+
+        assert_eq!(
+            value,
+            serde_json::json!({
+                "id": message.id,
+                "role": "assistant",
+                "content": "hello",
+                "provider": "azure_ai",
+                "created_at": message.created_at,
+            }),
+        );
+    }
+
+    #[test]
+    fn omits_missing_message_provider() {
+        let value = serde_json::to_value(message(None)).expect("message serialises");
+
+        assert!(value.get("provider").is_none());
+    }
 }

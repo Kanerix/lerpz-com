@@ -102,9 +102,8 @@ const showProgress = $derived(isLoading && !isBackgrounded);
 
 const ai = getAiContext();
 
-// Fallback family for the starter avatar: whichever video model is selected.
-const selectedFamily = $derived(
-    ai.models.find((m) => m.value === clapperStore.model)?.family ?? null,
+const selectedProvider = $derived(
+    ai.models.find((m) => m.value === clapperStore.model)?.provider ?? null,
 );
 
 const EXAMPLE_PROMPTS: PromptExample[] = [
@@ -287,7 +286,7 @@ const EXAMPLE_PROMPTS: PromptExample[] = [
       <!-- Idle: nothing generated yet. -->
       <div in:fade={{ duration: 200 }} class="m-auto">
         <PromptStarter
-          family={selectedFamily}
+          provider={selectedProvider}
           title="Create a video"
           description="Describe a video below to generate one, or pick an example to get started. A render keeps going if you leave the page."
           examples={EXAMPLE_PROMPTS}

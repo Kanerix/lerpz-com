@@ -1,5 +1,5 @@
 import { getContext, setContext } from "svelte";
-import type { SendChatOptions } from "$lib/ai/chat.svelte.js";
+import type { ChatMessage, SendChatOptions } from "$lib/ai/chat.svelte.js";
 import type { StartImageOptions } from "$lib/ai/image.svelte.js";
 import type { Model } from "$lib/ai/models.svelte.js";
 import type { StartVideoOptions } from "$lib/ai/video.svelte.js";
@@ -8,7 +8,8 @@ import type { ConversationMessage } from "$lib/api/models";
 export const AI_CONTEXT_KEY = Symbol("ai-context");
 
 export type AiContextValue = {
-    readonly chatMessages: ConversationMessage[];
+    readonly chatMessages: ChatMessage[];
+    readonly chatProvider: string | null;
     readonly isChatLoading: boolean;
     readonly isChatStreaming: boolean;
     readonly chatError: string | null;

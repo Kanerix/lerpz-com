@@ -195,13 +195,6 @@ pub async fn handler(
         .await?;
     }
 
-    let model_family = sqlx::query_scalar!(
-        "SELECT family FROM models WHERE deployment_name = $1 LIMIT 1",
-        &model,
-    )
-    .fetch_optional(&database)
-    .await?;
-
     tracing::trace!(%conv_id, "loading messages");
     let previous_messages = sqlx::query!(
         "SELECT role AS \"role: String\", content
@@ -228,7 +221,7 @@ pub async fn handler(
         reasoning,
         user: token.upn.clone(),
     };
-    let sse_stream = start_completion_sse(openai, request, conv_id, database, model_family).await?;
+    let sse_stream = start_completion_sse(openai, request, conv_id, database).await?;
 
     Ok(Sse::new(sse_stream))
 }

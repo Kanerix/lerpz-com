@@ -68,5 +68,5 @@ const messages = $derived(
     retrying={query.isFetching}
   />
 {:else}
-  <ChatView {messages} isStreaming={isLive && ai.isChatStreaming} error={isLive ? ai.chatError : null} onRetry={ai.retryChat} />
+  <ChatView {messages} model={query.data?.model} isStreaming={isLive && ai.isChatStreaming} error={isLive ? ai.chatError : null} onRetry={ai.retryChat} />
 {/if}

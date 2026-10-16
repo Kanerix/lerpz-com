@@ -7,9 +7,8 @@ import { PromptStarter } from "$lib/components/prompt-starter/index.js";
 
 const ai = getAiContext();
 
-// Fallback family for the starter avatar: whichever image model is selected.
-const selectedFamily = $derived(
-    ai.models.find((m) => m.value === easelStore.model)?.family ?? null,
+const selectedProvider = $derived(
+    ai.models.find((m) => m.value === easelStore.model)?.provider ?? null,
 );
 
 const EXAMPLE_PROMPTS: PromptExample[] = [
@@ -49,7 +48,7 @@ const EXAMPLE_PROMPTS: PromptExample[] = [
       <p class="text-sm text-muted-foreground">Generating image…</p>
     {:else}
       <PromptStarter
-        family={selectedFamily}
+        provider={selectedProvider}
         title="Create an image"
         description="Describe an image below to generate one, or pick an example to get started. Finished images are saved to your gallery."
         examples={EXAMPLE_PROMPTS}

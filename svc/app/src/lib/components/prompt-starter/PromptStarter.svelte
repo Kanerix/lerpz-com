@@ -5,15 +5,15 @@ import ModelAvatar from "$lib/components/avatar/ModelAvatar.svelte";
 import type { PromptExample } from "./prompt-starter.js";
 
 let {
-    family = null,
+    provider = null,
     title,
     description,
     examples,
     onSelect,
     class: className,
 }: {
-    /** Model family behind the avatar, so the starter matches the chosen model. */
-    family?: string | null;
+    /** Hosting provider behind the chosen model. */
+    provider?: string | null;
     /** Headline, such as "Start a conversation". */
     title: string;
     /** Supporting line beneath the title. */
@@ -34,7 +34,7 @@ let {
 >
   <div class="flex w-full max-w-xl flex-col items-center gap-6">
     <div class="flex flex-col items-center gap-3">
-      <ModelAvatar {family} size="lg" />
+      <ModelAvatar {provider} size="lg" />
       <h2 class="text-xl font-semibold tracking-tight">{title}</h2>
       <p class="text-sm text-muted-foreground max-w-sm">{description}</p>
     </div>

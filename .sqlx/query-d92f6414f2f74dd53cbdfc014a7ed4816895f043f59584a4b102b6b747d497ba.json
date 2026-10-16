@@ -1,6 +1,6 @@
 {
   "db_name": "PostgreSQL",
-  "query": "UPDATE models SET\n            display_name = COALESCE($2, display_name),\n            description = COALESCE($3, description),\n            family = COALESCE($4, family),\n            deployment_name = COALESCE($5, deployment_name),\n            provider = COALESCE($6, provider),\n            modalities = COALESCE($7, modalities),\n            settings = COALESCE($8, settings)\n        WHERE id = $1\n        RETURNING\n            id,\n            display_name,\n            description,\n            family,\n            deployment_name,\n            provider,\n            modalities,\n            settings,\n            created_at,\n            updated_at",
+  "query": "INSERT INTO models\n            (display_name, description, deployment_name, provider, modalities, settings)\n        VALUES ($1, $2, $3, $4, $5, $6)\n        RETURNING\n            id,\n            display_name,\n            description,\n            deployment_name,\n            provider,\n            modalities,\n            settings,\n            created_at,\n            updated_at",
   "describe": {
     "columns": [
       {
@@ -20,46 +20,39 @@
       },
       {
         "ordinal": 3,
-        "name": "family",
-        "type_info": "Varchar"
-      },
-      {
-        "ordinal": 4,
         "name": "deployment_name",
         "type_info": "Varchar"
       },
       {
-        "ordinal": 5,
+        "ordinal": 4,
         "name": "provider",
         "type_info": "Varchar"
       },
       {
-        "ordinal": 6,
+        "ordinal": 5,
         "name": "modalities",
         "type_info": "TextArray"
       },
       {
-        "ordinal": 7,
+        "ordinal": 6,
         "name": "settings",
         "type_info": "Jsonb"
       },
       {
-        "ordinal": 8,
+        "ordinal": 7,
         "name": "created_at",
         "type_info": "Timestamptz"
       },
       {
-        "ordinal": 9,
+        "ordinal": 8,
         "name": "updated_at",
         "type_info": "Timestamptz"
       }
     ],
     "parameters": {
       "Left": [
-        "Uuid",
         "Varchar",
         "Text",
-        "Varchar",
         "Varchar",
         "Varchar",
         "TextArray",
@@ -75,9 +68,8 @@
       false,
       false,
       false,
-      false,
       false
     ]
   },
-  "hash": "ae097d255057bd163c0e090ffd9d064cc39baceaae8d43d913f5969d3eedbb6a"
+  "hash": "d92f6414f2f74dd53cbdfc014a7ed4816895f043f59584a4b102b6b747d497ba"
 }
