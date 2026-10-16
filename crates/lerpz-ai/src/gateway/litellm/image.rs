@@ -1,8 +1,6 @@
 use std::time::Duration;
 
-use async_openai::types::images::{
-    CreateImageRequest, ImageModel, ImageOutputFormat, ImageQuality, ImageSize,
-};
+use async_openai::types::images::{CreateImageRequest, ImageModel, ImageSize};
 use base64::{Engine as _, engine::general_purpose::STANDARD as BASE64};
 use image::ImageFormat;
 use serde::Deserialize;
@@ -87,8 +85,6 @@ fn create_request(request: ImageRequest) -> Result<CreateImageRequest, UpstreamE
         prompt: request.prompt,
         n: Some(request.amount),
         size: Some(ImageSize::S1024x1024),
-        quality: Some(ImageQuality::Low),
-        output_format: Some(ImageOutputFormat::Png),
         user: request.user,
         ..Default::default()
     })
