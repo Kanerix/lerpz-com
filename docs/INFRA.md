@@ -66,7 +66,7 @@ graph TD
 
     EntraID[Entra ID]
     Graph[Microsoft Graph]
-    Portkey[Portkey]
+    LiteLLM[LiteLLM]
 
     User -->|HTTPS| Traefik
     Traefik --> www
@@ -82,10 +82,10 @@ graph TD
     api --> Postgres
     api --> Dragonfly
     api --> Storage
-    api --> Portkey
+    api --> LiteLLM
     artoo --> Postgres
     artoo --> Qdrant
-    artoo --> Portkey
+    artoo --> LiteLLM
     artoo --> Graph
     forge --> KubeAPI
 ```
@@ -107,23 +107,31 @@ creation endpoint.
 the product's features, grounding answers in a Qdrant collection rather than in
 the model alone, and looking the signed-in user up through Microsoft Graph. All
 model traffic, including chat, embeddings, image and video generation, is routed
-through [Portkey](https://portkey.ai) as a gateway rather than to a provider
-directly; `api` additionally holds Vertex AI configuration.
+through [LiteLLM](https://docs.litellm.ai) as a gateway rather than to a provider
+directly. Provider credentials and Vertex AI configuration live at the proxy.
+
+Artoo needs `/responses` and `/embeddings` under the configured proxy API base.
+Its `DEFAULT_EMBEDDING_MODEL` alias must resolve to the same embedding model and
+dimensions used to index the existing Qdrant collection. See the
+[service configuration](../README.md#configure-the-services) for proxy URL, scoped
+key and model alias settings. Do not expose LiteLLM keys to the frontend or inject
+them into Forge runtime pods. Generated runtimes do not inherit the API or Artoo
+environment.
 
 ## Agent management and runtime configuration
 
 The app reads public configuration at runtime through validated `publicEnv`,
 not Docker build arguments. In the local cluster, `just secrets` in `k8s/`
-loads `svc/app/.env.docker` into `app-env` and the API and Forge equivalents
-into `api-env` and `forge-env`.
+loads `svc/app/.env.docker` into `app-env` and the API, Artoo and Forge equivalents
+into `api-env`, `artoo-env` and `forge-env`.
 
-| Setting | Service | Local configuration |
-| ------- | ------- | ------------------- |
-| `PUBLIC_API_URL` | App | `https://api.lerpz.local` |
-| `PUBLIC_ENTRA_ID_SCOPE` | App | The full delegated API scope used for management and runtime access |
-| `PUBLIC_AGENT_RUNTIME_ORIGIN` | App | Optional; `https://container.lerpz.local` |
-| `FORGE_URL` | API | `http://forge:5000`, supplied through `api-env`, not by the API manifest |
-| `ALLOWED_ORIGINS` | API and Forge | `https://app.lerpz.local`, a single origin |
+| Setting                       | Service       | Local configuration                                                      |
+| ----------------------------- | ------------- | ------------------------------------------------------------------------ |
+| `PUBLIC_API_URL`              | App           | `https://api.lerpz.local`                                                |
+| `PUBLIC_ENTRA_ID_SCOPE`       | App           | The full delegated API scope used for management and runtime access      |
+| `PUBLIC_AGENT_RUNTIME_ORIGIN` | App           | Optional; `https://container.lerpz.local`                                |
+| `FORGE_URL`                   | API           | `http://forge:5000`, supplied through `api-env`, not by the API manifest |
+| `ALLOWED_ORIGINS`             | API and Forge | `https://app.lerpz.local`, a single origin                               |
 
 `FORGE_URL` must be a trusted HTTP or HTTPS origin with no credentials, path,
 query or fragment. The API builds Forge requests itself, with redirects,
@@ -160,12 +168,12 @@ and `AGENT_MEMORY_DEFAULT_SIZE` (a storage quantity such as `1Gi`). The image
 must listen on `0.0.0.0` at the configured runtime port without per-request
 environment variables. These infrastructure choices are not public API fields.
 
-After changing environment Secrets, restart the app, API and Forge pods.
-Changing runtime origin, port, image or CORS settings does not update existing
-runtimes. Recreate affected agents, reusing retained memory where needed.
-Forge remains internal for management, health and documentation; Traefik calls
-its ClusterIP Service for runtime ForwardAuth. Do not add a public Forge route
-or generate a browser client from its schema.
+After changing environment Secrets, restart the affected app, API, Artoo and
+Forge pods. Changing runtime origin, port, image or CORS settings does not
+update existing runtimes. Recreate affected agents, reusing retained memory
+where needed. Forge remains internal for management, health and documentation;
+Traefik calls its ClusterIP Service for runtime ForwardAuth. Do not add a public
+Forge route or generate a browser client from its schema.
 
 ## Kubernetes resources
 
@@ -185,8 +193,8 @@ layout. It places the application and data workloads in the `lerpz` namespace:
   resources, plus NetworkPolicies restricting Forge and runtime ingress.
 
 Traefik runs in its own namespace, installed with
-[`k8s/traefik/values.yaml`](../k8s/traefik/values.yaml). Entra ID, Microsoft Graph
-and Portkey remain external integrations, not workload hosting platforms.
+[`k8s/traefik/values.yaml`](../k8s/traefik/values.yaml). Entra ID, Microsoft
+Graph and LiteLLM remain external integrations, not workload hosting platforms.
 
 ## Local Kubernetes
 

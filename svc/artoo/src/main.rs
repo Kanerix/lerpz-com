@@ -5,7 +5,7 @@ use axum::response::Html;
 use axum::response::{IntoResponse, Redirect};
 use axum::routing::get;
 use http::Method;
-use lerpz_ai::gateway::portkey::build_client;
+use lerpz_ai::gateway::litellm::build_client;
 use lerpz_axum::middleware::azure::AzureConfig;
 use lerpz_axum::shutdown_signal;
 use qdrant_client::Qdrant;
@@ -66,11 +66,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     )
     .await?;
 
-    let agent_client = build_client(
-        &CONFIG.PORTKEY_BASE_URL,
-        &CONFIG.PORTKEY_API_KEY,
-        &CONFIG.PORTKEY_PROVIDER,
-    )?;
+    let agent_client = build_client(&CONFIG.LITELLM_BASE_URL, &CONFIG.LITELLM_API_KEY)?;
 
     let default_model = CONFIG.DEFAULT_MODEL.as_ref();
 

@@ -9,7 +9,7 @@ authors.workspace = true
 [dependencies]
 # Internal
 lerpz-axum = { workspace = true, features = ["azure", "oapi"] }
-lerpz-ai = { workspace = true, features = ["portkey", "rig"] }
+lerpz-ai = { workspace = true, features = ["litellm", "rig"] }
 lerpz-utils = { workspace = true }
 # AI & async
 rig-core = { workspace = true }

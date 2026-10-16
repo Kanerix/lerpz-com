@@ -66,7 +66,7 @@ their way around the product's features. The product UI does not call it yet.
 `api`, `artoo` and `forge` each validate Entra ID tokens. The browser sends its
 token to the public services, and `api` forwards agent management requests to
 the internal Forge service. Traefik also asks Forge to authorise runtime
-requests. Model traffic goes through [Portkey](https://portkey.ai) rather than
+requests. Model traffic goes through [LiteLLM](https://docs.litellm.ai) rather than
 to a provider directly. `www` is fully static and depends on nothing. Forge
 talks to a cluster rather than to the local infrastructure, which is why it
 sits behind its own Compose profile.
@@ -205,9 +205,14 @@ cp svc/artoo/.env.example svc/artoo/.env.docker
 cp svc/forge/.env.example svc/forge/.env.docker
 ```
 
-Do not quote values in these files. Configure provider credentials, model names,
-Google Cloud project details and your Entra registration, then use these local
-cluster values:
+Do not quote values in these files. Configure your Entra registration. In both
+`api` and `artoo`, set `LITELLM_BASE_URL` to the proxy API URL with `/v1` exactly
+once, and `LITELLM_API_KEY` to a separate key scoped to that service's models.
+Set the `DEFAULT_*_MODEL` values (and Artoo's `DEFAULT_MODEL`) to aliases
+registered at the proxy. Aliases containing slashes are forwarded unchanged.
+Provider credentials, including Vertex AI project details, belong at the proxy,
+not in the API environment. See [docs/INFRA.md](docs/INFRA.md#production-topology)
+for Artoo's Responses and embedding requirements. Use these local cluster values:
 
 | Service                 | Setting                         | Value                                                |
 | ----------------------- | ------------------------------- | ---------------------------------------------------- |
@@ -237,6 +242,11 @@ Prefix the browser variables with `PUBLIC_`. Remove `KUBECONFIG` from
 `svc/forge/.env.docker`; the Forge pod uses its mounted service-account token.
 The temporary Nginx runtime listens on port 8080 and proves provisioning and
 routing, but does not implement an agent API.
+
+Compose and Kubernetes load the ignored `.env.docker` files without
+gateway-specific wiring. Update API and Artoo's files, then recreate their Compose
+containers or run `just k8s secrets` and restart their Kubernetes pods. This
+repository does not host a LiteLLM container or define its service hostname.
 
 ### Create and deploy the cluster
 
