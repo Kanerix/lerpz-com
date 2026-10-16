@@ -23,6 +23,7 @@ let {
       icon={modelProviderIcon(provider)}
       class="size-full p-1"
       aria-label={label ?? "AI"}
+      aria-hidden="false"
     />
   </AvatarFallback>
 </Avatar>
