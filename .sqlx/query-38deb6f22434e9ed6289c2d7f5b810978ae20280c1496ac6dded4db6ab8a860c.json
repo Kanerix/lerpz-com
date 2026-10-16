@@ -1,0 +1,75 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO models\n                (display_name, description, deployment_name, provider, modalities, settings)\n            VALUES (COALESCE($1, $3), $2, $3, $4, COALESCE($5, '{}'::TEXT[]), $6)\n            ON CONFLICT (provider, deployment_name) DO UPDATE SET\n                display_name = COALESCE($1, models.display_name),\n                description = COALESCE($2, models.description),\n                modalities = COALESCE($5, models.modalities),\n                settings = models.settings || EXCLUDED.settings\n            RETURNING\n                id,\n                display_name,\n                description,\n                deployment_name,\n                provider,\n                modalities,\n                settings,\n                created_at,\n                updated_at",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "display_name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "description",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "deployment_name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 4,
+        "name": "provider",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 5,
+        "name": "modalities",
+        "type_info": "TextArray"
+      },
+      {
+        "ordinal": 6,
+        "name": "settings",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 7,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 8,
+        "name": "updated_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Text",
+        "Varchar",
+        "TextArray",
+        "Jsonb"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "38deb6f22434e9ed6289c2d7f5b810978ae20280c1496ac6dded4db6ab8a860c"
+}

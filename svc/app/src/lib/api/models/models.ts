@@ -235,6 +235,110 @@ export const createCreateModel = <TError = ErrorType<ProblemSchema>,
       > => {
       return createMutation(() => ({ ...getCreateModelMutationOptions(options?.()) }), queryClient);
     }
+    export type provisionModelsResponse200 = {
+  data: ModelResponse[]
+  status: 200
+}
+
+export type provisionModelsResponse401 = {
+  data: ProblemSchema
+  status: 401
+}
+
+export type provisionModelsResponse403 = {
+  data: ProblemSchema
+  status: 403
+}
+
+export type provisionModelsResponse500 = {
+  data: ProblemSchema
+  status: 500
+}
+
+export type provisionModelsResponse502 = {
+  data: ProblemSchema
+  status: 502
+}
+
+export type provisionModelsResponseSuccess = (provisionModelsResponse200) & {
+  headers: Headers;
+};
+export type provisionModelsResponseError = (provisionModelsResponse401 | provisionModelsResponse403 | provisionModelsResponse500 | provisionModelsResponse502) & {
+  headers: Headers;
+};
+
+export type provisionModelsResponse = (provisionModelsResponseSuccess | provisionModelsResponseError)
+
+export const getProvisionModelsUrl = () => {
+
+
+
+
+  return `/api/v1/models/provision`
+}
+
+/**
+ * Adds missing models and refreshes known metadata for matching provider and deployment names. Preserves model IDs, unrelated settings and database-only models. Requires the admin role. Only models visible to the API's LiteLLM key are provisioned. No models are deleted. Returns the provisioned models, ordered by provider and deployment name.
+ * @summary Provision models from LiteLLM
+ */
+export const provisionModels = async ( options?: RequestInit): Promise<provisionModelsResponse> => {
+
+  return customFetch<provisionModelsResponse>(getProvisionModelsUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+export const getProvisionModelsMutationOptions = <TError = ErrorType<ProblemSchema>,
+    TContext = unknown>(options?: { mutation?:CreateMutationOptions<Awaited<ReturnType<typeof provisionModels>>, TError,void, TContext>, request?: SecondParameter<typeof customFetch>}
+): CreateMutationOptions<Awaited<ReturnType<typeof provisionModels>>, TError,void, TContext> => {
+
+const mutationKey = ['provisionModels'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof provisionModels>>, void> = () => {
+
+
+          return  provisionModels(requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ProvisionModelsMutationResult = NonNullable<Awaited<ReturnType<typeof provisionModels>>>
+
+    export type ProvisionModelsMutationError = ErrorType<ProblemSchema>
+
+    /**
+ * @summary Provision models from LiteLLM
+ */
+export const createProvisionModels = <TError = ErrorType<ProblemSchema>,
+    TContext = unknown>(options?: () => { mutation?:CreateMutationOptions<Awaited<ReturnType<typeof provisionModels>>, TError,void, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: () => QueryClient): CreateMutationResult<
+        Awaited<ReturnType<typeof provisionModels>>,
+        TError,
+        void,
+        TContext
+      > => {
+      return createMutation(() => ({ ...getProvisionModelsMutationOptions(options?.()) }), queryClient);
+    }
     export type getModelResponse200 = {
   data: ModelResponse
   status: 200

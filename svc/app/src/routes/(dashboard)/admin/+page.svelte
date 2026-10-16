@@ -2,6 +2,7 @@
 import Icon from "@iconify/svelte";
 import {
     Badge,
+    Button,
     Card,
     CardContent,
     CardDescription,
@@ -9,13 +10,54 @@ import {
     CardTitle,
     ScrollArea,
 } from "@lerpz/ui";
+import { useQueryClient } from "@tanstack/svelte-query";
+import { onDestroy } from "svelte";
+import { toast } from "svelte-sonner";
 import { goto } from "$app/navigation";
+import { provisionModels } from "$lib/api/models/models.js";
 import { msalStore } from "$lib/auth/msal.svelte.js";
+import { showError } from "$lib/components/error-dialog/index.js";
+import { queryKeys } from "$lib/query/keys.js";
 
 // Guard the route itself: hiding the sidebar entry isn't enough since a user
 // could navigate here directly. Anyone without the Lerpz.Admin role is bounced
 // back to the dashboard root.
 const isAdmin = $derived(msalStore.hasRole("Lerpz.Admin"));
+const accountKey = $derived(msalStore.accountKey);
+const queryClient = useQueryClient();
+let provisioning = $state(false);
+let disposed = false;
+
+onDestroy(() => {
+    disposed = true;
+});
+
+async function provision() {
+    const submissionAccount = accountKey;
+    if (disposed || !isAdmin || !submissionAccount || provisioning) return;
+
+    provisioning = true;
+    try {
+        const response = await provisionModels();
+        if (response.status !== 200) throw response.data;
+        await queryClient.invalidateQueries({
+            queryKey: queryKeys.models.all(submissionAccount),
+            refetchType:
+                !disposed && submissionAccount === accountKey
+                    ? "active"
+                    : "none",
+        });
+        if (disposed || submissionAccount !== accountKey) return;
+        const count = response.data.length;
+        toast.success("Models provisioned", {
+            description: `Synced ${count} ${count === 1 ? "model" : "models"} from LiteLLM.`,
+        });
+    } catch (err) {
+        if (!disposed && submissionAccount === accountKey) showError(err);
+    } finally {
+        provisioning = false;
+    }
+}
 
 $effect(() => {
     if (!isAdmin) {
@@ -65,6 +107,31 @@ const sections: AdminSection[] = [
     </p>
 
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <Card class="flex h-full flex-col">
+        <CardHeader>
+          <div class="flex items-center gap-2">
+            <Icon icon="fa6-solid:database" class="size-4 text-muted-foreground" />
+            <CardTitle>Models</CardTitle>
+          </div>
+          <CardDescription>Import models from LiteLLM and refresh their metadata.</CardDescription>
+        </CardHeader>
+        <CardContent class="mt-auto flex flex-col gap-3">
+          <p class="text-sm text-muted-foreground">Database-only models are kept.</p>
+          <Button
+            variant="outline"
+            disabled={provisioning || !accountKey}
+            aria-busy={provisioning}
+            onclick={provision}
+          >
+            {#if provisioning}
+              <Icon icon="fa6-solid:spinner" class="animate-spin" aria-hidden="true" />
+            {:else}
+              <Icon icon="fa6-solid:arrows-rotate" aria-hidden="true" />
+            {/if}
+            {provisioning ? "Provisioning…" : "Provision models"}
+          </Button>
+        </CardContent>
+      </Card>
       {#each sections as section (section.title)}
         <Card class="flex h-full flex-col">
           <CardHeader>

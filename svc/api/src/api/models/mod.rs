@@ -10,6 +10,7 @@ use utoipa_axum::{router::OpenApiRouter, routes};
 mod create;
 mod delete;
 mod list;
+mod provision;
 mod read;
 mod update;
 
@@ -52,5 +53,6 @@ pub struct ModelResponse {
 pub fn router() -> OpenApiRouter<AppState> {
     OpenApiRouter::new()
         .routes(routes!(list::handler, create::handler))
+        .routes(routes!(provision::handler))
         .routes(routes!(read::handler, update::handler, delete::handler))
 }
