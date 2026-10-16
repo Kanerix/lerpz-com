@@ -40,6 +40,7 @@ in
       kubernetes-helm
       kind
       mirrord
+      watchexec
       terraform
       gh
       nixfmt

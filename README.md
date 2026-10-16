@@ -108,8 +108,8 @@ Enter the development shell from the repository root:
 devenv shell
 ```
 
-The shell installs the Rust toolchain and Bun, then installs the workspace's Bun
-dependencies. It also provides every repository CLI:
+The shell installs the Rust toolchain, Node.js and Bun, then installs the
+workspace's Bun dependencies. It also provides every repository CLI:
 
 | CLI                                 | Use                                                     |
 | ----------------------------------- | ------------------------------------------------------- |
@@ -118,6 +118,7 @@ dependencies. It also provides every repository CLI:
 | `nix`, `devenv`                     | Reproducible development shell                          |
 | `rustc`, `cargo`                    | Rust compiler and package tooling                       |
 | `bun`                               | TypeScript dependencies, checks and development servers |
+| `node`                              | Vite runtime for local Kubernetes development           |
 | `just`                              | Project task recipes                                    |
 | `sqlx`                              | PostgreSQL migrations and offline query metadata        |
 | `cargo-expand`                      | Rust macro expansion                                    |
@@ -125,7 +126,8 @@ dependencies. It also provides every repository CLI:
 | `kubectl`                           | Kubernetes resources and logs                           |
 | `helm`                              | Traefik installation                                    |
 | `kind`                              | Local Kubernetes cluster                                |
-| `mirrord`                           | Run a local Rust service against the cluster            |
+| `mirrord`                           | Run a local service against the cluster                 |
+| `watchexec`                         | Rebuild and restart local Rust services on changes      |
 | `terraform`                         | Cloud infrastructure                                    |
 | `gh`                                | GitHub Actions, pull requests and issues                |
 | `nixfmt`                            | Nix formatting                                          |
@@ -133,8 +135,8 @@ dependencies. It also provides every repository CLI:
 | `rg`, `fd`, `sd`, `jaq`, `ast-grep` | Repository search and structured edits                  |
 
 Without devenv, install all of the tools above yourself, together with the Rust
-edition 2024 nightly toolchain and Bun 1.4 or newer. Docker and Git remain host
-prerequisites because the development shell does not provide them.
+edition 2024 nightly toolchain, Node.js and Bun 1.4 or newer. Docker and Git remain
+host prerequisites because the development shell does not provide them.
 
 ### Quick start
 
@@ -290,28 +292,43 @@ Useful cluster commands:
 | `kubectl -n lerpz rollout restart deploy/app deploy/api deploy/artoo deploy/forge` | Restart services after environment changes         |
 | `just k8s down`                                                                    | Delete the cluster and all data stored in it       |
 
-### Run Rust services locally with mirrord
+### Run services locally with mirrord
 
-Keep the cluster running, then replace one deployed Rust service with a locally
-compiled process:
+Keep the cluster running, then replace a deployed service with a local process.
+Run each command in a separate terminal:
 
 ```sh
+just k8s local app
+just k8s local www
 just k8s local api
 just k8s local artoo
 just k8s local forge
 ```
 
-The recipe builds the selected debug binary locally, imports the target pod's
-environment and steals its incoming traffic. Outgoing calls and DNS still use
-the cluster, so the local API can reach `postgres`, `dragonfly` and `forge` by
-their Kubernetes names. Press Ctrl-C to return traffic to the deployed pod.
-Re-run the command after code changes. It does not rebuild or reload a container
-image.
+For `app` and `www`, the recipe starts Vite with hot reload on the existing
+cluster HTTPS URLs: <https://app.lerpz.local> and <https://lerpz.local> (or
+<https://www.lerpz.local>). It imports only the pod's `PUBLIC_*` environment
+variables and keeps development mode, outgoing connections and DNS local. Run
+`bun install` first if the workspace dependencies are not installed. The local
+Vite port must be free: 3001 for `app`, 3000 for `www`.
 
-The local process handles real cluster requests and modifies real local cluster
-data. Only run trusted code. The Svelte applications continue to use their normal
-local development servers or deployed images; the mirrord recipes cover the Rust
-services only.
+For Rust services, `watchexec` builds the selected debug binary locally and
+starts it through mirrord. It watches the selected service, shared crates,
+workspace manifests, toolchain configuration, SQLx cache and migrations. On a
+change, it stops the local session, rebuilds and starts a new session. If a build
+fails, it waits for the next edit without starting the old binary. Re-enter the
+devenv shell after updating the repository to make `watchexec` available.
+
+Mirrord imports the target pod's environment. Outgoing calls and DNS use the
+cluster, so the local API can reach `postgres`, `dragonfly` and `forge` by their
+Kubernetes names. Traffic returns to the deployed pod during rebuilds. Secret
+changes still require `just k8s secrets`, a pod restart and restarting the local
+command.
+
+Both modes steal incoming traffic from the deployed pod without rebuilding or
+reloading a container image. Press Ctrl-C to return traffic to the pod. The local
+process handles real cluster requests and can modify local cluster data. Only run
+trusted code.
 
 
 ## Running the stack

@@ -70,15 +70,43 @@ build:
     docker build -f {{ root }}/svc/artoo/Dockerfile -t lerpz/artoo:{{ tag }} {{ root }}
     docker build -f {{ root }}/svc/forge/Dockerfile -t lerpz/forge:{{ tag }} {{ root }}
 
-# Run api, artoo or forge locally with the deployed pod's traffic and environment
+# Watch and run app, www, api, artoo or forge locally with the deployed pod's traffic and environment
 local SERVICE:
-    @case {{ quote(SERVICE) }} in api|artoo|forge) ;; *) echo "Expected a Rust service: api, artoo or forge" >&2; exit 1 ;; esac
-    @command -v mirrord >/dev/null || { echo "Install mirrord or enter the devenv shell before running this recipe" >&2; exit 1; }
-    @kubectl --context kind-{{ cluster }} get namespace {{ ns }} >/dev/null 2>&1 || { echo "The {{ ns }} namespace is not deployed. Run 'just k8s bootstrap' first." >&2; exit 1; }
-    @kubectl --context kind-{{ cluster }} --namespace {{ ns }} get {{ quote("deployment/" + SERVICE) }} >/dev/null 2>&1 || { echo "The {{ SERVICE }} Deployment is not installed. Run 'just k8s bootstrap' first." >&2; exit 1; }
+    #!/usr/bin/env bash
+    set -euo pipefail
+    case {{ quote(SERVICE) }} in app|www|api|artoo|forge) ;; *) echo "Expected a service: app, www, api, artoo or forge" >&2; exit 1 ;; esac
+    command -v mirrord >/dev/null || { echo "Install mirrord or enter the devenv shell before running this recipe" >&2; exit 1; }
+    kubectl --context kind-{{ cluster }} get namespace {{ ns }} >/dev/null 2>&1 || { echo "The {{ ns }} namespace is not deployed. Run 'just k8s bootstrap' first." >&2; exit 1; }
+    kubectl --context kind-{{ cluster }} --namespace {{ ns }} get {{ quote("deployment/" + SERVICE) }} >/dev/null 2>&1 || { echo "The {{ SERVICE }} Deployment is not installed. Run 'just k8s bootstrap' first." >&2; exit 1; }
     kubectl --context kind-{{ cluster }} --namespace {{ ns }} rollout status {{ quote("deployment/" + SERVICE) }} --timeout=60s
+    case {{ quote(SERVICE) }} in
+        app|www)
+            command -v node >/dev/null || { echo "Install Node.js or enter the devenv shell before running this recipe" >&2; exit 1; }
+            cd {{ quote(justfile_directory() + "/" + root + "/svc/" + SERVICE) }}
+            NODE_ENV=development __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS=.lerpz.local \
+                exec mirrord exec --context kind-{{ cluster }} --target-namespace {{ ns }} \
+                --target {{ quote("deployment/" + SERVICE + "/container/" + SERVICE) }} \
+                --config-file {{ quote(justfile_directory() + "/mirrord.json") }} \
+                --override-env-vars-include 'PUBLIC_*' --no-outgoing --no-remote-dns \
+                -- node node_modules/vite/bin/vite.js --host 0.0.0.0 --strictPort
+            ;;
+        *)
+            command -v watchexec >/dev/null || { echo "Install watchexec or re-enter the devenv shell before running this recipe" >&2; exit 1; }
+            exec watchexec --restart --shell=none --stop-signal SIGINT --stop-timeout 10s --debounce 500ms \
+                --watch {{ quote(root + "/svc/" + SERVICE) }} --watch {{ root }}/crates \
+                --watch {{ root }}/Cargo.toml --watch {{ root }}/Cargo.lock --watch {{ root }}/rust-toolchain.toml \
+                --watch {{ root }}/.sqlx --watch {{ root }}/migrations \
+                -- just --justfile {{ quote(justfile_directory() + "/justfile") }} \
+                --working-directory {{ quote(justfile_directory()) }} _local-rust {{ quote(SERVICE) }}
+            ;;
+    esac
+
+[private]
+_local-rust SERVICE:
+    #!/usr/bin/env bash
+    set -euo pipefail
     SQLX_OFFLINE=true cargo build --manifest-path {{ root }}/Cargo.toml --package {{ quote(SERVICE) }} --bin {{ quote(SERVICE) }} --target-dir {{ root }}/target
-    mirrord exec --context kind-{{ cluster }} --target-namespace {{ ns }} \
+    exec mirrord exec --context kind-{{ cluster }} --target-namespace {{ ns }} \
         --target {{ quote("deployment/" + SERVICE + "/container/" + SERVICE) }} \
         --config-file mirrord.json -- {{ quote(root + "/target/debug/" + SERVICE) }}
 
