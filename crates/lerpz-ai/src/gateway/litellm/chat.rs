@@ -86,23 +86,24 @@ fn chat_events(
     mut stream: impl Stream<Item = Result<Value, OpenAIError>> + Send + Unpin + 'static,
 ) -> ChatStream {
     Box::pin(async_stream::stream! {
+        let mut refusal = String::new();
         while let Some(chunk) = stream.next().await {
             let chunk = match chunk {
                 Ok(chunk) => chunk,
                 Err(error) => {
                     yield Err(classify_openai_error(error));
-                    break;
+                    return;
                 }
             };
 
             if chunk.get("error").is_some_and(|error| !error.is_null()) {
                 yield Err(classify_error(&chunk.to_string()));
-                break;
+                return;
             }
 
             if prompt_is_filtered(&chunk) {
                 yield Ok(ChatEvent::Filtered);
-                break;
+                return;
             }
 
             let Some(choice) = chunk.get("choices")
@@ -113,32 +114,38 @@ fn chat_events(
             };
 
             let delta = &choice["delta"];
-            if let Some(refusal) = delta.get("refusal")
-                .and_then(Value::as_str)
-                .filter(|refusal| !refusal.is_empty())
-            {
-                yield Err(UpstreamError {
-                    kind: ErrorKind::User,
-                    message: refusal.to_string(),
-                });
-                break;
+            if let Some(fragment) = delta.get("refusal").and_then(Value::as_str) {
+                refusal.push_str(fragment);
             }
 
-            if let Some(reasoning) = reasoning_text(delta) {
-                yield Ok(ChatEvent::Reasoning(reasoning));
+            if refusal.is_empty() {
+                if let Some(reasoning) = reasoning_text(delta) {
+                    yield Ok(ChatEvent::Reasoning(reasoning));
+                }
+
+                if let Some(content) = delta.get("content")
+                    .and_then(Value::as_str)
+                    .filter(|content| !content.is_empty())
+                {
+                    yield Ok(ChatEvent::Message(content.to_string()));
+                }
             }
 
-            if let Some(content) = delta.get("content")
-                .and_then(Value::as_str)
-                .filter(|content| !content.is_empty())
-            {
-                yield Ok(ChatEvent::Message(content.to_string()));
-            }
-
-            if choice.get("finish_reason").and_then(Value::as_str) == Some("content_filter") {
+            let finish_reason = choice.get("finish_reason").and_then(Value::as_str);
+            if finish_reason == Some("content_filter") {
                 yield Ok(ChatEvent::Filtered);
+                return;
+            }
+            if !refusal.is_empty() && finish_reason.is_some() {
                 break;
             }
+        }
+
+        if !refusal.is_empty() {
+            yield Err(UpstreamError {
+                kind: ErrorKind::User,
+                message: refusal,
+            });
         }
     })
 }
@@ -177,7 +184,7 @@ fn reasoning_text(delta: &Value) -> Option<String> {
     {
         text.push_str(reasoning);
     }
-    (!text.trim().is_empty()).then_some(text)
+    (!text.is_empty()).then_some(text)
 }
 
 fn append_reasoning_text(value: &Value, text: &mut String) {
