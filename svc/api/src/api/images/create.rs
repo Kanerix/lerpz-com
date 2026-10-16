@@ -10,7 +10,7 @@ use base64::{Engine as _, engine::general_purpose::STANDARD as BASE64};
 use chrono::Utc;
 use image::ImageReader;
 use lerpz_ai::gateway::{
-    ImageEvent, ImageGeneration, ImageRequest as ImageGenRequest, litellm::Provider,
+    ImageEvent, ImageGeneration, ImageRequest as ImageGenRequest, UpstreamError, litellm::Provider,
 };
 use lerpz_axum::{
     middleware::azure::AzureAccessToken,
@@ -37,6 +37,24 @@ use crate::{
 /// can't measure. The client can do nothing different about any of them.
 const UNREADABLE_IMAGE_DETAIL: &str =
     "The model provider returned an image that could not be read.";
+
+fn generation_problem(upstream: UpstreamError) -> Problem {
+    let problem = if upstream.is_user() {
+        Problem::new(
+            StatusCode::BAD_REQUEST,
+            "Image generation rejected",
+            upstream.message.clone(),
+        )
+    } else {
+        Problem::new(
+            StatusCode::BAD_GATEWAY,
+            "Image generation failed",
+            "The model provider could not generate this image.",
+        )
+    };
+
+    problem.with_error(upstream)
+}
 
 #[derive(Debug, Deserialize, ToSchema)]
 pub struct ImageRequest {
@@ -127,13 +145,7 @@ pub async fn handler(
     let mut stream = Provider
         .generate_image(openai.as_ref(), request)
         .await
-        .map_err(|err| {
-            Problem::new(
-                StatusCode::BAD_GATEWAY,
-                "Image generation failed",
-                err.message,
-            )
-        })?;
+        .map_err(generation_problem)?;
 
     let meta_client = lerpz_metadata::Client::from_pool(database);
     let prompt = body.prompt;
@@ -143,20 +155,7 @@ pub async fn handler(
             let event = match event {
                 Ok(event) => event,
                 Err(upstream) => {
-                    let problem: Problem = if upstream.is_user() {
-                        Problem::new(
-                            StatusCode::BAD_REQUEST,
-                            "Image generation rejected",
-                            upstream.message.clone(),
-                        )
-                    } else {
-                        Problem::new(
-                            StatusCode::BAD_GATEWAY,
-                            "Image generation failed",
-                            "The model provider could not generate this image.",
-                        )
-                    };
-                    yield Ok(problem.with_error(upstream).into_event());
+                    yield Ok(generation_problem(upstream).into_event());
                     break;
                 }
             };

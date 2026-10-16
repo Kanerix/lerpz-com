@@ -116,6 +116,12 @@ pub fn classify_error(raw: &str) -> UpstreamError {
 #[cfg(feature = "litellm")]
 pub(crate) fn classify_openai_error(error: async_openai::error::OpenAIError) -> UpstreamError {
     match error {
+        // async-openai wraps unparsed HTTP 5xx bodies in the message field.
+        async_openai::error::OpenAIError::ApiError(error)
+            if error.code.is_none() && error.r#type.is_none() =>
+        {
+            classify_error(&error.message)
+        }
         async_openai::error::OpenAIError::ApiError(error) => {
             classify_error(&serde_json::json!({"error": error}).to_string())
         }
@@ -195,6 +201,39 @@ mod tests {
         let upstream = super::classify_openai_error(error);
         assert!(upstream.is_user());
         assert_eq!(upstream.message, "Blocked.");
+    }
+
+    #[cfg(feature = "litellm")]
+    #[test]
+    fn classifies_openai_errors_with_unparsed_response_bodies() {
+        for (message, kind, expected) in [
+            (
+                r#"{"error":{"message":"Unavailable","debug":"internal details"}}"#,
+                ErrorKind::Provider,
+                "Unavailable",
+            ),
+            (
+                r#"{"error":{"message":"Blocked","code":"moderation_blocked"}}"#,
+                ErrorKind::User,
+                "Blocked",
+            ),
+            (
+                r#"{"debug":"internal details"}"#,
+                ErrorKind::Provider,
+                "The provider returned an unexpected error.",
+            ),
+            ("Unavailable", ErrorKind::Provider, "Unavailable"),
+        ] {
+            let error = async_openai::error::OpenAIError::ApiError(async_openai::error::ApiError {
+                message: message.to_string(),
+                r#type: None,
+                param: None,
+                code: None,
+            });
+            let upstream = super::classify_openai_error(error);
+            assert_eq!(upstream.kind, kind);
+            assert_eq!(upstream.message, expected);
+        }
     }
 
     use super::{ErrorKind, classify_error, humanize_error};

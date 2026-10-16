@@ -22,18 +22,6 @@ struct CreateVideoRequest {
     seconds: u16,
 }
 
-impl AsyncTryFrom<CreateVideoRequest> for reqwest::multipart::Form {
-    type Error = OpenAIError;
-
-    async fn try_from(request: CreateVideoRequest) -> Result<Self, Self::Error> {
-        Ok(Self::new()
-            .text("model", request.model)
-            .text("prompt", request.prompt)
-            .text("size", request.size)
-            .text("seconds", request.seconds.to_string()))
-    }
-}
-
 #[derive(Debug, Deserialize)]
 struct VideoResource {
     id: String,
@@ -77,22 +65,38 @@ impl VideoGeneration for Provider {
             height,
             duration: u32::from(request.seconds),
         };
+
         let video = client
             .media
             .videos()
             .create_byot::<_, VideoResource>(request)
             .await
             .map_err(classify_openai_error)?;
+
         if video.id.trim().is_empty() {
             return Err(UpstreamError::provider(
                 "The video provider returned no job identifier.",
             ));
         }
+
         video_metadata(&video, requested)?;
+
         Ok(VideoJob::new(
             video.id.clone(),
             poll_video(client.media.clone(), video, requested),
         ))
+    }
+}
+
+impl AsyncTryFrom<CreateVideoRequest> for reqwest::multipart::Form {
+    type Error = OpenAIError;
+
+    async fn try_from(request: CreateVideoRequest) -> Result<Self, Self::Error> {
+        Ok(Self::new()
+            .text("model", request.model)
+            .text("prompt", request.prompt)
+            .text("size", request.size)
+            .text("seconds", request.seconds.to_string()))
     }
 }
 
@@ -138,6 +142,7 @@ fn poll_video(
                     break;
                 }
             };
+
             match video.status {
                 VideoStatus::Completed => {
                     yield completed_video(&client, &video, metadata).await;
@@ -153,12 +158,15 @@ fn poll_video(
                 }
                 VideoStatus::Queued | VideoStatus::InProgress => {}
             }
+
             if attempts >= MAX_POLL_ATTEMPTS {
                 yield Err(UpstreamError::provider("Video generation timed out."));
                 break;
             }
+
             tokio::time::sleep(POLL_INTERVAL).await;
             attempts += 1;
+
             video = match client.videos().retrieve_byot::<_, VideoResource>(&operation_name).await {
                 Ok(video) => video,
                 Err(error) => {
@@ -166,6 +174,7 @@ fn poll_video(
                     break;
                 }
             };
+
             if video.id != operation_name {
                 yield Err(UpstreamError::provider("The video provider returned a different job identifier."));
                 break;
@@ -207,10 +216,12 @@ fn video_metadata(
         Some(size) => parse_size(size)?,
         None => (requested.width, requested.height),
     };
+
     let duration = match &video.seconds {
         Some(seconds) => parse_duration(seconds)?,
         None => requested.duration,
     };
+
     Ok(VideoMetadata {
         width,
         height,
@@ -235,6 +246,7 @@ fn parse_duration(seconds: &Value) -> Result<u32, UpstreamError> {
             .and_then(|seconds| u32::try_from(seconds).ok()),
         _ => None,
     };
+
     duration.filter(|duration| *duration > 0).ok_or_else(|| {
         UpstreamError::provider("The video provider returned an invalid video duration.")
     })

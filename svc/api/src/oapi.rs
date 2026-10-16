@@ -34,7 +34,7 @@ pub(crate) const HEALTH_TAG: &str = "health";
     ),
     tags(
         (name = CHATS_TAG, description = "Manage AI conversations and stream responses via Server-Sent Events."),
-        (name = IMAGES_TAG, description = "Generate and edit images using AI models with real-time streaming previews."),
+        (name = IMAGES_TAG, description = "Generate and edit images using AI models, with completed images delivered via Server-Sent Events."),
         (name = VIDEOS_TAG, description = "Generate videos using AI models and analyse them for titles and tags."),
         (name = ENHANCE_TAG, description = "Refine raw prompts into richer, model-ready prompts for chat, image, and video generation."),
         (name = MODELS_TAG, description = "Discover and manage the AI models available to your organization."),

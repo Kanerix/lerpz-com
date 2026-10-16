@@ -47,9 +47,9 @@ tracing-subscriber = { workspace = true, features = ["env-filter"] }
 # Serde
 serde = { workspace = true }
 # Utilities
-async-openai = { workspace = true, features = ["byot", "chat-completion", "image", "audio", "video"] }
+async-openai = { workspace = true, features = ["chat-completion"] }
 base64 = { workspace = true }
-image = { workspace = true, features = ["jpeg", "png"] }
+image = { workspace = true, default-features = true, features = ["jpeg", "png"] }
 chrono = { workspace = true }
 dotenvy = { workspace = true }
 secrecy = { workspace = true }

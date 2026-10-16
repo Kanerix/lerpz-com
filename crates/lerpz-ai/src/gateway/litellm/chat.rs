@@ -1,12 +1,31 @@
-use litellm_rust::ChatRequest as LiteLLMChatRequest;
+use async_openai::error::OpenAIError;
+use serde::Serialize;
 use serde_json::Value;
-use tokio_stream::StreamExt as _;
+use tokio_stream::{Stream, StreamExt as _};
 
 use crate::gateway::{
-    ChatEvent, ChatGeneration, ChatMessage, ChatRequest, ChatStream, UpstreamError, classify_error,
+    ChatEvent, ChatGeneration, ChatMessage, ChatRequest, ChatStream, ErrorKind, UpstreamError,
+    classify_error, error::classify_openai_error,
 };
 
-use super::{Client, Provider, error::upstream_error};
+use super::{Client, Provider};
+
+#[derive(Serialize)]
+struct CompletionRequest {
+    model: String,
+    messages: Vec<CompletionMessage>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    user: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    reasoning_effort: Option<&'static str>,
+    stream: bool,
+}
+
+#[derive(Serialize)]
+struct CompletionMessage {
+    role: &'static str,
+    content: String,
+}
 
 impl ChatGeneration for Provider {
     type Client = Client;
@@ -16,30 +35,39 @@ impl ChatGeneration for Provider {
         client: &Self::Client,
         request: ChatRequest,
     ) -> Result<ChatStream, UpstreamError> {
+        // Typed SDK chunks omit provider-specific reasoning fields.
         let stream = client
-            .sdk
-            .stream_completion(create_request(request))
+            .openai()
+            .chat()
+            .create_stream_byot::<_, Value>(create_request(request))
             .await
-            .map_err(upstream_error)?;
+            .map_err(classify_openai_error)?;
 
         Ok(chat_events(stream))
     }
 }
 
-fn create_request(request: ChatRequest) -> LiteLLMChatRequest {
-    let mut upstream = LiteLLMChatRequest::new(format!("gateway/{}", request.model));
-    for message in request.messages {
-        upstream = match message {
-            ChatMessage::User(content) => upstream.message("user", content),
-            ChatMessage::Assistant(content) => upstream.message("assistant", content),
-        };
+fn create_request(request: ChatRequest) -> CompletionRequest {
+    CompletionRequest {
+        model: request.model,
+        messages: request
+            .messages
+            .into_iter()
+            .map(|message| match message {
+                ChatMessage::User(content) => CompletionMessage {
+                    role: "user",
+                    content,
+                },
+                ChatMessage::Assistant(content) => CompletionMessage {
+                    role: "assistant",
+                    content,
+                },
+            })
+            .collect(),
+        user: request.user,
+        reasoning_effort: request.reasoning.as_deref().map(reasoning_effort),
+        stream: true,
     }
-    upstream.user = request.user;
-    upstream.reasoning_effort = request
-        .reasoning
-        .as_deref()
-        .map(|level| Value::String(reasoning_effort(level).to_string()));
-    upstream
 }
 
 fn reasoning_effort(value: &str) -> &'static str {
@@ -52,6 +80,67 @@ fn reasoning_effort(value: &str) -> &'static str {
         "xhigh" => "xhigh",
         _ => "low",
     }
+}
+
+fn chat_events(
+    mut stream: impl Stream<Item = Result<Value, OpenAIError>> + Send + Unpin + 'static,
+) -> ChatStream {
+    Box::pin(async_stream::stream! {
+        while let Some(chunk) = stream.next().await {
+            let chunk = match chunk {
+                Ok(chunk) => chunk,
+                Err(error) => {
+                    yield Err(classify_openai_error(error));
+                    break;
+                }
+            };
+
+            if chunk.get("error").is_some_and(|error| !error.is_null()) {
+                yield Err(classify_error(&chunk.to_string()));
+                break;
+            }
+
+            if prompt_is_filtered(&chunk) {
+                yield Ok(ChatEvent::Filtered);
+                break;
+            }
+
+            let Some(choice) = chunk.get("choices")
+                .and_then(Value::as_array)
+                .and_then(|choices| choices.first())
+            else {
+                continue;
+            };
+
+            let delta = &choice["delta"];
+            if let Some(refusal) = delta.get("refusal")
+                .and_then(Value::as_str)
+                .filter(|refusal| !refusal.is_empty())
+            {
+                yield Err(UpstreamError {
+                    kind: ErrorKind::User,
+                    message: refusal.to_string(),
+                });
+                break;
+            }
+
+            if let Some(reasoning) = reasoning_text(delta) {
+                yield Ok(ChatEvent::Reasoning(reasoning));
+            }
+
+            if let Some(content) = delta.get("content")
+                .and_then(Value::as_str)
+                .filter(|content| !content.is_empty())
+            {
+                yield Ok(ChatEvent::Message(content.to_string()));
+            }
+
+            if choice.get("finish_reason").and_then(Value::as_str) == Some("content_filter") {
+                yield Ok(ChatEvent::Filtered);
+                break;
+            }
+        }
+    })
 }
 
 fn prompt_is_filtered(raw: &Value) -> bool {
@@ -71,40 +160,39 @@ fn prompt_is_filtered(raw: &Value) -> bool {
         })
 }
 
-fn chat_events(mut stream: litellm_rust::ChatStream) -> ChatStream {
-    Box::pin(async_stream::stream! {
-        while let Some(chunk) = stream.next().await {
-            let chunk = match chunk {
-                Ok(chunk) => chunk,
-                Err(error) => {
-                    yield Err(upstream_error(error));
-                    break;
-                }
-            };
+fn reasoning_text(delta: &Value) -> Option<String> {
+    let mut text = String::new();
+    if let Some(details) = delta
+        .get("reasoning_details")
+        .and_then(Value::as_array)
+        .filter(|details| !details.is_empty())
+    {
+        for detail in details {
+            append_reasoning_text(detail, &mut text);
+        }
+    } else if let Some(reasoning) = delta
+        .get("reasoning_content")
+        .and_then(Value::as_str)
+        .or_else(|| delta.get("reasoning").and_then(Value::as_str))
+    {
+        text.push_str(reasoning);
+    }
+    (!text.trim().is_empty()).then_some(text)
+}
 
-            if let Some(raw) = &chunk.raw {
-                if raw.get("error").is_some_and(|error| !error.is_null()) {
-                    yield Err(classify_error(&raw.to_string()));
-                    break;
-                }
-                if prompt_is_filtered(raw) {
-                    yield Ok(ChatEvent::Filtered);
-                    break;
-                }
-            }
-
-            if let Some(reasoning) = chunk.reasoning.and_then(|reasoning| reasoning.text()) {
-                yield Ok(ChatEvent::Reasoning(reasoning));
-            }
-            if !chunk.content.is_empty() {
-                yield Ok(ChatEvent::Message(chunk.content));
-            }
-            if chunk.raw.as_ref()
-                .and_then(|raw| raw.pointer("/choices/0/finish_reason"))
-                .and_then(Value::as_str) == Some("content_filter")
-            {
-                yield Ok(ChatEvent::Filtered);
+fn append_reasoning_text(value: &Value, text: &mut String) {
+    match value {
+        Value::String(part) => text.push_str(part),
+        Value::Array(parts) => {
+            for part in parts {
+                append_reasoning_text(part, text);
             }
         }
-    })
+        Value::Object(detail) => {
+            if let Some(part) = detail.get("text").or_else(|| detail.get("summary")) {
+                append_reasoning_text(part, text);
+            }
+        }
+        _ => {}
+    }
 }

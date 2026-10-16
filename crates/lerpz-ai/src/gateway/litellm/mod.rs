@@ -2,10 +2,10 @@
 //!
 //! Configure the proxy's API URL and key, then pass the client to [`Provider`].
 //! Model aliases, including aliases containing slashes, reach the proxy unchanged.
-//! Chat and images use the LiteLLM SDK. Video uses the typed OpenAI-compatible
-//! video API to return the real job identifier before polling. Images emit only
-//! completed events, since the SDK does not support partial previews. The optional
-//! `rig` feature provides a `build_client` function for Rig.
+//! All generation uses the proxy's OpenAI-compatible API through `async-openai`.
+//! Video returns the job identifier before polling. Images emit only completed
+//! events, not partial previews. The optional `rig` feature provides a
+//! `build_client` function for Rig.
 //!
 //! ```no_run
 //! use lerpz_ai::gateway::{
@@ -40,14 +40,13 @@ mod client;
 mod config;
 mod error;
 mod image;
+#[cfg(feature = "rig")]
+mod rig;
 mod video;
 
 pub use client::Client;
 pub use config::LiteLLMConfig;
 pub use error::{Error, Result};
-#[cfg(feature = "rig")]
-mod rig;
-
 #[cfg(feature = "rig")]
 pub use rig::build_client;
 
