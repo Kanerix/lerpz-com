@@ -1,5 +1,6 @@
 <script lang="ts">
 import { cn } from "@lerpz/ui/lib/utils";
+import { resolveModelSelection } from "$lib/ai/model-provider.js";
 import { filterModelsByModality, type Model } from "$lib/ai/models.svelte.js";
 import {
     PromptComposer,
@@ -37,6 +38,14 @@ const isPending = $derived(isSubmitPending || isEnhancePending || isGenerating);
 
 // Only video-generation models make sense in the clapper.
 const availableModels = $derived(filterModelsByModality(models, "video"));
+const selectedModel = $derived(
+    isModelsLoading
+        ? undefined
+        : availableModels.find((model) => model.value === clapperStore.model),
+);
+const canSubmit = $derived(
+    !isPending && !!clapperStore.prompt.trim() && !!selectedModel?.value,
+);
 
 let textareaEl = $state<HTMLTextAreaElement | null>(null);
 let cardEl = $state<HTMLDivElement | null>(null);
@@ -64,15 +73,13 @@ $effect(() => {
     autosize();
 });
 
-// Default the model to the first available one, matching the easel behaviour.
 $effect(() => {
-    if (isModelsLoading || availableModels.length === 0) return;
-    // Keep the persisted selection while it's still available; otherwise fall
-    // back to the first model.
-    const current = clapperStore.model;
-    if (current && availableModels.some((m) => m.value === current)) return;
-    const first = availableModels[0];
-    if (first) clapperStore.setModel(first.value);
+    const next = resolveModelSelection(
+        availableModels,
+        clapperStore.model,
+        isModelsLoading,
+    );
+    if (next !== clapperStore.model) clapperStore.setModel(next);
 });
 
 $effect(() => {
@@ -106,11 +113,11 @@ setClapperContext({
 });
 
 async function submit() {
-    const trimmed = clapperStore.prompt.trim();
-    if (!trimmed || isPending) return;
+    const model = selectedModel;
+    if (!canSubmit || !model?.value) return;
     const args: ClapperSubmitArgs = {
-        prompt: trimmed,
-        model: clapperStore.model,
+        prompt: clapperStore.prompt.trim(),
+        model: model.value,
         aspectRatio: clapperStore.aspectRatio,
         duration: clapperStore.duration,
     };
@@ -168,7 +175,7 @@ function handleInput(e: Event) {
     ></textarea>
     <PromptSubmitButton
       loading={isSubmitPending || isGenerating}
-      disabled={isPending || !clapperStore.prompt.trim()}
+      disabled={!canSubmit}
       label="Generate video"
       onclick={submit}
     />

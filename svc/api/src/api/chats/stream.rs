@@ -34,15 +34,27 @@ pub(super) async fn start_completion_sse(
     conv_id: Uuid,
     database: DatabasePool,
 ) -> HandlerResult<impl Stream<Item = Result<Event, Infallible>>> {
-    let provider = sqlx::query_scalar!(
+    let providers = sqlx::query_scalar!(
         "SELECT provider FROM models WHERE deployment_name = $1",
         &request.model,
     )
-    .fetch_optional(&database)
+    .fetch_all(&database)
     .await?;
+    let provider = unambiguous_provider(&providers);
     let stream = Provider.generate_chat(openai.as_ref(), request).await?;
 
     Ok(completion_sse(stream, conv_id, provider, database))
+}
+
+fn unambiguous_provider(providers: &[String]) -> Option<String> {
+    providers
+        .first()
+        .filter(|provider| {
+            !provider.trim().is_empty()
+                && !provider.eq_ignore_ascii_case("unknown")
+                && providers.iter().all(|value| value == *provider)
+        })
+        .cloned()
 }
 
 fn completion_sse(

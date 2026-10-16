@@ -39,6 +39,7 @@ let {
 } = $props();
 
 const providers = $derived(groupModelsByProvider(models));
+const catalogue = $derived(providers.flatMap((provider) => provider.models));
 
 let open = $state(false);
 let view = $state<"providers" | "models" | "detail">("providers");
@@ -48,7 +49,7 @@ let listRef = $state<HTMLUListElement | null>(null);
 let detailBackButton = $state<HTMLButtonElement | null>(null);
 
 const selectedModel = $derived<Model | null>(
-    models.find((m) => m.value === value) ?? null,
+    catalogue.find((m) => m.value === value) ?? null,
 );
 
 const activeProvider = $derived(
@@ -68,7 +69,7 @@ const nonFavoriteModels = $derived<Model[]>(
 );
 
 const detailModel = $derived<Model | null>(
-    models.find((m) => m.value === detailValue) ?? null,
+    activeProvider?.models.find((m) => m.value === detailValue) ?? null,
 );
 
 const positioning = $derived({

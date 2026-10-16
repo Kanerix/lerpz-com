@@ -2,9 +2,11 @@
 import Icon from "@iconify/svelte";
 import { Button } from "@lerpz/ui";
 import { cubicOut } from "svelte/easing";
+import { resolveModelSelection } from "$lib/ai/model-provider.js";
 import { filterModelsByModality, type Model } from "$lib/ai/models.svelte.js";
 import { chatboxStore } from "$lib/components/chatbox/chatbox.store.svelte.js";
 import { ErrorDialog } from "$lib/components/error-dialog/index.js";
+import { REASONING_KEY } from "$lib/components/model-selector/reasoning.js";
 import {
     PromptComposer,
     PromptInputRow,
@@ -68,6 +70,14 @@ const isPending = $derived(isSubmitPending || isEnhancePending || isStreaming);
 
 // Only text-generation models make sense in the chat surface.
 const availableModels = $derived(filterModelsByModality(models, "text"));
+const selectedModel = $derived(
+    isModelsLoading
+        ? undefined
+        : availableModels.find((model) => model.value === chatboxStore.model),
+);
+const canSubmit = $derived(
+    !isPending && !!chatboxStore.prompt.trim() && !!selectedModel?.value,
+);
 
 let cardEl = $state<HTMLDivElement | null>(null);
 
@@ -86,13 +96,12 @@ $effect(() => {
 });
 
 $effect(() => {
-    if (isModelsLoading || availableModels.length === 0) return;
-    // Keep the persisted selection while it's still available; otherwise fall
-    // back to the first model.
-    const current = chatboxStore.model;
-    if (current && availableModels.some((m) => m.value === current)) return;
-    const first = availableModels[0];
-    if (first) chatboxStore.setModel(first.value);
+    const next = resolveModelSelection(
+        availableModels,
+        chatboxStore.model,
+        isModelsLoading,
+    );
+    if (next !== chatboxStore.model) chatboxStore.setModel(next);
 });
 
 $effect(() => {
@@ -135,14 +144,14 @@ setChatboxContext({
 });
 
 async function submit() {
-    const trimmed = chatboxStore.prompt.trim();
-    if (!trimmed || isPending) return;
+    const model = selectedModel;
+    if (!canSubmit || !model?.value) return;
+    const modelSettings = { ...chatboxStore.getModelSettings(model.value) };
+    if (!model.reasoning) delete modelSettings[REASONING_KEY];
     const args: ChatboxSubmitArgs = {
-        prompt: trimmed,
-        model: chatboxStore.model,
-        modelSettings: chatboxStore.getModelSettings(
-            chatboxStore.model ?? undefined,
-        ),
+        prompt: chatboxStore.prompt.trim(),
+        model: model.value,
+        modelSettings,
     };
     isSubmitPending = true;
     try {
@@ -164,7 +173,7 @@ async function enhance(prompt: string): Promise<string> {
 }
 
 function handleEnter() {
-    if (!isPending && chatboxStore.prompt.trim()) submit();
+    if (canSubmit) submit();
 }
 </script>
 
@@ -211,7 +220,7 @@ function handleEnter() {
     <PromptSubmitButton
       loading={isSubmitPending}
       streaming={isStreaming}
-      disabled={isPending || !chatboxStore.prompt.trim()}
+      disabled={!canSubmit}
       label="Send prompt"
       onclick={submit}
       onStop={onStop}

@@ -12,10 +12,54 @@ export function modelProviderIcon(provider: string | null | undefined): string {
     return modelProviderDescriptor(provider).icon;
 }
 
+/** Intersects deployment capabilities because requests route by alias alone. */
+export function deduplicateModels(models: Model[]): Model[] {
+    const aliases = new Map<Model["value"], Model>();
+
+    for (const model of models) {
+        const existing = aliases.get(model.value);
+        if (!existing) {
+            aliases.set(model.value, model);
+            continue;
+        }
+
+        aliases.set(model.value, {
+            ...existing,
+            label:
+                existing.label === model.label
+                    ? existing.label
+                    : (model.value ?? ""),
+            description:
+                existing.description === model.description
+                    ? existing.description
+                    : "",
+            provider:
+                existing.provider === model.provider ? existing.provider : "",
+            modalities: existing.modalities.filter((modality) =>
+                model.modalities.includes(modality),
+            ),
+            reasoning: existing.reasoning && model.reasoning,
+        });
+    }
+
+    return [...aliases.values()];
+}
+
+/** Reconciles a persisted alias only once its modality catalogue has loaded. */
+export function resolveModelSelection(
+    models: Model[],
+    value: string | null,
+    isLoading: boolean,
+): string | null {
+    if (isLoading || models.some((model) => model.value === value))
+        return value;
+    return models[0]?.value ?? null;
+}
+
 export function groupModelsByProvider(models: Model[]): ModelProviderGroup[] {
     const groups = new Map<string, ModelProviderGroup>();
 
-    for (const model of models) {
+    for (const model of deduplicateModels(models)) {
         const provider = modelProviderDescriptor(model.provider);
         const group = groups.get(provider.value);
         if (group) {

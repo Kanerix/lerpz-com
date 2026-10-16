@@ -120,8 +120,20 @@ fn catalogue_models(models: Vec<Model>) -> Result<Vec<Model>, UpstreamError> {
             }
             btree_map::Entry::Occupied(mut entry) => {
                 let existing = entry.get_mut();
-                existing.display_name = existing.display_name.take().or(model.display_name);
-                existing.description = existing.description.take().or(model.description);
+                existing.display_name = match (existing.display_name.take(), model.display_name) {
+                    (Some(existing_name), Some(name)) if existing_name != name => {
+                        Some(existing.name.clone())
+                    }
+                    (existing_name, name) => existing_name.or(name),
+                };
+                existing.description = match (existing.description.take(), model.description) {
+                    (Some(existing_description), Some(description))
+                        if existing_description != description =>
+                    {
+                        Some(String::new())
+                    }
+                    (existing_description, description) => existing_description.or(description),
+                };
                 existing.supports_reasoning =
                     match (existing.supports_reasoning, model.supports_reasoning) {
                         (Some(false), _) | (_, Some(false)) => Some(false),
@@ -139,11 +151,30 @@ fn catalogue_models(models: Vec<Model>) -> Result<Vec<Model>, UpstreamError> {
             }
         }
     }
-    for model in catalogue.values_mut() {
-        if let Some(modalities) = &mut model.output_modalities {
-            modalities.sort();
-            modalities.dedup();
+    // Provider rows describe deployments, but the proxy routes by alias alone.
+    let mut aliases = BTreeMap::<String, (bool, Vec<String>)>::new();
+    for model in catalogue.values() {
+        let reasoning = model.supports_reasoning == Some(true);
+        let modalities = model.output_modalities.as_deref().unwrap_or_default();
+        match aliases.entry(model.name.clone()) {
+            btree_map::Entry::Vacant(entry) => {
+                entry.insert((reasoning, modalities.to_vec()));
+            }
+            btree_map::Entry::Occupied(mut entry) => {
+                let (common_reasoning, common_modalities) = entry.get_mut();
+                *common_reasoning &= reasoning;
+                common_modalities.retain(|modality| modalities.contains(modality));
+            }
         }
+    }
+    for (_, modalities) in aliases.values_mut() {
+        modalities.sort();
+        modalities.dedup();
+    }
+    for model in catalogue.values_mut() {
+        let (reasoning, modalities) = aliases.get(&model.name).expect("alias has capabilities");
+        model.supports_reasoning = Some(*reasoning);
+        model.output_modalities = Some(modalities.clone());
     }
     Ok(catalogue.into_values().collect())
 }

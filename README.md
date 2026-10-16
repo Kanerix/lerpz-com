@@ -459,7 +459,7 @@ Compile-time query checks run offline by default, against the cached metadata in
 ### Provision the model catalogue
 
 Send `POST /api/v1/models/provision` with no body and an Entra access token with
-the `admin` role to import the models visible to the API's LiteLLM key. The key
+the `Lerpz.Admin` role to import the models visible to the API's LiteLLM key. The key
 needs access to LiteLLM's
 `/model/info` endpoint, or `/v1/model/info` when the configured base includes `/v1`.
 The response contains the provisioned database models.
@@ -470,12 +470,20 @@ settings and fields LiteLLM does not supply. Duplicate deployments with the same
 provider and alias produce one row. Database-only models remain available, and
 no models are deleted. Existing model CRUD endpoints still work.
 
-LiteLLM's `model_info.display_name`, `description` and `family` can supply public
-catalogue metadata. New models fall back to their alias as the display name and
-`unknown` for missing family or provider metadata. Only output capabilities are
-used for generation selectors, so image-input support does not make a chat model
-an image generator. Models for other operations, such as embeddings and audio
-transcription, are imported without generation modalities.
+LiteLLM's `model_info.display_name` and `description` can supply public catalogue
+metadata. New models fall back to their alias as the display name and `unknown`
+for missing provider metadata.
+
+Generation routes by alias, not by provider. The selector shows each alias once
+and exposes only capabilities supported by every deployment behind it. Unknown
+capabilities do not enable generation modalities or reasoning settings. Shared
+aliases have no specific provider attribution unless it is unambiguous. Use
+distinct aliases at the proxy when provider-specific selection is required.
+
+Only output capabilities are used for generation selectors, so image-input
+support does not make a chat model an image generator. Models for other
+operations, such as embeddings and audio transcription, are imported without
+generation modalities.
 
 ## Development
 

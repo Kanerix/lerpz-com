@@ -4,6 +4,7 @@ import type { ModelResponse as ApiModel } from "$lib/api/models";
 import { listModels } from "$lib/api/models/models.js";
 import { msalStore } from "$lib/auth/msal.svelte.js";
 import { queryKeys } from "$lib/query/keys.js";
+import { deduplicateModels } from "./model-provider.js";
 
 export type ChatboxVariant = "chat" | "image" | "video";
 
@@ -60,7 +61,7 @@ export function createModels() {
         queryFn: async ({ signal }: { signal: AbortSignal }) => {
             const response = await listModels({ signal });
             if (response.status !== 200) throw response.data;
-            return response.data.map(toModel);
+            return deduplicateModels(response.data.map(toModel));
         },
     }));
 

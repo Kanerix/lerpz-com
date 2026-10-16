@@ -1,5 +1,6 @@
 <script lang="ts">
 import { cn } from "@lerpz/ui/lib/utils";
+import { resolveModelSelection } from "$lib/ai/model-provider.js";
 import { filterModelsByModality, type Model } from "$lib/ai/models.svelte.js";
 import {
     PromptComposer,
@@ -37,6 +38,14 @@ const isPending = $derived(isSubmitPending || isEnhancePending || isGenerating);
 
 // Only image-generation models make sense in the easel.
 const availableModels = $derived(filterModelsByModality(models, "image"));
+const selectedModel = $derived(
+    isModelsLoading
+        ? undefined
+        : availableModels.find((model) => model.value === easelStore.model),
+);
+const canSubmit = $derived(
+    !isPending && !!easelStore.prompt.trim() && !!selectedModel?.value,
+);
 
 let textareaEl = $state<HTMLTextAreaElement | null>(null);
 let cardEl = $state<HTMLDivElement | null>(null);
@@ -64,15 +73,13 @@ $effect(() => {
     autosize();
 });
 
-// Default the model to the first available one, matching the chatbox behaviour.
 $effect(() => {
-    if (isModelsLoading || availableModels.length === 0) return;
-    // Keep the persisted selection while it's still available; otherwise fall
-    // back to the first model.
-    const current = easelStore.model;
-    if (current && availableModels.some((m) => m.value === current)) return;
-    const first = availableModels[0];
-    if (first) easelStore.setModel(first.value);
+    const next = resolveModelSelection(
+        availableModels,
+        easelStore.model,
+        isModelsLoading,
+    );
+    if (next !== easelStore.model) easelStore.setModel(next);
 });
 
 $effect(() => {
@@ -106,11 +113,11 @@ setEaselContext({
 });
 
 async function submit() {
-    const trimmed = easelStore.prompt.trim();
-    if (!trimmed || isPending) return;
+    const model = selectedModel;
+    if (!canSubmit || !model?.value) return;
     const args: EaselSubmitArgs = {
-        prompt: trimmed,
-        model: easelStore.model,
+        prompt: easelStore.prompt.trim(),
+        model: model.value,
         aspectRatio: easelStore.aspectRatio,
         count: easelStore.count,
     };
@@ -168,7 +175,7 @@ function handleInput(e: Event) {
     ></textarea>
     <PromptSubmitButton
       loading={isSubmitPending || isGenerating}
-      disabled={isPending || !easelStore.prompt.trim()}
+      disabled={!canSubmit}
       label="Generate image"
       onclick={submit}
     />
