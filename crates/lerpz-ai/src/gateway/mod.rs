@@ -7,6 +7,7 @@
 mod chat;
 mod error;
 mod image;
+mod models;
 mod video;
 
 #[cfg(feature = "litellm")]
@@ -16,4 +17,5 @@ pub use error::{ErrorKind, UpstreamError, classify_error, humanize_error};
 
 pub use chat::{ChatEvent, ChatGeneration, ChatMessage, ChatRequest, ChatStream};
 pub use image::{ImageEvent, ImageGeneration, ImageRequest, ImageStream};
+pub use models::{Model, ModelListing};
 pub use video::{VideoEvent, VideoGeneration, VideoJob, VideoRequest, VideoStream};

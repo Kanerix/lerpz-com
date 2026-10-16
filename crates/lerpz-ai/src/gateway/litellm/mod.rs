@@ -1,4 +1,4 @@
-//! Chat, image generation and video jobs through a LiteLLM proxy.
+//! Model listing, chat, image generation and video jobs through a LiteLLM proxy.
 //!
 //! Configure the proxy's API URL and key, then pass the client to [`Provider`].
 //! Model aliases, including aliases containing slashes, reach the proxy unchanged.
@@ -6,6 +6,9 @@
 //! Video returns the job identifier before polling. Images emit only completed
 //! events, not partial previews. The optional `rig` feature provides a
 //! `build_client` function for Rig.
+//! Model listing uses `/model/info` under the configured API base and returns
+//! the full visible catalogue. Deployment settings are not exposed, and aliases
+//! shared by load-balanced deployments are not deduplicated.
 //!
 //! ```no_run
 //! use lerpz_ai::gateway::{
@@ -40,6 +43,7 @@ mod client;
 mod config;
 mod error;
 mod image;
+mod models;
 #[cfg(feature = "rig")]
 mod rig;
 mod video;
@@ -50,6 +54,6 @@ pub use error::{Error, Result};
 #[cfg(feature = "rig")]
 pub use rig::build_client;
 
-/// Generates chat, completed images and pollable video jobs through LiteLLM.
+/// Lists models and generates chat, completed images and pollable video jobs through LiteLLM.
 #[derive(Debug, Clone, Copy, Default)]
 pub struct Provider;

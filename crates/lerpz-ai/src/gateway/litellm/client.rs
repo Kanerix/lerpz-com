@@ -5,10 +5,11 @@ use secrecy::ExposeSecret as _;
 
 use super::{LiteLLMConfig, Result};
 
-/// A LiteLLM proxy client for chat, images and video jobs.
+/// A LiteLLM proxy client for model listing, chat, images and video jobs.
 #[derive(Clone)]
 pub struct Client {
     pub(super) media: async_openai::Client<OpenAIConfig>,
+    pub(super) http: reqwest::Client,
 }
 
 impl Client {
@@ -28,9 +29,9 @@ impl Client {
                 .with_api_base(config.base_url)
                 .with_api_key(config.api_key.expose_secret()),
         )
-        .with_http_client(http);
+        .with_http_client(http.clone());
 
-        Ok(Self { media })
+        Ok(Self { media, http })
     }
 
     /// Accesses the OpenAI-compatible API for operations outside the shared traits,
