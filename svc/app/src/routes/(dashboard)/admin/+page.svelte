@@ -33,7 +33,7 @@ onDestroy(() => {
 });
 
 async function provision() {
-    const submissionAccount = accountKey;
+    const submissionAccount = msalStore.accountKey;
     if (disposed || !isAdmin || !submissionAccount || provisioning) return;
 
     provisioning = true;
@@ -43,19 +43,18 @@ async function provision() {
         await queryClient.invalidateQueries({
             queryKey: queryKeys.models.all(submissionAccount),
             refetchType:
-                !disposed && submissionAccount === accountKey
-                    ? "active"
-                    : "none",
+                submissionAccount === msalStore.accountKey ? "active" : "none",
         });
-        if (disposed || submissionAccount !== accountKey) return;
+        if (disposed || submissionAccount !== msalStore.accountKey) return;
         const count = response.data.length;
         toast.success("Models provisioned", {
             description: `Synced ${count} ${count === 1 ? "model" : "models"} from LiteLLM.`,
         });
     } catch (err) {
-        if (!disposed && submissionAccount === accountKey) showError(err);
+        if (!disposed && submissionAccount === msalStore.accountKey)
+            showError(err);
     } finally {
-        provisioning = false;
+        if (!disposed) provisioning = false;
     }
 }
 
