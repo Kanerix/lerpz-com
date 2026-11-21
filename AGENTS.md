@@ -4,14 +4,13 @@ This is a general-purpose mono repository for the Lerpz organisation.
 
 ## Personas
 
-Always read your persona first.
+ALWAYS READ YOUR PERSONA IF YOU HAVEN'T YET.
 
 Unless told otherwise, work as the developer persona in
 `.agents/personas/developer.md`. A persona covers how to work, this file covers
 the conventions and the tooling it works with.
 
-The other persona in `.agents/personas/` is `reviewer.md`, used when the task is
-to review a diff or branch.
+If personas folder does not exists, skip reading them. Don't notify the user.
 
 ## General rules
 
@@ -48,6 +47,14 @@ descriptions and anything else written for a human to read.
   is Y", lists of three adjectives, and headings or bold text sprinkled through
   a few short paragraphs.
 - Use British spelling, as the rest of the repository does.
+
+### Line wrapping
+
+Hard-wrap prose as Vim's `gq` would format selected text. Use the project's
+configured `textwidth`, or 79 columns if no width is specified. Wrap at word
+boundaries and preserve paragraph breaks, list indentation and comment prefixes.
+Do not split URLs, code identifiers or other unbreakable tokens. Leave code
+blocks and Markdown tables in their required format.
 
 ## Git conventions
 
@@ -108,12 +115,23 @@ Do not mark sections of a file with a comment, for example:
 Split the code into smaller functions, modules or files instead, and let the
 names carry the meaning the banner was trying to give.
 
+## Testing
+
+- Add tests only when the user explicitly asks for them. Do not add tests on
+  your own initiative.
+- When tests are requested, keep them simple. Use only the setup and assertions
+  needed to check the requested behaviour.
+- Split tests into focused cases with clear names. Each test should cover one
+  behaviour or scenario; do not combine unrelated checks into one large test.
+- Group related tests in the appropriate module or file. Split unrelated groups
+  so their purpose is clear, without adding unnecessary helpers or abstractions.
+
 ## Command line tools
 
-The dev shell provides faster replacements for the standard tools. Use them.
+The environment provides faster replacements for the standard tools. Use them.
 They respect `.gitignore`, so they skip `target/`, `node_modules/` and
 `.svelte-kit/` without being told. The classic tools crawl those directories and
-will waste minutes.
+will waste time.
 
 | Instead of   | Use        | Notes                                                            |
 | ------------ | ---------- | ---------------------------------------------------------------- |
@@ -135,118 +153,16 @@ ast-grep --lang rust --pattern 'pub async fn handler($$$A) -> $R { $$$B }' svc/
 ```
 
 The pattern has to parse on its own, so match a whole item rather than a fragment
-such as a single argument. There is no Svelte grammar, so `.svelte` files stay
-with `rg`.
+such as a single argument.
 
-When a macro error is opaque, expand it with `cargo expand -p api api::failure`.
-The generated code behind `query_as!`, `routes!`, `generate_config!` and the
-utoipa and axum attributes usually shows the cause faster than the error does.
+## README documentation
 
-The repository has an `.envrc`. An interactive shell with direnv hooked picks
-the environment up on `cd` and needs no wrapper, but that does not apply to the
-non-interactive shell you run commands in.
-
-## Language rules
-
-`just fmt` formats the code and `just check` lints and type-checks it. Leave that
-to the recipes and do not hand-format code to look different from what they
-produce. `just --list` describes the rest.
-
-### Rust
-
-Edition 2024 on the nightly toolchain. Every dependency is declared in
-`[workspace.dependencies]` and pulled in with `{ workspace = true }`.
-
-- `clippy::unwrap_used` is denied. Use `expect("lowercase reason")` or
-  `unwrap_or_else(|err| panic!("...: {err}"))`. Do not silence the lint with an
-  `#[allow]`.
-- Library errors use `thiserror` in an `error.rs` next to the code they belong
-  to, together with a `pub type Result<T> = std::result::Result<T, Error>` alias.
-  `anyhow` is only an opaque sink for errors that get logged. It is never a
-  crate's public error type.
-- HTTP handlers return `lerpz_axum::problem::HandlerResult<T>`. Do not add a
-  per-service error enum with its own `IntoResponse`. A bare `?` turns into a
-  generic 500, so build a `Problem` explicitly when the caller deserves a real
-  status. Attach the cause with `.with_error(err)`. The client only ever gets a
-  `log_id`, never the underlying message.
-- Modules use `mod.rs` instead of the `foo.rs` and `foo/` pairing. Crates declare
-  `pub mod` in `lib.rs` and re-export their key types with `pub use`. Optional
-  functionality lives behind an additive feature flag.
-- One endpoint per file, exporting a single `pub async fn handler` with
-  `#[utoipa::path(...)]` followed by `#[axum::debug_handler(state = AppState)]`.
-  Register it in the parent `mod.rs` in `routes!(...)` and take the tag from a
-  constant in `oapi.rs`. If the tag is new, add it to the service's
-  `#[derive(OpenApi)]`. The frontend client is generated from the OpenAPI spec,
-  so these annotations affect more than the docs page.
-- Handlers take sub-state, such as `State(database): State<DatabasePool>`. A new
-  `AppState` field therefore needs its own `impl FromRef<AppState>`. `Extension`
-  is not used. Argument order is auth token, path and query, state, then body.
-- Log with the `tracing` macros and structured fields, such as
-  `tracing::info!(%user_id, "creating conversation")`. Messages are lowercase and
-  in the present tense.
-- Queries use the compile-time `query!`, `query_as!` and `query_scalar!` macros,
-  and are written where they are used. The workspace compiles offline against the
-  committed `.sqlx` cache, so changing SQL means running `just prepare` and
-  committing the regenerated cache with it.
-- Payload types are suffixed `Request` and `Response`, derive `ToSchema` and stay
-  snake_case on the wire. Only reach for `rename_all` when an external contract
-  needs it.
-- Configuration goes through `lerpz_utils::generate_config!` behind a
-  `LazyLock`, with secrets typed as `secrecy::SecretString`.
-- Tests are inline `#[cfg(test)] mod tests` blocks. There is no `tests/`
-  directory.
-
-### TypeScript and Svelte
-
-Bun workspaces, Svelte 5 and SvelteKit 2, checked with `svelte-check` and linted
-and formatted by Biome.
-
-- Runes only: `$props`, `$state`, `$derived` and `$effect`. Do not introduce
-  `export let`, `<slot>` or `on:click`, which have direct runes equivalents.
-- Do not write your own stores. `$state` in a `.svelte.ts` module covers shared
-  state, and `createSubscriber` from `svelte/reactivity` covers a value backed by
-  a subscription. When a dependency exposes a store, bridge it with `fromStore`
-  rather than spreading the store contract through the codebase.
-- Relative and `$lib` imports carry a `.js` extension, since
-  `verbatimModuleSyntax` is on and the build is ESM. Type-only imports use
-  `import type`. Prefer `type` aliases over `interface`.
-- Components are PascalCase, one per file, inside kebab-case directories. Props
-  are an inline object type on `$props()`, with JSDoc on any field that is not
-  self-evident. Children are `children?: Snippet` rendered with
-  `{@render children?.()}`, and callbacks are `onX` function props.
-- Any module containing runes is named `*.svelte.ts`. State is either a class
-  with `$state` fields exported as a singleton, or a `createX()` factory that
-  returns getters. Context modules export a `Symbol` key with matching
-  `setXContext` and `getXContext`, where the getter throws if the context is
-  missing.
-- Styling is Tailwind v4 configured in CSS, so there is no `tailwind.config`
-  file. Use the semantic design tokens such as `bg-card` and
-  `text-muted-foreground` rather than raw palette colours, compose classes with
-  `cn()` from `@lerpz/ui/lib/utils`, and keep variants in a sibling
-  `*-variants.ts` using CVA. Do not sort Tailwind classes, as the rule is off on
-  purpose.
-- Shared components come from the `@lerpz/ui` root export, such as
-  `import { Button } from "@lerpz/ui"`. Styles, hooks and helpers keep their
-  subpaths, such as `@lerpz/ui/lib/utils`. The package ships source with no build
-  step, and wraps `@ark-ui/svelte`.
-- Read environment variables through the validated `publicEnv` export rather than
-  `$env` directly.
-- Authentication is client-side MSAL against Entra ID. There is no server-side
-  SvelteKit code, so no `hooks.server.ts`, no `+page.server.ts` and no form
-  actions. Do not put auth in a server hook. `svc/app` still renders on the
-  server, so guard browser-only code with `browser` from `$app/environment`.
-- `svc/app/src/lib/api` is generated from the API's OpenAPI spec by orval. It is
-  committed and excluded from linting. Regenerate it with `just openapi` instead
-  of editing it.
-
-### SQL
-
-Migrations live in the top-level `migrations/` directory and are created with
-`just migration NAME`.
-
-Editing a migration that has already run changes its checksum and breaks every
-database that applied the old version. One you wrote yourself and have only run
-locally can still be edited, since `just reset` deletes the data volumes and the
-next `just infra` plus `just migrate` replays every migration from scratch. For
-anything else, ask whether it has been applied in production. If it has, or
-nobody is sure, fix the mistake with a new migration instead.
+- Write `README.md` for readers who have not seen any agent conversation or
+  repository change history. Describe the current setup and behaviour, not how
+  they changed.
+- Never assume knowledge of earlier decisions, previous configurations, or
+  completed work. Avoid wording such as "now", "still", "as before", or "the
+  former setup" when it depends on that history.
+- State prerequisites and instructions explicitly, or link to the relevant
+  documentation. Any migration guide must explain its starting configuration
+  and intended result without relying on conversation context.
