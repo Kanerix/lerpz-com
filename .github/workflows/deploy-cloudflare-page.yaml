@@ -1,0 +1,80 @@
+name: "Deploy Cloudflare Pages"
+
+on:
+  workflow_call:
+    inputs:
+      service:
+        description: "Service name (must match the directory under svc)."
+        type: string
+        required: true
+      account-id:
+        description: "Cloudflare account ID from CLOUDFLARE_ACCOUNT_ID."
+        type: string
+        required: true
+      project-name:
+        description: "Name of an existing Cloudflare Pages Direct Upload project."
+        type: string
+        required: true
+    secrets:
+      CLOUDFLARE_API_TOKEN:
+        description: "API token with Cloudflare Pages Edit for the target account."
+        required: true
+
+concurrency:
+  group: "cloudflare-pages-${{ inputs.project-name }}"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: "Deploy ${{ inputs.service }} to Cloudflare Pages"
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+
+    steps:
+      - name: Validate Cloudflare configuration
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ inputs.account-id }}
+          CLOUDFLARE_PROJECT_NAME: ${{ inputs.project-name }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Configure the CLOUDFLARE_ACCOUNT_ID GitHub variable."
+            exit 1
+          fi
+          if [ -z "$CLOUDFLARE_PROJECT_NAME" ]; then
+            echo "::error::Pass the configured Pages project name, using CLOUDFLARE_BRAND_PROJECT for brand."
+            exit 1
+          fi
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::error::Configure the CLOUDFLARE_API_TOKEN GitHub secret."
+            exit 1
+          fi
+
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Build
+        env:
+          SERVICE: ${{ inputs.service }}
+        run: bun --filter "@lerpz/$SERVICE" build
+
+      - name: Deploy
+        env:
+          SERVICE: ${{ inputs.service }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ inputs.account-id }}
+          CLOUDFLARE_PROJECT_NAME: ${{ inputs.project-name }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: >-
+          bunx wrangler@4 pages deploy "svc/$SERVICE/build"
+          --project-name "$CLOUDFLARE_PROJECT_NAME" --branch main

@@ -7,6 +7,10 @@ on:
         description: "Force deploy www"
         type: boolean
         default: false
+      brand:
+        description: "Force deploy brand"
+        type: boolean
+        default: false
       app:
         description: "Force deploy app"
         type: boolean
@@ -62,6 +66,7 @@ jobs:
           echo "| Service | Changed |" >> $GITHUB_STEP_SUMMARY
           echo "| --- | --- |" >> $GITHUB_STEP_SUMMARY
           echo "| www | ${{ needs.prepare.outputs.www }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| brand | ${{ needs.prepare.outputs.brand }} |" >> $GITHUB_STEP_SUMMARY
           echo "| app | ${{ needs.prepare.outputs.app }} |" >> $GITHUB_STEP_SUMMARY
           echo "| api | ${{ needs.prepare.outputs.api }} |" >> $GITHUB_STEP_SUMMARY
           echo "| artoo | ${{ needs.prepare.outputs.artoo }} |" >> $GITHUB_STEP_SUMMARY
@@ -83,6 +88,22 @@ jobs:
       contents: read
       pages: write
       id-token: write
+
+  deploy-brand:
+    name: "Deploy brand"
+    needs: [prepare, check]
+    if: |
+      github.ref == 'refs/heads/main' &&
+      (needs.prepare.outputs.brand == 'true' || inputs.brand == true)
+    uses: ./.github/workflows/deploy-cloudflare-page.yaml
+    with:
+      service: brand
+      account-id: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+      project-name: ${{ vars.CLOUDFLARE_BRAND_PROJECT }}
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+    permissions:
+      contents: read
 
   # deploy-app:
   #   name: "Deploy app"

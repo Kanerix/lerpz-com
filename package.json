@@ -5,6 +5,7 @@
     "scripts": {
         "dev": "bun --filter @lerpz/app dev",
         "dev:www": "bun --filter @lerpz/www dev",
+        "dev:brand": "bun --filter @lerpz/brand dev",
         "build": "bun --filter './svc/*' build",
         "start": "bun --filter @lerpz/app start",
         "check": "bun --filter '*' check",
@@ -15,7 +16,8 @@
     "workspaces": [
         "packages/*",
         "svc/app",
-        "svc/www"
+        "svc/www",
+        "svc/brand"
     ],
     "engines": {
         "bun": ">=1.4.0"

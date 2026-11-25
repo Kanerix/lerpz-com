@@ -2,13 +2,13 @@
 
 This document describes how the Lerpz frontends look and why. It covers the
 typeface, the colour tokens, the type scale and the layout traits shared by
-`svc/www` and `svc/app`.
+`svc/www`, `svc/app` and `svc/brand`.
 
 Everything here is implemented in
 [`packages/ui/src/styles/globals.css`](../packages/ui/src/styles/globals.css).
-That file is the single source of truth. Both apps import it as the first line
-of their `src/app.css` and add nothing but app-specific rules. If a value in
-this document and a value in that file disagree, the file is right and this
+That file is the single source of truth. All frontends import it as the first
+line of their `src/app.css` and add nothing but app-specific rules. If a value
+in this document and a value in that file disagree, the file is right and this
 document needs updating.
 
 There is no `tailwind.config` file. Tailwind v4 is configured in CSS.
@@ -134,12 +134,41 @@ from spacing and rules, not boxes inside boxes.
 - The page container is `mx-auto w-full max-w-5xl px-4`, with `py-12 md:py-16`.
 - A content section is `py-16 md:py-24`.
 - Spacing between elements uses flex or grid with `gap`, not margins.
-- `scrollbar-gutter: stable` is set on `html` in both apps so the centred
+- `scrollbar-gutter: stable` is set on `html` in all frontends so the centred
   content does not shift between a scrolling and a non-scrolling route.
 - A section that is a scroll target gets `scroll-mt-24`.
 
 Focus states are never removed. The base layer sets `outline-ring/50` globally,
 and interactive components use a 3px `focus-visible` ring.
+
+### Spacing and line height
+
+Keep related text close and leave more space between separate ideas. Headings
+have no built-in bottom margin. Group a heading and its supporting copy in a
+flex or grid container and set the gap there.
+
+These are starting points drawn from the brand centre's layout, not automatic
+spacing applied to every component. Pixel equivalents assume a 16px root font
+size. Keep the rem-based utilities so spacing scales with the root font size.
+
+| Relationship | Utility | Space |
+|---|---|---|
+| Heading to supporting copy | `gap-3` | 0.75rem / 12px |
+| Label to supporting detail | `gap-2` | 0.5rem / 8px |
+| Separate text or action groups | `gap-6` | 1.5rem / 24px |
+| Section introduction to content | `gap-8` | 2rem / 32px |
+| Section padding, top and bottom | `py-16 md:py-24` | 4rem / 64px, then 6rem / 96px |
+
+Line height controls the distance between lines inside a text block. It does
+not create the gap below a heading or between paragraphs. The heading ratios
+are listed in the type-scale table above and are applied globally. Body text
+inherits a ratio of 1.65. `leading-relaxed` sets 1.625 for reading paragraphs.
+At a 16px font size, those body ratios give 26.4px and 26px line boxes.
+
+Keep headings tighter than body copy, and give each paragraph its own spacing
+through the parent layout. Limit reading width with `max-w-xl` or `max-w-2xl`.
+Tailwind type-size and line-height utilities can override the global ratios,
+so check the final line height when changing the size of a heading.
 
 ## Motion
 
@@ -148,7 +177,7 @@ Motion is small and quick. Animation utilities come from `tw-animate-css`, and
 
 Reduced motion is respected in two places, and both already exist:
 
-- Each app's `app.css` reduces CSS animation and transition durations to
+- Each frontend's `app.css` reduces CSS animation and transition durations to
   0.01ms under `prefers-reduced-motion`, while keeping them technically running
   so state changes still happen.
 - `svc/app/src/lib/utils/transitions.ts` wraps Svelte's `slide`, `fly` and

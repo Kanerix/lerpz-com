@@ -88,6 +88,29 @@
         "vite": "^8.0.0",
       },
     },
+    "svc/brand": {
+      "name": "@lerpz/brand",
+      "version": "0.1.0",
+      "dependencies": {
+        "@iconify/svelte": "^4.0.0",
+        "@lerpz/ui": "workspace:*",
+        "mode-watcher": "^0.5.0",
+      },
+      "devDependencies": {
+        "@lerpz/biome-config": "workspace:*",
+        "@lerpz/typescript-config": "workspace:*",
+        "@sveltejs/adapter-static": "^3.0.0",
+        "@sveltejs/kit": "^2.0.0",
+        "@sveltejs/vite-plugin-svelte": "^7.0.0",
+        "@tailwindcss/vite": "^4",
+        "@types/node": "^20",
+        "svelte": "^5.0.0",
+        "svelte-check": "^4.0.0",
+        "tailwindcss": "4",
+        "typescript": "5",
+        "vite": "^8.0.0",
+      },
+    },
     "svc/www": {
       "name": "@lerpz/www",
       "version": "0.1.0",
@@ -260,6 +283,8 @@
     "@lerpz/app": ["@lerpz/app@workspace:svc/app"],
 
     "@lerpz/biome-config": ["@lerpz/biome-config@workspace:packages/biome-config"],
+
+    "@lerpz/brand": ["@lerpz/brand@workspace:svc/brand"],
 
     "@lerpz/typescript-config": ["@lerpz/typescript-config@workspace:packages/typescript-config"],
 

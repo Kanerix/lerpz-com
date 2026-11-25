@@ -5,6 +5,8 @@ on:
     outputs:
       www:
         value: ${{ jobs.detect-changes.outputs.www }}
+      brand:
+        value: ${{ jobs.detect-changes.outputs.brand }}
       app:
         value: ${{ jobs.detect-changes.outputs.app }}
       api:
@@ -21,6 +23,7 @@ jobs:
 
     outputs:
       www: ${{ steps.filter.outputs.www }}
+      brand: ${{ steps.filter.outputs.brand }}
       app: ${{ steps.filter.outputs.app }}
       api: ${{ steps.filter.outputs.api }}
       artoo: ${{ steps.filter.outputs.artoo }}
@@ -40,6 +43,13 @@ jobs:
             www:
               - 'svc/www/**'
               - 'packages/**'
+              - 'package.json'
+              - 'bun.lock'
+              - 'tsconfig.json'
+            brand:
+              - 'svc/brand/**'
+              - 'packages/**'
+              - 'docs/BRAND.md'
               - 'package.json'
               - 'bun.lock'
               - 'tsconfig.json'

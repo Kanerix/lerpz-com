@@ -34,6 +34,11 @@ app:
 www:
     bun --filter @lerpz/www dev
 
+# Brand centre on http://localhost:3002
+[group('start')]
+brand:
+    bun --filter @lerpz/brand dev
+
 # Core backend API on http://localhost:4000 (docs at /scalar)
 [group('start')]
 api:

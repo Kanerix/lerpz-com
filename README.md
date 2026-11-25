@@ -19,7 +19,7 @@ platform, an internal enterprise AI portal that provides chat interfaces, user
 management, and organizational tools, all backed by Microsoft Entra ID
 authentication.
 
-Everything lives in one repository: two SvelteKit frontends, three Rust
+Everything lives in one repository: three SvelteKit frontends, three Rust
 services, the shared crates and packages they depend on, the Kubernetes and
 Terraform definitions they deploy to, and the migrations that back them.
 
@@ -43,6 +43,7 @@ Terraform definitions they deploy to, and the migrations that back them.
 |---|---|---|---|
 | `www` | Company / landing site | SvelteKit (static) | 3000 |
 | `app` | Product UI | SvelteKit | 3001 |
+| `brand` | Brand centre | SvelteKit (static) | 3002 |
 | `api` | Backend API | Rust / Axum | 4000 |
 | `artoo` | In-app assistant | Rust | 4001 |
 | `forge` | Agent infrastructure provisioner | Rust / Axum / kube | 5000 |
@@ -77,7 +78,7 @@ service runs.
 ## Repository layout
 
 ```
-svc/          Deployable services (www, app, api, artoo, forge)
+svc/          Deployable services (www, app, brand, api, artoo, forge)
 crates/       Shared Rust crates
 packages/     Shared TypeScript packages
 migrations/   sqlx migrations
@@ -348,6 +349,7 @@ Individual services can then be started on their own:
 ```sh
 just www      # http://localhost:3000
 just app      # http://localhost:3001
+just brand    # http://localhost:3002
 just api      # http://localhost:4000  (docs at /scalar)
 just artoo    # http://localhost:4001  (docs at /scalar)
 ```
@@ -505,14 +507,19 @@ generation modalities.
 | [`pipeline.yaml`](.github/workflows/pipeline.yaml) | Detects changed services and fans out to the others |
 | [`deploy-container.yaml`](.github/workflows/deploy-container.yaml) | `app`, `api`, `artoo`, `forge` as containers |
 | [`deploy-gh-page.yaml`](.github/workflows/deploy-gh-page.yaml) | `www` to GitHub Pages |
+| [`deploy-cloudflare-page.yaml`](.github/workflows/deploy-cloudflare-page.yaml) | `brand` to Cloudflare Pages |
 
 `pipeline.yaml` also runs a `check` job on every push and pull request, which
 calls [`check.yaml`](.github/workflows/check.yaml) for the Rust and TypeScript
 checks. The deploy jobs wait for it to pass.
 
-Only changed services are deployed, and `www` publishes from `main` only. The
-container deploy jobs are currently commented out in `pipeline.yaml`, so `www`
-is the only service the pipeline actually ships.
+Only changed services are deployed. Both `www` and `brand` publish from `main`
+after checks pass. The container deploy jobs are commented out in
+`pipeline.yaml`.
+
+The brand centre uses a separate Cloudflare Pages project at `brand.lerpz.com`.
+See [svc/brand/README.md](svc/brand/README.md) for the required GitHub variables,
+API token and custom-domain setup. The company site remains on GitHub Pages.
 
 ## Documentation
 
