@@ -312,7 +312,7 @@ async function copyColour(token: string, value: string) {
     {#each artworks as artwork, index}
       <article class="surface-interactive reveal flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card">
         <div class="overflow-hidden border-b border-border"><Artwork variant={artwork.variant} class="aspect-[4/3] w-full" /></div>
-        <div class="flex flex-1 flex-col items-start gap-4 p-6"><p class="section-label">Study 0{index + 1} / SVG</p><h3 class="max-w-full [overflow-wrap:anywhere]">{artwork.title}</h3><p class="flex-1 text-sm leading-relaxed text-muted-foreground">{artwork.description}</p><Button href={asset(`/artwork-${artwork.variant}.svg`)} download={`lerpz-artwork-${artwork.variant}.svg`} variant="outline" size="sm" class="min-h-11 whitespace-normal" aria-label={`Download SVG: ${artwork.title} artwork`}>Download SVG <Icon icon="fa6-solid:download" /></Button></div>
+        <div class="flex flex-1 flex-col items-start gap-4 p-6"><p class="section-label">Study 0{index + 1} / SVG</p><h3 class="max-w-full wrap-anywhere">{artwork.title}</h3><p class="flex-1 text-sm leading-relaxed text-muted-foreground">{artwork.description}</p><Button href={asset(`/artwork-${artwork.variant}.svg`)} download={`lerpz-artwork-${artwork.variant}.svg`} variant="outline" size="sm" class="min-h-11 whitespace-normal" aria-label={`Download SVG: ${artwork.title} artwork`}>Download SVG <Icon icon="fa6-solid:download" /></Button></div>
       </article>
     {/each}
   </div>

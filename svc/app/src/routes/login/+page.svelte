@@ -77,8 +77,8 @@ function dismissError() {
   <title>{error ? "Sign-in failed" : "Sign in"} | Lerpz AI</title>
 </svelte:head>
 
-<main class="login-layout min-h-svh min-w-0 bg-background [overflow-wrap:anywhere] p-4 sm:p-6">
-  <section class="login-art relative hidden min-h-[32rem] overflow-hidden rounded-[2rem] border border-border bg-card lg:flex" aria-labelledby="workspace-intro">
+<main class="login-layout min-h-svh min-w-0 bg-background wrap-anywhere p-4 sm:p-6">
+  <section class="login-art relative hidden min-h-128 overflow-hidden rounded-[2rem] border border-border bg-card lg:flex" aria-labelledby="workspace-intro">
     <div class="absolute inset-0" aria-hidden="true">
       <ProductArtwork scene="gateway" class="h-full w-full" />
     </div>

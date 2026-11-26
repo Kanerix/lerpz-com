@@ -51,13 +51,13 @@ function resetAxes() {
 <section aria-labelledby="specimen-title" class="type-lab min-w-0 rounded-2xl border border-border bg-card">
   <div class="flex min-w-0 max-w-full flex-wrap items-center justify-between gap-4 border-b border-border px-6 py-4 sm:px-8">
     <h3 class="section-label" id="specimen-title">Recursive / Type playground</h3>
-    <Button variant="ghost" size="sm" class="min-h-11 min-w-0 max-w-full h-auto flex-wrap whitespace-normal [overflow-wrap:anywhere]" onclick={resetAxes}>Reset specimen</Button>
+    <Button variant="ghost" size="sm" class="min-h-11 min-w-0 max-w-full h-auto flex-wrap whitespace-normal wrap-anywhere" onclick={resetAxes}>Reset specimen</Button>
   </div>
   <div class="grid grid-cols-1 min-w-0 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
     <div class="flex min-w-0 flex-col justify-between gap-6 p-4 sm:p-8">
       <div role="group" aria-label="Typeface presets" class="flex min-w-0 max-w-full flex-wrap gap-2">
         {#each presets as preset}
-          <Button variant={weight === preset.weight && mono === preset.mono && casual === preset.casual && slant === preset.slant && cursive === preset.cursive ? "secondary" : "ghost"} size="sm" class="min-h-11 min-w-0 max-w-full h-auto flex-wrap whitespace-normal [overflow-wrap:anywhere]" aria-pressed={weight === preset.weight && mono === preset.mono && casual === preset.casual && slant === preset.slant && cursive === preset.cursive} onclick={() => applyPreset(preset)}>{preset.label}</Button>
+          <Button variant={weight === preset.weight && mono === preset.mono && casual === preset.casual && slant === preset.slant && cursive === preset.cursive ? "secondary" : "ghost"} size="sm" class="min-h-11 min-w-0 max-w-full h-auto flex-wrap whitespace-normal wrap-anywhere" aria-pressed={weight === preset.weight && mono === preset.mono && casual === preset.casual && slant === preset.slant && cursive === preset.cursive} onclick={() => applyPreset(preset)}>{preset.label}</Button>
         {/each}
       </div>
       <p id="recursive-preview" class="specimen-preview min-h-40 text-3xl leading-[1.2] tracking-tight sm:text-4xl lg:text-5xl" style:font-weight={weight} style:--rec-mono={mono} style:--rec-casl={casual} style:--rec-slnt={slant} style:--rec-crsv={cursive}>{text || "Make room for possibility."}</p>

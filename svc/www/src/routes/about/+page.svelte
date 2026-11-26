@@ -47,7 +47,7 @@ const principles = [
   </p>
 </section>
 
-<figure class="reveal relative isolate flex min-h-80 min-w-0 flex-col wrap-anywhere justify-between overflow-hidden rounded-2xl border border-border bg-card p-6 sm:min-h-[28rem] sm:p-10">
+<figure class="reveal relative isolate flex min-h-80 min-w-0 flex-col wrap-anywhere justify-between overflow-hidden rounded-2xl border border-border bg-card p-6 sm:min-h-112 sm:p-10">
   <CompanyArtwork scene="structure" class="absolute inset-0 h-full w-full" />
   <span class="section-label relative">Separate threads. A shared direction.</span>
   <figcaption class="relative flex flex-col gap-3">

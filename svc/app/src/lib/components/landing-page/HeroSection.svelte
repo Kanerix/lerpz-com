@@ -48,7 +48,7 @@ async function signIn() {
   </div>
   <figure class="enter relative isolate min-w-0 overflow-hidden rounded-3xl border border-border bg-card">
     <ProductArtwork scene="workspace" class="absolute inset-0 h-full w-full" />
-    <figcaption class="relative flex min-h-80 min-w-0 flex-col justify-between gap-8 p-6 [overflow-wrap:anywhere] sm:min-h-96 sm:p-8 lg:min-h-[28rem]">
+    <figcaption class="relative flex min-h-80 min-w-0 flex-col justify-between gap-8 p-6 wrap-anywhere sm:min-h-96 sm:p-8 lg:min-h-112">
       <div class="flex flex-wrap items-center justify-between gap-4">
         <span class="section-label">Workspace layers</span>
         <span class="font-mono text-xs text-muted-foreground">FIG. 01</span>
