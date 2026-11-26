@@ -1,0 +1,25 @@
+<svg
+  viewBox="0 0 600 500"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+  focusable="false"
+>
+  <title>Page not found</title>
+  <g transform="translate(106 72) rotate(-7 180 172)">
+    <rect width="360" height="344" rx="8" fill="var(--muted, #edf1f8)" stroke="var(--border, #d9e1ed)" />
+    <path d="M24 32h108M24 48h72" stroke="var(--muted-foreground, #596b84)" stroke-width="3" />
+  </g>
+  <rect x="120" y="88" width="360" height="344" rx="8" fill="var(--card, #ffffff)" stroke="var(--border, #d9e1ed)" />
+  <path d="M144 120h152M144 136h88M144 156h312" stroke="var(--muted-foreground, #596b84)" stroke-opacity=".5" stroke-width="2" />
+  <rect x="144" y="180" width="88" height="112" rx="4" fill="var(--chart-2, #0d9488)" />
+  <rect x="256" y="180" width="88" height="112" rx="4" stroke="var(--muted-foreground, #596b84)" stroke-width="2" stroke-dasharray="5 7" />
+  <path d="m288 224 24 24m0-24-24 24" stroke="var(--muted-foreground, #596b84)" stroke-width="2" />
+  <rect x="368" y="180" width="88" height="112" rx="4" fill="var(--chart-3, #ed8d77)" />
+  <path d="M144 312h64M256 312h64M368 312h64M144 352h312M144 368h192" stroke="var(--border, #d9e1ed)" stroke-width="3" />
+  <g transform="translate(440 324) rotate(18)">
+    <rect width="80" height="104" rx="4" fill="var(--primary, #245eea)" />
+    <path d="M16 80h48M16 92h32" stroke="var(--primary-foreground, #ffffff)" stroke-width="2" />
+  </g>
+  <path d="M80 180H64v112h16M512 180h16v112h-16" stroke="var(--border, #d9e1ed)" />
+</svg>

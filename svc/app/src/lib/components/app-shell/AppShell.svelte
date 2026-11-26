@@ -1,16 +1,17 @@
 <script lang="ts">
-import { SidebarInset, SidebarProvider } from "@lerpz/ui";
+import { WorkspaceShell } from "@lerpz/ui";
 import type { Snippet } from "svelte";
 import AppSidebar from "./AppSidebar.svelte";
 import AppTopbar from "./AppTopbar.svelte";
 
-let { children }: { children?: Snippet } = $props();
+let { children }: { children: Snippet } = $props();
 </script>
 
-<SidebarProvider>
-  <AppSidebar />
-  <SidebarInset>
+<WorkspaceShell {children}>
+  {#snippet sidebar()}
+    <AppSidebar />
+  {/snippet}
+  {#snippet header()}
     <AppTopbar />
-    {@render children?.()}
-  </SidebarInset>
-</SidebarProvider>
+  {/snippet}
+</WorkspaceShell>

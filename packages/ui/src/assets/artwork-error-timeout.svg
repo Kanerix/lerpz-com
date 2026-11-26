@@ -1,0 +1,17 @@
+<svg viewBox="0 0 600 500" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <title>Waiting for a response that took too long</title>
+  <rect x="100" y="80" width="400" height="254" rx="8" fill="var(--card, #ffffff)" stroke="var(--border, #d9e1ed)" />
+  <path d="M100 88a8 8 0 0 1 8-8h384a8 8 0 0 1 8 8v38H100Z" fill="var(--secondary, #e8eef8)" />
+  <path d="M100 126h400" stroke="var(--border, #d9e1ed)" />
+  <text x="126" y="110" fill="var(--foreground, #172338)" font-family="sans-serif" font-size="20" font-weight="500">Waiting for a response</text>
+  <rect x="124" y="162" width="158" height="104" rx="8" fill="var(--muted, #edf1f8)" stroke="var(--border, #d9e1ed)" />
+  <path d="M144 188h86m-86 18h108" stroke="var(--muted-foreground, #596b84)" stroke-width="3" stroke-linecap="round" />
+  <rect x="144" y="230" width="116" height="8" rx="4" fill="var(--border, #d9e1ed)" />
+  <rect x="144" y="230" width="52" height="8" rx="4" fill="var(--primary, #245eea)" />
+  <path d="M284 212h42" stroke="var(--muted-foreground, #596b84)" stroke-width="2" stroke-dasharray="4 7" />
+  <circle cx="398" cy="214" r="58" fill="var(--card, #ffffff)" stroke="var(--muted-foreground, #596b84)" stroke-width="3" />
+  <path d="M398 177v37l25 17" stroke="var(--foreground, #172338)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="398" cy="214" r="5" fill="var(--chart-3, #ed8d77)" />
+  <path d="M398 160v7m54 47h-7m-47 54v-7m-54-47h7" stroke="var(--muted-foreground, #596b84)" stroke-width="2" />
+  <path d="M350 293h96" stroke="var(--border, #d9e1ed)" stroke-width="3" stroke-linecap="round" />
+</svg>

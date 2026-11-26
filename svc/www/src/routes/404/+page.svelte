@@ -10,9 +10,5 @@ import ErrorState from "$lib/components/ErrorState.svelte";
   unknown paths.
 -->
 
-<svelte:head>
-  <title>Page not found | Lerpz</title>
-  <meta name="robots" content="noindex" />
-</svelte:head>
 
 <ErrorState />

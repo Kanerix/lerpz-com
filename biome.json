@@ -3,7 +3,15 @@
     "extends": ["@lerpz/biome-config/svelte"],
     "files": {
         "ignoreUnknown": true,
-        "includes": ["**", "!**/*.svg"]
+        "includes": [
+            "**",
+            "!**/*.svg",
+            "!!**/node_modules",
+            "!!**/.svelte-kit",
+            "!!**/build",
+            "!!**/dist",
+            "!!target"
+        ]
     },
     "vcs": {
         "enabled": true,

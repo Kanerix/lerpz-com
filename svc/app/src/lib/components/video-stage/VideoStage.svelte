@@ -2,13 +2,7 @@
 import Icon from "@iconify/svelte";
 import { Button } from "@lerpz/ui";
 import { cn } from "@lerpz/ui/lib/utils";
-import { getAiContext } from "$lib/ai/context.svelte.js";
-import {
-    clapperStore,
-    resolveAspectRatio,
-} from "$lib/components/clapper/clapper.store.svelte.js";
-import type { PromptExample } from "$lib/components/prompt-starter/index.js";
-import { PromptStarter } from "$lib/components/prompt-starter/index.js";
+import { resolveAspectRatio } from "$lib/components/clapper/clapper.store.svelte.js";
 import { fade, scale } from "$lib/utils/transitions.js";
 
 let {
@@ -99,54 +93,23 @@ const elapsedLabel = $derived.by(() => {
 });
 
 const showProgress = $derived(isLoading && !isBackgrounded);
-
-const ai = getAiContext();
-
-const selectedProvider = $derived(
-    ai.models.find((m) => m.value === clapperStore.model)?.provider ?? null,
-);
-
-const EXAMPLE_PROMPTS: PromptExample[] = [
-    {
-        icon: "fa6-solid:mountain-sun",
-        title: "Set a scene",
-        prompt: "Waves rolling onto a black sand beach at dusk, slow drifting camera.",
-    },
-    {
-        icon: "fa6-solid:person-walking",
-        title: "Follow the action",
-        prompt: "A cyclist weaving through a neon lit city street in the rain.",
-    },
-    {
-        icon: "fa6-solid:cube",
-        title: "Show a product",
-        prompt: "A wristwatch turning slowly on a stone plinth, studio lighting.",
-    },
-    {
-        icon: "fa6-solid:wand-magic-sparkles",
-        title: "Try an effect",
-        prompt: "Ink drops blooming through clear water, close up macro shot.",
-    },
-];
 </script>
 
 <div
-  class={cn("flex h-full min-h-0 w-full flex-col overflow-hidden", className)}
+  class={cn("flex h-full min-h-0 w-full flex-col overflow-y-auto", className)}
 >
-  <!-- The stage itself: sized to the space left over, never taller. Children
-       centre themselves with `m-auto` so that, on very short viewports, they
-       scroll fully into reach instead of being clipped at the top. -->
+
   <div
-    class="stage-viewport relative flex min-h-0 w-full flex-1 items-center justify-center overflow-y-auto"
+    class="stage-viewport relative flex min-h-64 w-full flex-1 flex-col overflow-y-auto"
   >
     {#if showProgress}
       <!-- Generating: aspect-correct shimmer with progress affordances. -->
       <div
         in:scale={{ duration: 200, start: 0.98 }}
-        class="stage-frame relative flex flex-col items-center justify-center gap-4 overflow-hidden rounded-2xl border bg-muted/40 p-4 shadow-lg"
+        class="stage-frame relative m-auto flex shrink-0 flex-col items-center justify-center gap-4 rounded-2xl border bg-muted/40 p-4 shadow-lg"
         style="--ar-w:{ratio.w};--ar-h:{ratio.h}"
       >
-        <div class="shimmer pointer-events-none absolute inset-0"></div>
+        <div class="shimmer pointer-events-none absolute inset-0 rounded-2xl"></div>
         <div
           class="relative flex size-14 shrink-0 items-center justify-center rounded-full bg-background/70 text-primary shadow-sm backdrop-blur"
         >
@@ -208,7 +171,7 @@ const EXAMPLE_PROMPTS: PromptExample[] = [
             even if you leave this page.
           </p>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center justify-center gap-2">
           <span
             class="flex items-center gap-1.5 rounded-full border bg-muted/40 px-2.5 py-1 font-mono text-xs text-muted-foreground"
           >
@@ -241,7 +204,7 @@ const EXAMPLE_PROMPTS: PromptExample[] = [
           <p class="text-base font-medium">Generation failed</p>
           <p class="text-sm text-muted-foreground">{error}</p>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center justify-center gap-2">
           {#if onRetry}
             <Button size="sm" onclick={onRetry}>
               <Icon icon="fa6-solid:rotate-right" class="size-3.5" />
@@ -257,19 +220,19 @@ const EXAMPLE_PROMPTS: PromptExample[] = [
       <!-- Completed: the finished render with quick actions. -->
       <div
         in:scale={{ duration: 200, start: 0.98 }}
-        class="flex h-full min-h-0 w-full flex-col items-center justify-center gap-3"
+        class="m-auto flex w-full shrink-0 flex-col items-center gap-3"
       >
-        <div class="flex min-h-0 w-full flex-1 items-center justify-center">
+        <div class="flex w-full items-center justify-center">
           <!-- svelte-ignore a11y_media_has_caption -->
           <video
             src={video}
             controls
             autoplay
             loop
-            class="max-h-full max-w-full rounded-2xl object-contain shadow-lg"
+            class="max-h-[60svh] max-w-full rounded-2xl object-contain shadow-lg"
           ></video>
         </div>
-        <div class="flex shrink-0 items-center gap-2">
+        <div class="flex shrink-0 flex-wrap items-center justify-center gap-2">
           <Button variant="outline" size="sm" href={video} download="video.mp4">
             <Icon icon="fa6-solid:download" class="size-3.5" />
             Download
@@ -282,31 +245,21 @@ const EXAMPLE_PROMPTS: PromptExample[] = [
           {/if}
         </div>
       </div>
-    {:else}
-      <!-- Idle: nothing generated yet. -->
-      <div in:fade={{ duration: 200 }} class="m-auto">
-        <PromptStarter
-          provider={selectedProvider}
-          title="Create a video"
-          description="Describe a video below to generate one, or pick an example to get started. A render keeps going if you leave the page."
-          examples={EXAMPLE_PROMPTS}
-          onSelect={(prompt) => clapperStore.setPrompt(prompt)}
-        />
-      </div>
+
     {/if}
   </div>
 </div>
 
 <style>
 .stage-viewport {
-	container-type: size;
+	container-type: inline-size;
 }
 
 .stage-frame {
-	width: min(100cqw, calc(100cqh * var(--ar-w) / var(--ar-h)));
+	width: min(100%, 36rem);
 	aspect-ratio: var(--ar-w) / var(--ar-h);
 	max-width: 100%;
-	max-height: 100%;
+	min-height: min-content;
 }
 
 .shimmer {

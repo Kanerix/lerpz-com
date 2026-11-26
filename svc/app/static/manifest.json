@@ -10,8 +10,8 @@
   "lang": "en",
   "dir": "ltr",
   "categories": ["productivity", "business", "utilities"],
-  "background_color": "#f8f6ef",
-  "theme_color": "#6482fa",
+  "background_color": "#f5f7fb",
+  "theme_color": "#245eea",
   "icons": [
     {
       "src": "/lerpz.svg",

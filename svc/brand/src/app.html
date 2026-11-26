@@ -1,13 +1,23 @@
 <!doctype html>
 <html lang="en" %sveltekit.attributes%>
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" href="%sveltekit.assets%/lerpz.svg" />
-    <link rel="apple-touch-icon" href="%sveltekit.assets%/icon-192.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    %sveltekit.head%
-  </head>
-  <body data-sveltekit-preload-data="hover">
-    <div>%sveltekit.body%</div>
-  </body>
+    <head>
+        <meta charset="utf-8">
+        <link rel="icon" href="%sveltekit.assets%/lerpz.svg">
+        <link rel="apple-touch-icon" href="%sveltekit.assets%/icon-192.png">
+        <meta
+            name="theme-color"
+            media="(prefers-color-scheme: light)"
+            content="#f5f7fb"
+        >
+        <meta
+            name="theme-color"
+            media="(prefers-color-scheme: dark)"
+            content="#0d1422"
+        >
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        %sveltekit.head%
+    </head>
+    <body data-sveltekit-preload-data="hover">
+        <div>%sveltekit.body%</div>
+    </body>
 </html>

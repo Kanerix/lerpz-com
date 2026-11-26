@@ -1,12 +1,9 @@
 <script lang="ts">
+import { PromptComposer, PromptInputRow } from "@lerpz/ui";
 import { cn } from "@lerpz/ui/lib/utils";
 import { resolveModelSelection } from "$lib/ai/model-provider.js";
 import { filterModelsByModality, type Model } from "$lib/ai/models.svelte.js";
-import {
-    PromptComposer,
-    PromptInputRow,
-    PromptSubmitButton,
-} from "$lib/components/prompt/index.js";
+import { PromptSubmitButton } from "$lib/components/prompt/index.js";
 import ClapperSettings from "./ClapperSettings.svelte";
 import ClapperStatusBar from "./ClapperStatusBar.svelte";
 import { clapperStore } from "./clapper.store.svelte.js";
@@ -158,19 +155,22 @@ function handleInput(e: Event) {
   {#snippet statusBar()}
     <ClapperStatusBar {isGenerating} {error} />
   {/snippet}
+  <label for="video-prompt" class="text-sm font-medium">Video prompt</label>
   <PromptInputRow>
     <textarea
+      id="video-prompt"
       bind:this={textareaEl}
       value={clapperStore.prompt}
       oninput={handleInput}
       onkeydown={handleKeydown}
       disabled={isPending}
+
       placeholder="Describe the video you want to create…"
       rows="1"
       class={cn(
-        "grow resize-none self-stretch bg-transparent px-1 py-1.5 text-sm",
-        "leading-relaxed placeholder:text-muted-foreground focus:outline-none",
-        "disabled:opacity-60",
+        "min-w-0 grow resize-none self-stretch bg-transparent px-1 py-2 text-base",
+        "leading-relaxed placeholder:text-muted-foreground rounded-md focus-visible:outline-2 focus-visible:outline-ring",
+        "disabled:cursor-wait disabled:opacity-60",
       )}
     ></textarea>
     <PromptSubmitButton
@@ -187,7 +187,6 @@ function handleInput(e: Event) {
 textarea {
     max-height: 240px;
     overflow-y: auto;
-    scrollbar-width: thin;
-    scrollbar-color: var(--border) transparent;
+
 }
 </style>

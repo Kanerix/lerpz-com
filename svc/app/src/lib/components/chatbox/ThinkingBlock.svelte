@@ -28,7 +28,7 @@ const contentId = `thinking-${Math.random().toString(36).slice(2)}`;
     class="w-fit gap-2 rounded-md font-medium text-muted-foreground"
   >
     <Icon icon="fa6-solid:lightbulb" class="size-3.5" />
-    <span>Thinking{streaming ? "..." : ""}</span>
+    <span>{streaming ? "Thinking…" : "View reasoning"}</span>
     <Icon
       icon="fa6-solid:chevron-down"
       class="size-3 transition-transform duration-200 {open ? 'rotate-180' : ''}"
@@ -39,7 +39,7 @@ const contentId = `thinking-${Math.random().toString(36).slice(2)}`;
     <div
       id={contentId}
       transition:slide={{ duration: 200 }}
-      class="border-l border-border ml-4.5 pl-2 text-xs leading-relaxed"
+      class="border-l-2 border-border ml-4 pl-4 py-2 text-sm leading-relaxed"
     >
       <Typewriter text={reasoning} animate={streaming}>
         {#snippet children(revealed)}

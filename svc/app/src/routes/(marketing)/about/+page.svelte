@@ -1,5 +1,6 @@
 <script lang="ts">
 import Icon from "@iconify/svelte";
+import { Button, ProductArtwork } from "@lerpz/ui";
 
 const values = [
     {
@@ -28,9 +29,10 @@ const values = [
   <meta name="description" content="Learn about Lerpz AI, the centrally maintained AI portal for your organisation." />
 </svelte:head>
 
-<section class="flex flex-col gap-4 py-8 md:py-12">
-  <p class="text-sm font-medium text-muted-foreground uppercase tracking-widest">About</p>
-  <h1 class="max-w-2xl text-4xl font-semibold tracking-tight md:text-5xl">
+<section class="enter grid gap-8 py-16 md:grid-cols-[1.3fr_1fr] md:items-center md:py-24">
+  <div class="flex flex-col gap-5">
+  <p class="section-label">About</p>
+  <h1 class="display-title max-w-2xl">
     The AI portal for your organisation.
   </h1>
   <p class="max-w-2xl text-lg leading-relaxed text-muted-foreground">
@@ -38,9 +40,13 @@ const values = [
     team stitching together their own set of tools, Lerpz maintains a single, well-supported
     platform so everyone works from the same foundation.
   </p>
+  </div>
+  <div aria-hidden="true" class="relative h-56 overflow-hidden rounded-3xl border border-border bg-card md:h-80">
+    <ProductArtwork scene="model-network" class="absolute inset-0 h-full w-full" />
+  </div>
 </section>
 
-<section class="flex flex-col gap-6 py-8 md:py-12">
+<section class="reveal flex flex-col gap-8 border-t border-border py-12 md:py-16">
   <div class="flex flex-col gap-2">
     <h2 class="text-2xl font-semibold tracking-tight">What we care about</h2>
     <p class="text-muted-foreground">The principles that guide how we build the platform.</p>
@@ -48,8 +54,8 @@ const values = [
 
   <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
     {#each values as value (value.title)}
-      <div class="flex flex-col gap-3 rounded-xl border p-6">
-        <div class="flex size-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
+      <div class="flex flex-col gap-4 border-t border-border py-6">
+        <div class="flex size-9 items-center justify-center rounded-lg bg-muted text-muted-foreground">
           <Icon icon={value.icon} class="size-5" />
         </div>
         <h3 class="text-base font-semibold">{value.title}</h3>
@@ -59,16 +65,10 @@ const values = [
   </div>
 </section>
 
-<section class="flex flex-col gap-4 rounded-xl border p-6 md:p-8">
+<section class="reveal flex flex-col gap-5 rounded-3xl border border-border bg-card p-6 mb-16 md:p-10">
   <h2 class="text-2xl font-semibold tracking-tight">Get in touch</h2>
   <p class="max-w-2xl leading-relaxed text-muted-foreground">
     Want to know more about Lerpz AI or how it fits your organisation? We're happy to talk.
   </p>
-  <a
-    href="/contact"
-    class="inline-flex w-fit items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
-  >
-    Contact us
-    <Icon icon="fa6-solid:arrow-right" class="size-3.5" />
-  </a>
+  <Button href="/contact" class="w-fit">Contact us <Icon icon="fa6-solid:arrow-right" class="size-3.5" /></Button>
 </section>

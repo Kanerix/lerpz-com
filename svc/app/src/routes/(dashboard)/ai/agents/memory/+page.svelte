@@ -129,7 +129,7 @@ async function confirmDelete() {
   <div class="mx-auto flex w-full max-w-3xl flex-col gap-8 px-4 py-8">
     <header class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div class="flex flex-col gap-1">
-        <h1>Memory</h1>
+        <h1 class="text-2xl font-semibold tracking-tight">Agent memory</h1>
         <p class="text-sm text-muted-foreground">
           Saved memory for your agents. Deleting an agent keeps its memory.
         </p>

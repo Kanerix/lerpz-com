@@ -1,6 +1,8 @@
 <script lang="ts">
+import Icon from "@iconify/svelte";
 import type { Snippet } from "svelte";
 import { cn } from "../../lib/utils.js";
+import { Button } from "../button/index.js";
 import { useSidebar } from "./context.svelte.js";
 
 let {
@@ -16,6 +18,12 @@ let {
 } = $props();
 
 const sidebar = useSidebar();
+$effect(() => {
+    const drawer = sidebar.drawer;
+    if (!sidebar.isMobile || !drawer) return;
+    if (sidebar.openMobile && !drawer.open) drawer.showModal();
+    else if (!sidebar.openMobile && drawer.open) drawer.close();
+});
 
 const isIcon = $derived(collapsible === "icon");
 
@@ -60,43 +68,45 @@ function handleDrawerClick(event: MouseEvent) {
 </script>
 
 {#if sidebar.isMobile}
-  <button
-    type="button"
-    aria-label="Close sidebar"
-    tabindex={sidebar.openMobile ? 0 : -1}
-    onclick={() => sidebar.setOpenMobile(false)}
-    class={cn(
-      "fixed inset-0 z-40 bg-black/50 md:hidden",
-      "transition-opacity duration-200",
-      sidebar.openMobile ? "opacity-100" : "pointer-events-none opacity-0"
-    )}
-  ></button>
-  <div
+  <dialog
+    bind:this={sidebar.drawer}
+    aria-label="Workspace navigation"
     data-slot="sidebar"
     data-state="expanded"
     data-collapsible={collapsible}
-    style="width: var(--sidebar-width);"
-    onclick={handleDrawerClick}
+    style="width: min(var(--sidebar-width), 100vw);"
+    oncancel={(event) => { event.preventDefault(); sidebar.setOpenMobile(false); }}
+    onclose={() => sidebar.setOpenMobile(false)}
+    onclick={(event) => {
+      if (event.target !== event.currentTarget) {
+        handleDrawerClick(event);
+        return;
+      }
+      const bounds = event.currentTarget.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) sidebar.setOpenMobile(false);
+      else handleDrawerClick(event);
+    }}
     class={cn(
-      "group fixed inset-y-0 left-0 z-50 flex h-svh flex-col md:hidden",
+      "sidebar-drawer group fixed inset-y-0 left-0 z-50 m-0 h-svh max-h-none max-w-none flex-col p-0",
       "bg-sidebar text-sidebar-foreground",
-      "border-r border-sidebar-border shadow-xl",
-      "transition-transform duration-200",
-      sidebar.openMobile ? "translate-x-0" : "-translate-x-full",
+      "border-0 border-r border-sidebar-border shadow-xl",
       className
     )}
     {...rest}
   >
+    <Button variant="ghost" size="icon" class="absolute right-5 top-4.5 z-[60] size-11" aria-label="Close sidebar" onclick={() => sidebar.setOpenMobile(false)}>
+      <Icon icon="fa6-solid:xmark" class="size-5" aria-hidden="true" />
+    </Button>
     {@render children?.()}
-  </div>
+  </dialog>
 {:else}
-  <div
+  <aside
     data-slot="sidebar"
     data-state={sidebar.state}
     data-collapsible={collapsible}
     style="width: {reservedWidth}; min-width: 0;"
     class={cn(
-      "group peer relative hidden md:block shrink-0 grow-0",
+      "group peer relative block shrink-0 grow-0",
       "sticky top-0 h-svh",
       "text-sidebar-foreground transition-[width] duration-200",
       isHoverExpanded ? "z-40" : "z-20",
@@ -119,5 +129,41 @@ function handleDrawerClick(event: MouseEvent) {
     >
       {@render children?.()}
     </div>
-  </div>
+  </aside>
 {/if}
+
+<style>
+  .sidebar-drawer {
+    display: none;
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+
+  .sidebar-drawer[open] {
+    display: flex;
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .sidebar-drawer::backdrop {
+    background: color-mix(in srgb, var(--overlay) 65%, transparent);
+    backdrop-filter: blur(4px);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sidebar-drawer {
+      transition:
+        transform var(--duration-normal) var(--ease-out),
+        opacity var(--duration-normal),
+        display var(--duration-normal) allow-discrete,
+        overlay var(--duration-normal) allow-discrete;
+    }
+
+    @starting-style {
+      .sidebar-drawer[open] {
+        opacity: 0;
+        transform: translateX(-100%);
+      }
+    }
+  }
+</style>

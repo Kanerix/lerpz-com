@@ -29,8 +29,9 @@ async function handleEnhance() {
 }
 </script>
 
-<div class="flex flex-wrap items-center gap-2">
+<div class="flex flex-wrap items-center gap-2 border-t border-border/60 pt-3">
   <ModelSelector
+    disabled={isPending}
     models={clapper.models}
     isModelsLoading={clapper.isModelsLoading}
     value={clapperStore.model}

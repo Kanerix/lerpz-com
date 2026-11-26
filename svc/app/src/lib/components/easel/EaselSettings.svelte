@@ -34,8 +34,9 @@ async function handleEnhance() {
 }
 </script>
 
-<div class="flex flex-wrap items-center gap-2">
+<div class="flex flex-wrap items-center gap-2 border-t border-border/60 pt-3">
   <ModelSelector
+    disabled={isPending}
     models={easel.models}
     isModelsLoading={easel.isModelsLoading}
     value={easelStore.model}
@@ -47,15 +48,15 @@ async function handleEnhance() {
 
   <!-- Image count stepper -->
   <div
-    class="inline-flex h-9 items-center gap-1 rounded-4xl border border-sidebar-border px-1"
+    class="inline-flex min-h-9 items-center gap-1 rounded-4xl border border-border px-1"
     role="group"
     aria-label="Number of images"
   >
     <button
       type="button"
       class={cn(
-        "flex size-7 cursor-pointer items-center justify-center rounded-full transition-colors",
-        "text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
+        "flex size-7 pointer-coarse:size-11 cursor-pointer items-center justify-center rounded-full transition-colors",
+        "text-muted-foreground hover:bg-accent hover:text-accent-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50",
         "disabled:pointer-events-none disabled:opacity-40",
       )}
       aria-label="Fewer images"
@@ -71,8 +72,8 @@ async function handleEnhance() {
     <button
       type="button"
       class={cn(
-        "flex size-7 cursor-pointer items-center justify-center rounded-full transition-colors",
-        "text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
+        "flex size-7 pointer-coarse:size-11 cursor-pointer items-center justify-center rounded-full transition-colors",
+        "text-muted-foreground hover:bg-accent hover:text-accent-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50",
         "disabled:pointer-events-none disabled:opacity-40",
       )}
       aria-label="More images"

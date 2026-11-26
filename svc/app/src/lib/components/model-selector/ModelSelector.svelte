@@ -23,6 +23,7 @@ import { DEFAULT_REASONING_LEVEL, REASONING_LEVELS } from "./reasoning.js";
 let {
     models = [],
     isModelsLoading = false,
+    disabled = false,
     value = null,
     onSelect,
     getReasoningLevel,
@@ -31,6 +32,7 @@ let {
 }: {
     models?: Model[];
     isModelsLoading?: boolean;
+    disabled?: boolean;
     value?: string | null;
     onSelect: (value: string | null) => void;
     getReasoningLevel?: (model: Model) => string | null;
@@ -233,13 +235,14 @@ function handleListKeydown(e: KeyboardEvent) {
   initialFocusEl={() => listRef?.querySelector<HTMLButtonElement>("[data-picker-item]") ?? null}
 >
   <PopoverTrigger
+    {disabled}
     class={cn(
-      "inline-flex h-9 items-center gap-1.5 rounded-4xl px-3 text-sm",
+      "inline-flex min-h-9 min-w-0 max-w-full items-center gap-1.5 rounded-4xl px-3 text-sm",
       "border border-transparent bg-transparent transition-colors",
       "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
       "data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground",
     )}
-    aria-label="Select model"
+    aria-label={selectedModel ? `Select model: ${selectedModel.label}` : "Select model"}
   >
     {#if isModelsLoading}
       <Icon icon="fa6-solid:spinner" class="animate-spin" />
@@ -259,7 +262,7 @@ function handleListKeydown(e: KeyboardEvent) {
 
   <PopoverPositioner>
     <PopoverContent
-      class="flex h-96 max-h-(--available-height) w-full max-w-lg min-w-3xs flex-col overflow-hidden rounded-xl p-0 text-left"
+      class="model-picker flex h-96 max-h-(--available-height) w-[min(32rem,calc(100vw-2rem))] min-w-0 flex-col overflow-y-auto rounded-xl p-0 text-left"
     >
       {#if view === "providers"}
         <div
@@ -503,3 +506,17 @@ function handleListKeydown(e: KeyboardEvent) {
     </PopoverContent>
   </PopoverPositioner>
 </Popover>
+
+<style>
+  :global(.model-picker button:focus-visible) {
+    outline: 2px solid var(--ring);
+    outline-offset: -2px;
+  }
+
+  @media (pointer: coarse) {
+    :global(.model-picker button) {
+      min-width: 44px;
+      min-height: 44px;
+    }
+  }
+</style>

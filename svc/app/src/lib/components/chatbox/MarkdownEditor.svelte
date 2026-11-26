@@ -76,7 +76,10 @@ $effect(() => {
         ],
         editorProps: {
             attributes: {
-                class: "markdown-editor focus:outline-none",
+                class: "markdown-editor rounded-md focus-visible:outline-2 focus-visible:outline-ring",
+                role: "textbox",
+                "aria-label": "Message",
+                "aria-multiline": "true",
             },
             // Parse pasted plain text as markdown so fenced code blocks, lists,
             // etc. become real nodes instead of escaped paragraphs.
@@ -122,6 +125,7 @@ $effect(() => {
 
 $effect(() => {
     editor?.setEditable(!disabled);
+    editor?.view.dom.setAttribute("aria-disabled", String(disabled));
 });
 </script>
 
@@ -129,30 +133,15 @@ $effect(() => {
 
 <style>
 .markdown-editor-root :global(.markdown-editor) {
-    min-height: 1.5rem;
+    min-height: 2.5rem;
     max-height: 40vh;
     overflow-y: auto;
-    font-size: 0.875rem;
+    font-size: 1rem;
     line-height: 1.6;
     word-break: break-word;
-    /* Match the ScrollArea component's thumb (Firefox). */
-    scrollbar-width: thin;
-    scrollbar-color: var(--border) transparent;
+
 }
-/* Match the ScrollArea component's thumb (WebKit/Chromium). */
-.markdown-editor-root :global(.markdown-editor::-webkit-scrollbar) {
-    height: 0.625rem;
-    width: 0.625rem;
-}
-.markdown-editor-root :global(.markdown-editor::-webkit-scrollbar-track) {
-    background: transparent;
-}
-.markdown-editor-root :global(.markdown-editor::-webkit-scrollbar-thumb) {
-    background: var(--border);
-    border-radius: 9999px;
-    border: 2px solid transparent;
-    background-clip: padding-box;
-}
+
 
 /* Placeholder shown on the first empty block. */
 .markdown-editor-root :global(.markdown-editor p.is-editor-empty:first-child::before) {
@@ -222,5 +211,9 @@ $effect(() => {
 .markdown-editor-root :global(.markdown-editor a) {
     color: var(--primary);
     text-decoration: underline;
+}
+.markdown-editor-root :global(.markdown-editor[contenteditable="false"]) {
+    cursor: wait;
+    opacity: 0.6;
 }
 </style>

@@ -1,14 +1,6 @@
 <script lang="ts">
 import Icon from "@iconify/svelte";
-import {
-    Button,
-    Input,
-    ScrollArea,
-    Select,
-    SelectContent,
-    SelectItem,
-    SelectTrigger,
-} from "@lerpz/ui";
+import { Button, Input, ScrollArea } from "@lerpz/ui";
 import { setMode, userPrefersMode } from "mode-watcher";
 import { toast } from "svelte-sonner";
 import { msalStore } from "$lib/auth/msal.svelte.js";
@@ -28,9 +20,6 @@ const themeOptions = [
     { value: "dark", label: "Dark" },
     { value: "system", label: "System" },
 ];
-const themeLabel = $derived(
-    themeOptions.find((t) => t.value === $userPrefersMode)?.label ?? "System",
-);
 
 type Toggle = {
     id: string;
@@ -134,21 +123,19 @@ async function save(event: SubmitEvent) {
       </div>
 
       <div class="flex flex-col gap-2">
-        <span class="text-sm font-medium">Theme</span>
-        <Select
-          items={themeOptions}
+        <label for="theme-preference" class="text-sm font-medium">Theme</label>
+        <select
+          id="theme-preference"
+          name="theme"
           value={$userPrefersMode}
-          onValueChange={(v) => {
-            if (v) setTheme(v);
-          }}
+
+          onchange={(event) => setTheme(event.currentTarget.value)}
+          class="min-h-11 w-full rounded-lg border border-input bg-input/30 px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-ring sm:w-60"
         >
-          <SelectTrigger class="sm:w-60">{themeLabel}</SelectTrigger>
-          <SelectContent>
-            {#each themeOptions as option (option.value)}
-              <SelectItem value={option.value}>{option.label}</SelectItem>
-            {/each}
-          </SelectContent>
-        </Select>
+          {#each themeOptions as option (option.value)}
+            <option value={option.value}>{option.label}</option>
+          {/each}
+        </select>
       </div>
     </section>
 
@@ -160,18 +147,21 @@ async function save(event: SubmitEvent) {
 
       <div class="flex flex-col divide-y rounded-xl border">
         {#each notifications as item (item.id)}
-          <label class="flex cursor-pointer items-start justify-between gap-4 p-4">
+          <div class="flex items-start justify-between gap-4 p-4">
             <span class="flex flex-col gap-0.5">
-              <span class="text-sm font-medium">{item.title}</span>
-              <span class="text-xs text-muted-foreground">{item.description}</span>
+              <label id={`notification-${item.id}-label`} for={`notification-${item.id}`} class="flex min-h-11 cursor-pointer items-center text-sm font-medium">{item.title}</label>
+              <span id={`notification-${item.id}-description`} class="text-xs text-muted-foreground">{item.description}</span>
             </span>
             <button
+              id={`notification-${item.id}`}
               type="button"
               role="switch"
+              aria-labelledby={`notification-${item.id}-label`}
+              aria-describedby={`notification-${item.id}-description`}
               aria-checked={item.enabled}
-              aria-label={item.title}
+
               onclick={() => (item.enabled = !item.enabled)}
-              class="relative mt-0.5 inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors
+              class="relative mt-0.5 inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring pointer-coarse:before:absolute pointer-coarse:before:-inset-y-2.5 pointer-coarse:before:inset-x-0
                 {item.enabled ? 'bg-primary' : 'bg-input'}"
             >
               <span
@@ -179,7 +169,7 @@ async function save(event: SubmitEvent) {
                   {item.enabled ? 'translate-x-[22px]' : ''}"
               ></span>
             </button>
-          </label>
+          </div>
         {/each}
       </div>
     </section>

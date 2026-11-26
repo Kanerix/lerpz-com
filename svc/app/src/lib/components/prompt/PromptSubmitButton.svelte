@@ -30,15 +30,16 @@ let {
 
 {#if streaming}
   <Button
-    variant="destructive"
+    variant="secondary"
     size="icon"
+    class="size-10 shrink-0 rounded-full border border-border"
     onclick={onStop}
     aria-label={stopLabel}
   >
     <Icon icon="fa6-solid:stop" />
   </Button>
 {:else}
-  <Button variant="ghost" size="icon" {disabled} {onclick} aria-label={label}>
+  <Button size="icon" class="size-10 shrink-0 rounded-full shadow-sm" {disabled} {onclick} aria-label={label} aria-busy={loading}>
     {#if loading}
       <Icon icon="fa6-solid:spinner" class="animate-spin" />
     {:else}

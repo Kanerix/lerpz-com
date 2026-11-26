@@ -11,10 +11,10 @@ const legalLinks = [
 ];
 </script>
 
-<div class="flex flex-col gap-10 md:flex-row md:gap-16">
+<div class="enter flex flex-col gap-10 py-12 md:flex-row md:gap-16 md:py-16">
   <aside class="md:w-48 md:shrink-0">
     <nav class="flex flex-col gap-4 md:sticky md:top-24">
-      <h2 class="text-sm font-semibold uppercase tracking-wider text-muted-foreground">Legal</h2>
+      <h2 class="section-label">Legal</h2>
       <ul class="flex flex-col gap-4">
         {#each legalLinks as link}
           {@const active = page.url.pathname === link.href}

@@ -49,7 +49,7 @@ jobs:
             brand:
               - 'svc/brand/**'
               - 'packages/**'
-              - 'docs/BRAND.md'
+
               - 'package.json'
               - 'bun.lock'
               - 'tsconfig.json'

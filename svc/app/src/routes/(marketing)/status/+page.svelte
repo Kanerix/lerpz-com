@@ -4,7 +4,6 @@ import {
     Badge,
     Button,
     Card,
-    CardContent,
     CardDescription,
     CardHeader,
     CardTitle,
@@ -148,12 +147,12 @@ const lastUpdated = $derived.by(() => {
   <meta name="description" content="Live status of Lerpz AI services." />
 </svelte:head>
 
-<section class="flex flex-col gap-6 py-8 md:py-12">
-  <p class="text-sm font-medium text-muted-foreground uppercase tracking-widest">System Status</p>
+<section class="enter flex flex-col gap-6 py-12 md:py-16">
+  <h1 class="page-title">Service status</h1>
 
-  <div class="flex flex-col gap-4 rounded-xl border p-6 sm:flex-row sm:items-center sm:justify-between">
-    <div class="flex items-center gap-4">
-      <span class="relative flex size-3">
+  <div class="flex flex-col gap-4 rounded-2xl border border-border bg-card p-6 sm:flex-row sm:items-center sm:justify-between">
+    <div class="flex min-w-0 items-center gap-4">
+      <span class="relative flex size-3 shrink-0">
         {#if query.isLoading}
           <span class="relative inline-flex size-3 rounded-full {statusMeta[worstStatus].dot}"></span>
         {:else}
@@ -164,9 +163,9 @@ const lastUpdated = $derived.by(() => {
         {/if}
       </span>
       <div class="flex flex-col gap-0.5">
-        <h1 class="text-2xl font-semibold tracking-tight {statusMeta[worstStatus].text}">
+        <h2 class="text-xl font-semibold tracking-tight {statusMeta[worstStatus].text}">
           {summary}
-        </h1>
+        </h2>
         <p class="text-sm text-muted-foreground">
           {#if lastUpdated}
             Last checked {lastUpdated}
@@ -197,7 +196,7 @@ const lastUpdated = $derived.by(() => {
   </div>
 </section>
 
-<section class="flex flex-col gap-6 py-8 md:py-12">
+<section class="enter flex flex-col gap-6 py-12 md:py-16">
   <div class="flex flex-col gap-2">
     <h2 class="text-2xl font-semibold tracking-tight">Services</h2>
     <p class="text-muted-foreground">Live status of the core components powering Lerpz AI.</p>
@@ -209,7 +208,7 @@ const lastUpdated = $derived.by(() => {
       <Card>
         <CardHeader>
           <div class="mb-3 flex items-center justify-between gap-3">
-            <div class="flex size-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
+            <div class="flex size-9 items-center justify-center rounded-lg bg-muted text-muted-foreground">
               <Icon icon={service.icon} class="size-5" />
             </div>
             {#if query.isLoading}

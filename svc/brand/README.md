@@ -8,9 +8,16 @@ Everything published here is public. Do not include internal material or
 secrets.
 
 Colour values are read from `packages/ui/src/styles/globals.css` at build time.
-The downloadable guide comes from `docs/BRAND.md`. Logo and icon files in
-`static` are copies of the company site's assets in `svc/www/static`. Keep
-these copies aligned when replacing the artwork.
+All three frontends share this palette. General logo, icon and artwork files
+are owned by `packages/ui/src/assets`.
+
+Orbit, Flow and Landscape are original decorative illustrations. The shared
+`Artwork` component adapts them to the active theme. SVG downloads use the
+light palette. Their canonical filenames are `artwork-orbit.svg`,
+`artwork-flow.svg` and `artwork-landscape.svg`. The UI public-file helper
+publishes them into `.svelte-kit/ui-public` for development and builds. Do not
+keep copied assets in service source directories. Illustrations are separate
+from the logo and are not generated product output.
 
 The site uses SvelteKit with a static build. Its output is `svc/brand/build`
 and needs no application server. Cloudflare Pages serves these files through
@@ -62,8 +69,8 @@ restrict its account resources to the hosting account. This is the minimum
 permission needed for Pages deployment. Do not grant DNS Edit or use a Global
 API Key. Configure the custom domain separately through the dashboard.
 
-The pipeline detects changes to `svc/brand`, shared packages, `docs/BRAND.md`
-and the root Bun and TypeScript configuration. Deployment
+The pipeline detects changes to `svc/brand`, shared packages and the root Bun
+and TypeScript configuration. Deployment
 runs only on `main` after the existing checks pass. To deploy without a
 matching change, run **Pipeline** manually on `main` with **Force deploy
 brand** selected. Force deployment does not bypass checks or the branch gate.

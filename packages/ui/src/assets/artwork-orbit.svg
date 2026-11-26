@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 500" fill="none" preserveAspectRatio="xMidYMid slice" focusable="false">
+  <title>Lerpz orbit artwork</title>
+
+  <path fill="#ffffff" d="M0 0H600V500H0z"/>
+  <g>
+    <g transform="rotate(-4 300 250)">
+      <rect x="84" y="80" width="408" height="372" rx="10" fill="#edf1f8" stroke="#d9e1ed"/>
+    </g>
+    <rect x="96" y="64" width="408" height="372" rx="10" fill="#ffffff" stroke="#d9e1ed"/>
+    <path d="M120 92h112M120 108h72" stroke="#596b84" stroke-width="2" stroke-opacity="0.6"/>
+    <path d="M120 132h360" stroke="#d9e1ed"/>
+    <path d="M452 92h28M452 100h18" stroke="#d9e1ed" stroke-width="2"/>
+    <circle cx="300" cy="256" r="104" stroke="#596b84" stroke-width="2"/>
+    <path d="M300 162v58M394 256h-38M300 350v-58M206 256h38" stroke="#d9e1ed" stroke-width="2"/>
+    <rect x="244" y="220" width="112" height="72" rx="8" fill="#e8eef8" stroke="#d9e1ed"/>
+    <path d="M264 242h72M264 254h48M264 272h24" stroke="#596b84" stroke-width="2" stroke-opacity="0.65"/>
+    <circle cx="300" cy="152" r="10" fill="#245eea"/>
+    <circle cx="404" cy="256" r="10" fill="#0d9488"/>
+    <circle cx="300" cy="360" r="10" fill="#e8eef8" stroke="#596b84" stroke-width="2"/>
+    <circle cx="196" cy="256" r="10" fill="#ed8d77"/>
+    <path d="M120 388h360" stroke="#d9e1ed"/>
+    <path d="M120 408h144M452 408h28" stroke="#596b84" stroke-width="2" stroke-opacity="0.5"/>
+  </g>
+</svg>

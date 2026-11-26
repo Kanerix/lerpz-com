@@ -47,6 +47,10 @@ $effect(() => {
 });
 </script>
 
+<svelte:head>
+  <title>Lerpz AI</title>
+</svelte:head>
+
 <ModeWatcher />
 <QueryClientProvider client={queryClient}>
   {@render children()}

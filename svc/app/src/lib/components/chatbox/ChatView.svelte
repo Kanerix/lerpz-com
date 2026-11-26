@@ -310,17 +310,18 @@ const EXAMPLE_PROMPTS: PromptExample[] = [
 
 {#if messages.length === 0}
   <PromptStarter
-    class="h-full min-h-[60vh]"
+    scene="chat-thinking"
+    class="h-full overflow-y-auto"
     provider={selectedProvider}
-    title="Start a conversation"
-    description="Type a message below to begin chatting, or pick an example to get started. Your conversation will be saved automatically."
+    title="Where shall we start?"
+    description="Think through a question, write something new, or work out your next step. Your conversation is saved automatically."
     examples={EXAMPLE_PROMPTS}
     onSelect={(prompt) => chatboxStore.setPrompt(prompt)}
   />
 {:else}
   <div class="relative h-full w-full p-2">
     <ScrollArea bind:viewportRef orientation="vertical" class="h-full w-full">
-      <div bind:this={contentRef} class="mx-auto max-w-6xl flex flex-col gap-4 px-3 pt-3 pb-48">
+      <div bind:this={contentRef} class="mx-auto flex min-w-0 max-w-4xl flex-col gap-6 px-2 py-6 sm:px-6">
       {#each messages as message, index (message.id)}
         {@const isEditing = chatboxStore.editingMessageId === message.id}
         {@const isFailed = message.id === failedMessageId}
@@ -329,23 +330,23 @@ const EXAMPLE_PROMPTS: PromptExample[] = [
           class={cn("group flex flex-col gap-1", message.role === "user" ? "items-end" : "items-start")}
         >
           {#if message.role === "assistant" && message.reasoning}
-            <div class="w-full max-w-[80%] pl-9">
+            <div class="w-full pl-11">
               <ThinkingBlock
                 reasoning={message.reasoning}
                 streaming={isStreaming && index === messages.length - 1 && !message.content}
               />
             </div>
           {/if}
-          <div class={cn("flex items-end gap-3 max-w-[80%]", message.role === "user" ? "justify-end" : "justify-start")}>
+          <div class={cn("flex min-w-0 items-start gap-3", message.role === "user" ? "max-w-[90%] justify-end sm:max-w-[80%]" : "w-full justify-start")}>
             {#if message.role === "assistant"}
               <ModelAvatar provider={message.provider ?? conversationProvider} />
             {/if}
 
             <div class={cn(
-              "min-w-0 rounded-2xl px-4 py-2.5 text-base leading-relaxed wrap-break-word",
+              "min-w-0 text-base leading-relaxed wrap-break-word",
               message.role === "user"
-                ? "bg-primary text-primary-foreground rounded-br-md"
-                : "bg-muted text-foreground rounded-bl-md",
+                ? "rounded-2xl rounded-tr-md border border-border/60 bg-secondary px-4 py-3 text-secondary-foreground sm:px-5"
+                : "flex-1 py-1 text-foreground",
               isEditing && "opacity-60 outline-2 outline-dashed outline-offset-2 outline-primary/60",
               isFailed && "opacity-60 outline-2 outline-dashed outline-offset-2 outline-destructive/60"
             )}>
@@ -354,14 +355,11 @@ const EXAMPLE_PROMPTS: PromptExample[] = [
                 animate={message.role === "assistant" && isStreaming && index === messages.length - 1}
               >
                 {#snippet children(revealed)}
-                  <Markdown
-                    content={revealed}
-                    class={message.role === "user" ? "markdown-on-primary" : ""}
-                  />
+                  <Markdown content={revealed} />
                 {/snippet}
               </Typewriter>
               {#if message.role === "assistant" && isStreaming && index === messages.length - 1}
-                <span class="inline-block w-1.5 h-4 ml-0.5 bg-foreground/70 animate-pulse rounded-sm align-text-bottom"></span>
+                <span class="inline-block w-1.5 h-4 ml-1 bg-primary animate-pulse rounded-full align-text-bottom"></span>
               {/if}
             </div>
 
@@ -374,8 +372,8 @@ const EXAMPLE_PROMPTS: PromptExample[] = [
             "flex items-center gap-0.5 transition-opacity",
             isFailed || isEditing
               ? "opacity-100"
-              : "opacity-0 group-hover:opacity-80 focus-within:opacity-80",
-            message.role === "user" ? "justify-end pr-9" : "flex-row-reverse justify-end pl-9"
+              : "opacity-60 sm:opacity-0 sm:group-hover:opacity-80 focus-within:opacity-100",
+            message.role === "user" ? "justify-end pr-11" : "justify-start pl-11"
           )}>
             {#if isFailed}
               <Button
@@ -414,8 +412,9 @@ const EXAMPLE_PROMPTS: PromptExample[] = [
       {#if isStreaming && messages[messages.length - 1]?.role === "user"}
         <div in:bubbleIn={{ role: "assistant" }} class="flex gap-3 justify-start">
           <ModelAvatar provider={ai.chatProvider ?? selectedProvider} />
-          <div class="bg-muted rounded-2xl rounded-bl-md px-4 py-3">
-            <Icon icon="fa6-solid:spinner" class="size-4 animate-spin text-muted-foreground" />
+          <div role="status" class="flex items-center gap-3 py-1 text-sm text-muted-foreground">
+            <Icon icon="fa6-solid:spinner" class="size-4 animate-spin" />
+            <span>Working on your reply</span>
           </div>
         </div>
       {/if}

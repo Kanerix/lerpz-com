@@ -68,8 +68,10 @@ const status = $derived<Status>(
 </script>
 
 <div
+  role="status"
+  aria-live="polite"
   class={cn(
-    "pointer-events-none mb-1 flex min-h-5 items-center justify-center px-4",
+    "pointer-events-none mb-2 flex min-h-6 items-center justify-center px-4",
     className,
   )}
 >
@@ -97,10 +99,12 @@ const status = $derived<Status>(
       </div>
     {/if}
   {:else if status === "busy"}
+    <span class="sr-only">Working. Please wait.</span>
     <div
+      aria-hidden="true"
       in:fade={{ duration: 150 }}
       out:fade={{ duration: 150 }}
-      class="flex items-center gap-1.5 text-xs text-muted-foreground/70"
+      class="flex items-center gap-1.5 text-xs text-muted-foreground"
     >
       <Icon icon="fa6-solid:spinner" class="size-3 shrink-0 animate-spin" />
       {#key quoteIndex}
@@ -111,7 +115,7 @@ const status = $derived<Status>(
     <div
       in:fade={{ duration: 150 }}
       out:fade={{ duration: 300 }}
-      class="flex items-center gap-1.5 text-xs text-muted-foreground/70"
+      class="flex items-center gap-1.5 text-xs text-muted-foreground"
     >
       <Icon icon="fa6-regular:circle-check" class="size-3 shrink-0" />
       <span>Saved</span>

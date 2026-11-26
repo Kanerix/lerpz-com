@@ -1,6 +1,6 @@
 <script lang="ts">
 import Icon from "@iconify/svelte";
-import { Button, Input, ScrollArea } from "@lerpz/ui";
+import { Button, Disclosure, Input, ScrollArea } from "@lerpz/ui";
 import { createQuery, useQueryClient } from "@tanstack/svelte-query";
 import { onDestroy } from "svelte";
 import { toast } from "svelte-sonner";
@@ -306,11 +306,8 @@ async function create(event: SubmitEvent) {
         {/if}
       </section>
 
-      <details>
-        <summary class="cursor-pointer rounded-sm text-sm font-medium focus-visible:ring-[3px] focus-visible:ring-ring/50">
-          Advanced resource limits
-        </summary>
-        <div class="flex flex-col gap-4 pt-4">
+      <Disclosure label="Advanced resource limits">
+        <div class="flex flex-col gap-4">
           <p id="resource-limits-help" class="text-xs text-muted-foreground">
             Optional. Leave blank to use the defaults, or enter whole numbers from 1 to 4294967295.
             1000 millicores is one CPU core. RAM is separate from persistent agent memory.
@@ -351,7 +348,7 @@ async function create(event: SubmitEvent) {
             <p role="alert" class="text-xs text-destructive">Resource limits must be whole numbers from 1 to 4294967295, or left blank.</p>
           {/if}
         </div>
-      </details>
+      </Disclosure>
 
       <div class="flex items-center justify-end gap-3 border-t pt-6">
         {#if creating}

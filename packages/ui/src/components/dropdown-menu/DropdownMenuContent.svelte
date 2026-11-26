@@ -1,17 +1,25 @@
 <script lang="ts">
 import { Menu } from "@ark-ui/svelte/menu";
 import { Portal } from "@ark-ui/svelte/portal";
-import type { Snippet } from "svelte";
+import { getContext, type Snippet } from "svelte";
 import { cn } from "../../lib/utils.js";
+import { SIDEBAR_KEY, type SidebarContext } from "../sidebar/context.svelte.js";
 
 let {
     class: className = "",
     children,
     ...rest
 }: { class?: string; children?: Snippet; [key: string]: unknown } = $props();
+const sidebar = getContext<SidebarContext | undefined>(SIDEBAR_KEY);
+const portalContainer = $derived(
+    sidebar?.isMobile && sidebar.openMobile
+        ? (sidebar.drawer ?? undefined)
+        : undefined,
+);
 </script>
 
-<Portal>
+{#key portalContainer}
+<Portal container={portalContainer}>
   <Menu.Positioner class="isolate z-50">
     <Menu.Content
       data-slot="dropdown-menu-content"
@@ -28,3 +36,4 @@ let {
     </Menu.Content>
   </Menu.Positioner>
 </Portal>
+{/key}

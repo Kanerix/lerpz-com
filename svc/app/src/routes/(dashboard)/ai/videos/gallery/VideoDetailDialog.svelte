@@ -115,9 +115,9 @@ function handleOpenChange(details: { open: boolean }) {
 <Dialog bind:open onOpenChange={handleOpenChange}>
   <DialogBackdrop />
   <DialogPositioner>
-    <DialogContent class="max-h-[88vh] w-full max-w-6xl overflow-hidden">
+    <DialogContent class="max-h-[88vh] w-full max-w-6xl overflow-y-auto">
       {#if video}
-        <div class="flex max-h-[88vh] flex-col overflow-hidden md:flex-row">
+        <div class="flex min-w-0 flex-col md:flex-row">
           <!-- Video -->
           <div
             class="relative flex min-h-64 flex-1 items-center justify-center overflow-hidden bg-linear-to-b from-muted/30 to-muted/60 p-4"
@@ -146,7 +146,7 @@ function handleOpenChange(details: { open: boolean }) {
               <div class="min-w-0 flex-1 space-y-1">
                 {#key video.title}
                   <div in:fade|global={{ duration: 250 }}>
-                    <DialogTitle class="truncate text-base">
+                    <DialogTitle class="break-words text-base">
                       {video.title || "Untitled"}
                     </DialogTitle>
                   </div>
@@ -155,7 +155,7 @@ function handleOpenChange(details: { open: boolean }) {
               </div>
               <DialogClose
                 aria-label="Close"
-                class="-mr-1 -mt-1 flex size-8 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                class="-mr-1 -mt-1 flex size-8 pointer-coarse:size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
               >
                 <Icon icon="fa6-solid:xmark" class="size-4" />
               </DialogClose>
@@ -170,11 +170,11 @@ function handleOpenChange(details: { open: boolean }) {
                 <span class="text-xs font-medium text-muted-foreground">
                   Prompt
                 </span>
-                <ScrollArea orientation="vertical" class="flex-1">
-                  <p class="pr-3 pb-1 text-sm leading-relaxed">
+                <div class="max-h-48 overflow-y-auto">
+                  <p class="break-words pr-3 pb-1 text-sm leading-relaxed">
                     {video.prompt}
                   </p>
-                </ScrollArea>
+                </div>
               </div>
 
               <!-- Metadata takes exactly the space it needs. -->

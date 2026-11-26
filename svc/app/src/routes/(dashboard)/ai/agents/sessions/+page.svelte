@@ -100,7 +100,7 @@ async function confirmDelete() {
   <div class="mx-auto flex w-full max-w-3xl flex-col gap-8 px-4 py-8">
     <header class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div class="flex flex-col gap-1">
-        <h1>Agents</h1>
+        <h1 class="text-2xl font-semibold tracking-tight">Agent sessions</h1>
         <p class="text-sm text-muted-foreground">
           View and manage your agents.
         </p>

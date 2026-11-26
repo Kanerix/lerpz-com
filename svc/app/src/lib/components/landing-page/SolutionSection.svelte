@@ -1,71 +1,75 @@
 <script lang="ts">
 import Icon from "@iconify/svelte";
-import { Badge, Card, CardDescription, CardHeader, CardTitle } from "@lerpz/ui";
+import { Badge, Button, Card, CardContent } from "@lerpz/ui";
 
 const tools = [
     {
         icon: "fa6-regular:comment",
-        title: "AI Chat",
+        title: "Think it through",
+        name: "Chat",
         description:
-            "Have conversations with large language models. Ask questions, \
-            summarise documents, or draft content, with your full chat history \
-            a click away.",
+            "Ask a question, draft a message, or work through a problem. Keep the conversation and pick it up again.",
+        href: "/ai/chats",
+
         badge: "Available",
-        badgeVariant: "default" as const,
     },
     {
         icon: "fa6-regular:image",
-        title: "Image Generation",
+        title: "Give it a shape",
+        name: "Images",
         description:
-            "Generate images from text prompts and keep them organised in your \
-            personal gallery. Ideal for mockups, visual references, and \
-            creative work.",
+            "Turn a few words into a visual direction. Explore a scene, a style or a product, with your creations saved in your gallery.",
+        href: "/ai/images",
+
         badge: "Available",
-        badgeVariant: "default" as const,
-    },
-    {
-        icon: "fa6-solid:magnifying-glass",
-        title: "Image Analysis",
-        description:
-            "Upload your own images and let AI describe, analyse, and answer \
-            questions about what's in them.",
-        badge: "New",
-        badgeVariant: "secondary" as const,
     },
     {
         icon: "fa6-solid:video",
-        title: "Video Generation",
+        title: "Bring it to life",
+        name: "Video",
         description:
-            "Turn prompts into short videos and browse everything you've created \
-            from a dedicated gallery.",
+            "Set the scene and describe the movement. Make a short video and let the render finish while you carry on working.",
+        href: "/ai/videos",
+
         badge: "Beta",
-        badgeVariant: "outline" as const,
     },
 ];
 </script>
 
-<section id="tools" class="flex scroll-mt-24 flex-col gap-10 py-16 md:py-24">
-  <div class="flex flex-col gap-2">
-    <h2 class="text-2xl font-semibold tracking-tight">Available tools</h2>
-    <p class="text-muted-foreground">
-      A set of AI capabilities maintained centrally so everyone in the organisation works from the same, up-to-date tooling.
+<section id="tools" class="reveal flex scroll-mt-24 flex-col gap-10 border-t border-border py-16 md:py-24">
+  <div class="grid gap-6 md:grid-cols-2 md:items-end">
+    <div class="flex flex-col gap-4">
+      <p class="section-label">01 / From thought to first draft</p>
+      <h2 class="section-heading max-w-lg">One workspace.<br />Room to explore.</h2>
+    </div>
+    <p class="max-w-md text-base leading-relaxed text-muted-foreground md:justify-self-end">
+      The same tools and models for everyone in your organisation.
+      Choose a starting point and make something of your own.
     </p>
   </div>
+  <div class="grid gap-5 md:grid-cols-3">
+    {#each tools as tool (tool.name)}
+      <Card class="surface-interactive overflow-hidden rounded-2xl bg-card">
 
-  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-    {#each tools as tool}
-      <Card>
-        <CardHeader>
-          <div class="mb-3 flex items-center justify-between">
-            <div class="flex size-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
-              <Icon icon={tool.icon} class="size-5" />
-            </div>
-            <Badge variant={tool.badgeVariant}>{tool.badge}</Badge>
+        <CardContent class="flex flex-1 flex-col gap-5 p-6">
+          <div class="flex items-center justify-between gap-3">
+            <span class="section-label flex items-center gap-2"><Icon icon={tool.icon} class="size-3.5" />{tool.name}</span>
+            <Badge variant="outline">{tool.badge}</Badge>
           </div>
-          <CardTitle class="text-base font-semibold">{tool.title}</CardTitle>
-          <CardDescription class="text-sm leading-relaxed">{tool.description}</CardDescription>
-        </CardHeader>
+          <h3 class="text-xl font-semibold tracking-tight">{tool.title}</h3>
+          <p class="flex-1 text-sm leading-relaxed text-muted-foreground">{tool.description}</p>
+          <Button variant="ghost" href={tool.href} class="w-fit px-0 hover:bg-transparent">
+            Open {tool.name.toLowerCase()} <Icon icon="fa6-solid:arrow-right" class="size-3.5" />
+          </Button>
+        </CardContent>
       </Card>
     {/each}
+  </div>
+  <div class="flex flex-col justify-between gap-4 border-y border-border py-6 sm:flex-row sm:items-center">
+    <div class="flex flex-col gap-1">
+      <h3 class="text-base font-medium">Already have an image?</h3>
+      <p class="text-sm text-muted-foreground">Ask questions about it with image analysis.</p>
+    </div>
+    <Button variant="outline" href="/ai/images/analysis">Analyse an image <Icon icon="fa6-solid:arrow-right" class="size-3.5" /></Button>
   </div>
 </section>

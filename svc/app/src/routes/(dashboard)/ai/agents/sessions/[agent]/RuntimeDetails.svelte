@@ -48,7 +48,7 @@ async function refresh() {
     <header class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div class="flex min-w-0 flex-col items-start gap-3">
         <Button href="/ai/agents/sessions" variant="ghost" size="sm">Back to agents</Button>
-        <h1 class="break-all">{runtime?.name || agent}</h1>
+        <h1 class="break-all text-2xl font-semibold tracking-tight">{runtime?.name || agent}</h1>
         <p class="text-sm text-muted-foreground">Your private agent.</p>
       </div>
       <Button variant="outline" disabled={!enabled || query.isFetching} onclick={refresh}>

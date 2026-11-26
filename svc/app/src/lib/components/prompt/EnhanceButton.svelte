@@ -18,8 +18,9 @@ let {
     <Button
       variant="ghost"
       size="icon"
-      aria-label="Enhance prompt"
-      {disabled}
+      aria-label={loading ? "Enhancing prompt" : "Enhance prompt"}
+      aria-busy={loading}
+      disabled={disabled || loading}
       {onclick}
     >
       {#if loading}
@@ -29,5 +30,5 @@ let {
       {/if}
     </Button>
   </TooltipTrigger>
-  <TooltipContent><p>Enhance the prompt!</p></TooltipContent>
+  <TooltipContent><p>Refine your prompt</p></TooltipContent>
 </Tooltip>

@@ -1,0 +1,18 @@
+<svg viewBox="0 0 600 500" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <title>Requests queued while the service catches up</title>
+  <rect x="96" y="80" width="408" height="254" rx="8" fill="var(--card, #ffffff)" stroke="var(--border, #d9e1ed)" />
+  <path d="M96 88a8 8 0 0 1 8-8h392a8 8 0 0 1 8 8v38H96Z" fill="var(--secondary, #e8eef8)" />
+  <path d="M96 126h408" stroke="var(--border, #d9e1ed)" />
+  <text x="120" y="110" fill="var(--foreground, #172338)" font-family="sans-serif" font-size="20" font-weight="500">Please wait before retrying</text>
+  <rect x="134" y="150" width="116" height="52" rx="6" fill="var(--muted, #edf1f8)" stroke="var(--border, #d9e1ed)" />
+  <rect x="126" y="172" width="116" height="52" rx="6" fill="var(--secondary, #e8eef8)" stroke="var(--border, #d9e1ed)" />
+  <rect x="118" y="194" width="116" height="66" rx="6" fill="var(--card, #ffffff)" stroke="var(--border, #d9e1ed)" />
+  <path d="M134 215h74m-74 16h50" stroke="var(--muted-foreground, #596b84)" stroke-width="3" stroke-linecap="round" />
+  <path d="M234 228h46" stroke="var(--border, #d9e1ed)" stroke-width="2" stroke-dasharray="4 6" />
+  <rect x="292" y="168" width="56" height="112" rx="8" fill="var(--muted, #edf1f8)" stroke="var(--border, #d9e1ed)" />
+  <path d="M311 201v38m18-38v38" stroke="var(--chart-3, #ed8d77)" stroke-width="5" stroke-linecap="round" />
+  <path d="M348 228h30" stroke="var(--border, #d9e1ed)" stroke-width="2" />
+  <rect x="390" y="178" width="86" height="102" rx="8" fill="var(--card, #ffffff)" stroke="var(--border, #d9e1ed)" />
+  <path d="M404 202h58m-58 24h58m-58 24h58" stroke="var(--muted-foreground, #596b84)" stroke-width="3" stroke-linecap="round" />
+  <circle cx="460" cy="263" r="4" fill="var(--chart-2, #0d9488)" />
+</svg>

@@ -1,0 +1,24 @@
+<svg viewBox="0 0 600 500" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <title>Request without a service response</title>
+  <rect x="96" y="76" width="408" height="266" rx="8" fill="var(--card, #ffffff)" stroke="var(--border, #d9e1ed)" />
+  <path d="M96 84a8 8 0 0 1 8-8h392a8 8 0 0 1 8 8v36H96Z" fill="var(--secondary, #e8eef8)" />
+  <path d="M96 120h408" stroke="var(--border, #d9e1ed)" />
+  <circle cx="118" cy="98" r="4" fill="var(--muted-foreground, #596b84)" />
+  <circle cx="134" cy="98" r="4" fill="var(--muted-foreground, #596b84)" opacity=".5" />
+  <text x="158" y="105" fill="var(--foreground, #172338)" font-family="sans-serif" font-size="20" font-weight="500">Service response</text>
+  <rect x="120" y="154" width="126" height="144" rx="8" fill="var(--muted, #edf1f8)" stroke="var(--border, #d9e1ed)" />
+  <text x="138" y="181" fill="var(--foreground, #172338)" font-family="sans-serif" font-size="20">Request</text>
+  <rect x="144" y="198" width="66" height="76" rx="4" fill="var(--card, #ffffff)" stroke="var(--border, #d9e1ed)" />
+  <path d="M157 217h39m-39 14h29m-29 14h34" stroke="var(--muted-foreground, #596b84)" stroke-width="3" stroke-linecap="round" />
+  <rect x="354" y="154" width="126" height="144" rx="8" fill="var(--card, #ffffff)" stroke="var(--border, #d9e1ed)" />
+  <text x="372" y="181" fill="var(--foreground, #172338)" font-family="sans-serif" font-size="20">Service</text>
+  <rect x="372" y="198" width="90" height="28" rx="4" fill="var(--secondary, #e8eef8)" stroke="var(--border, #d9e1ed)" />
+  <rect x="372" y="238" width="90" height="28" rx="4" fill="var(--muted, #edf1f8)" stroke="var(--border, #d9e1ed)" />
+  <path d="M384 212h40m-40 40h40" stroke="var(--muted-foreground, #596b84)" stroke-width="3" stroke-linecap="round" />
+  <circle cx="448" cy="212" r="4" fill="var(--chart-3, #ed8d77)" />
+  <circle cx="448" cy="252" r="4" fill="var(--muted-foreground, #596b84)" opacity=".5" />
+  <path d="M246 226h32m44 0h32" stroke="var(--muted-foreground, #596b84)" stroke-width="3" />
+  <circle cx="300" cy="226" r="18" fill="var(--card, #ffffff)" stroke="var(--chart-3, #ed8d77)" stroke-width="2" />
+  <path d="m293 219 14 14m0-14-14 14" stroke="var(--foreground, #172338)" stroke-width="3" stroke-linecap="round" />
+  <path d="M274 312h52" stroke="var(--border, #d9e1ed)" stroke-width="3" stroke-linecap="round" />
+</svg>

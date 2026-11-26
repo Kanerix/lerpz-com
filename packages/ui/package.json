@@ -5,8 +5,8 @@
     "type": "module",
     "scripts": {
         "check": "svelte-check --tsconfig ./tsconfig.json",
-        "lint": "biome check",
-        "format": "biome format --write"
+        "lint": "bunx --no-install biome check --config-path=biome.json .",
+        "format": "bunx --no-install biome format --write --config-path=biome.json ."
     },
     "dependencies": {
         "@ark-ui/svelte": "^5.0.0",
@@ -36,7 +36,14 @@
     "exports": {
         ".": "./src/index.ts",
         "./globals.css": "./src/styles/globals.css",
+        "./scrollbar.css": "./src/styles/scrollbar.css",
+        "./marketing.css": "./src/styles/marketing.css",
         "./postcss.config": "./postcss.config.mjs",
+        "./public-files": {
+            "types": "./src/lib/public-files.d.mts",
+            "import": "./src/lib/public-files.mjs"
+        },
+        "./assets/*": "./src/assets/*",
         "./lib/*": "./src/lib/*.ts",
         "./components/*": "./src/components/*/index.ts"
     }

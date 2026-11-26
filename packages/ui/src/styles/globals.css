@@ -1,6 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Recursive:slnt,wght,CASL,CRSV,MONO@-15..0,300..1000,0..1,0..1,0..1&display=swap");
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "./scrollbar.css";
 
 @source "../**/*.{ts,svelte,mdx}";
 
@@ -16,31 +17,34 @@
     --rec-slnt: 0;
     --rec-crsv: 0;
 
-    --background: oklch(0.98 0.01 95.1);
-    --foreground: oklch(0.34 0.03 95.72);
-    --card: oklch(0.98 0.01 95.1);
-    --card-foreground: oklch(0.19 0 106.59);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.27 0.02 98.94);
-    --primary: #6482fa;
-    --primary-foreground: oklch(1 0 0);
-    --secondary: oklch(0.92 0.01 92.99);
-    --secondary-foreground: oklch(0.43 0.02 98.6);
-    --muted: oklch(0.955 0.0124 91.52);
-    --muted-foreground: oklch(0.61 0.01 97.42);
-    --accent: oklch(0.92 0.01 92.99);
-    --accent-foreground: oklch(0.27 0.02 98.94);
-    --destructive: oklch(0.19 0 106.59);
-    --border: oklch(0.9078 0.0094 106.59);
-    --input: oklch(0.76 0.02 98.35);
-    --ring: oklch(0.59 0.17 253.06);
-    --chart-1: oklch(0.56 0.13 43);
-    --chart-2: oklch(0.69 0.16 290.41);
-    --chart-3: oklch(0.88 0.03 93.13);
-    --chart-4: oklch(0.88 0.04 298.18);
-    --chart-5: oklch(0.56 0.13 42.06);
-    --sidebar: oklch(0.97 0.01 98.88);
-    --sidebar-foreground: oklch(0.36 0.01 106.65);
+    --background: #f5f7fb;
+    --foreground: #172338;
+    --card: #ffffff;
+    --card-foreground: var(--foreground);
+    --popover: #ffffff;
+    --popover-foreground: var(--foreground);
+    --primary: #245eea;
+    --primary-foreground: #ffffff;
+    --secondary: #e8eef8;
+    --secondary-foreground: #253b5b;
+    --muted: #edf1f8;
+    --muted-foreground: #596b84;
+    --accent: #e2eafb;
+    --accent-foreground: #172338;
+    --destructive: #c52d43;
+    --border: #d9e1ed;
+    --input: #a3b3cb;
+    --ring: #245eea;
+    --overlay: #071122;
+    --art-highlight: #ffffff;
+    --art-shadow: #102041;
+    --chart-1: #245eea;
+    --chart-2: #0d9488;
+    --chart-3: #ed8d77;
+    --chart-4: #8c6cdb;
+    --chart-5: #b38632;
+    --sidebar: #edf2fa;
+    --sidebar-foreground: #344762;
     --sidebar-primary: var(--primary);
     --sidebar-primary-foreground: var(--primary-foreground);
     --sidebar-accent: var(--accent);
@@ -48,7 +52,10 @@
     --sidebar-border: var(--border);
     --sidebar-ring: var(--ring);
 
-    --radius: 0.625rem;
+    --radius: 0.75rem;
+    --duration-fast: 150ms;
+    --duration-normal: 240ms;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
     --shadow-2xs: 0 1px 3px 0px oklch(0 0 0 / 0.05);
     --shadow-xs: 0 1px 3px 0px oklch(0 0 0 / 0.05);
@@ -66,31 +73,31 @@
 }
 
 .dark {
-    --background: oklch(0.27 0 106.64);
-    --foreground: oklch(0.81 0.01 93.01);
-    --card: oklch(0.27 0 106.64);
-    --card-foreground: oklch(0.98 0.01 95.1);
-    --popover: oklch(0.31 0 106.6);
-    --popover-foreground: oklch(0.92 0 106.48);
-    --primary: #6482fa;
-    --primary-foreground: oklch(1 0 0);
-    --secondary: oklch(0.98 0.01 95.1);
-    --secondary-foreground: oklch(0.31 0 106.6);
-    --muted: oklch(0.22 0 106.71);
-    --muted-foreground: oklch(0.77 0.02 99.07);
-    --accent: oklch(0.21 0.01 95.42);
-    --accent-foreground: oklch(0.97 0.01 98.88);
-    --destructive: oklch(0.64 0.21 25.33);
-    --border: oklch(0.36 0.01 106.89);
-    --input: oklch(0.43 0.01 100.22);
-    --ring: oklch(0.59 0.17 253.06);
-    --chart-1: oklch(0.56 0.13 43);
-    --chart-2: oklch(0.69 0.16 290.41);
-    --chart-3: oklch(0.21 0.01 95.42);
-    --chart-4: oklch(0.31 0.05 289.32);
-    --chart-5: oklch(0.56 0.13 42.06);
-    --sidebar: oklch(0.24 0 67.71);
-    --sidebar-foreground: oklch(0.81 0.01 93.01);
+    --background: #0d1422;
+    --foreground: #eaf0fc;
+    --card: #141f32;
+    --card-foreground: var(--foreground);
+    --popover: #19263c;
+    --popover-foreground: var(--foreground);
+    --primary: #85b4ff;
+    --primary-foreground: #0b2047;
+    --secondary: #1e2d45;
+    --secondary-foreground: #d1dff5;
+    --muted: #172338;
+    --muted-foreground: #9caec8;
+    --accent: #223555;
+    --accent-foreground: #eaf0fc;
+    --destructive: #ff91a3;
+    --border: #2b3b56;
+    --input: #526786;
+    --ring: #85b4ff;
+    --chart-1: #85b4ff;
+    --chart-2: #5ad5c2;
+    --chart-3: #f4ab99;
+    --chart-4: #b6a0f3;
+    --chart-5: #e9c77e;
+    --sidebar: #101a2b;
+    --sidebar-foreground: #b2c2dc;
     --sidebar-primary: var(--primary);
     --sidebar-primary-foreground: var(--primary-foreground);
     --sidebar-accent: var(--accent);
@@ -137,6 +144,7 @@
     --color-border: var(--border);
     --color-input: var(--input);
     --color-ring: var(--ring);
+    --color-overlay: var(--overlay);
     --color-chart-1: var(--chart-1);
     --color-chart-2: var(--chart-2);
     --color-chart-3: var(--chart-3);
@@ -289,4 +297,148 @@
 
 @utility recursive-slant {
     --rec-slnt: -15;
+}
+
+@layer base {
+    html {
+        color-scheme: light;
+        scroll-padding-top: 7rem;
+    }
+
+    html.dark {
+        color-scheme: dark;
+    }
+
+    ::selection {
+        background: var(--primary);
+        color: var(--primary-foreground);
+    }
+
+    :where(input, textarea, select) {
+        accent-color: var(--primary);
+    }
+}
+
+@layer components {
+    .surface-interactive {
+        transition:
+            background-color var(--duration-normal),
+            border-color var(--duration-normal),
+            box-shadow var(--duration-normal),
+            transform var(--duration-normal) var(--ease-out);
+    }
+
+    .surface-interactive:focus-visible {
+        outline: 2px solid var(--ring);
+        outline-offset: 4px;
+    }
+
+    @media (pointer: coarse) {
+        :where(
+                button,
+                [data-slot="button"],
+                select,
+                input:not([type="checkbox"]):not([type="radio"]),
+                textarea
+            ) {
+            min-block-size: 2.75rem;
+        }
+
+        :where(button, [data-slot="button"]) {
+            min-inline-size: 2.75rem;
+        }
+    }
+
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+        .surface-interactive:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px -20px
+                color-mix(in srgb, var(--foreground) 35%, transparent);
+        }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .enter {
+            animation: surface-enter 650ms var(--ease-out) both;
+        }
+
+        @supports (animation-timeline: view()) {
+            .reveal {
+                animation: surface-enter linear both;
+                animation-timeline: view();
+                animation-range: entry 0% entry 28%;
+            }
+        }
+
+        .reveal:focus-within {
+            animation: none;
+            opacity: 1;
+            transform: none;
+        }
+
+        @supports (interpolate-size: allow-keywords) {
+            details {
+                interpolate-size: allow-keywords;
+            }
+
+            details::details-content {
+                overflow: clip;
+                height: 0;
+                opacity: 0;
+                transition:
+                    height var(--duration-normal) var(--ease-out),
+                    opacity var(--duration-normal),
+                    content-visibility var(--duration-normal) allow-discrete;
+            }
+
+            details[open]::details-content {
+                height: auto;
+                opacity: 1;
+            }
+        }
+    }
+}
+
+@media print {
+    .enter,
+    .reveal {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (forced-colors: active) {
+    :where(a, button, input, textarea, select, summary):focus-visible {
+        outline: 2px solid Highlight;
+        outline-offset: 2px;
+    }
+}
+
+@keyframes surface-enter {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        /* biome-ignore-start lint/complexity/noImportantStyles: retain completion events while overriding component motion */
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+        /* biome-ignore-end lint/complexity/noImportantStyles: retain completion events while overriding component motion */
+    }
 }

@@ -104,9 +104,9 @@ const skeletonHeights = [180, 384, 180, 384, 240, 180, 384, 180];
 
 <ScrollArea class="h-full" orientation="vertical">
 <div class="mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 py-8 sm:px-6">
-  <header class="flex items-end justify-between gap-4">
+  <header class="flex flex-wrap items-end justify-between gap-4">
     <div class="flex flex-col gap-1">
-      <h1 class="text-2xl font-semibold tracking-tight">Gallery</h1>
+      <h1 class="text-2xl font-semibold tracking-tight">Video gallery</h1>
       <p class="text-sm text-muted-foreground">
         Every video you've generated, newest first.
       </p>

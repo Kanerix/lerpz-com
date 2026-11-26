@@ -229,8 +229,12 @@ const showChatbox = $derived(
 );
 </script>
 
-{@render children()}
 {#if showChatbox}
+  <div class="flex h-full min-w-0 flex-col overflow-y-auto">
+    <h1 class="mx-auto w-full max-w-4xl shrink-0 px-4 pt-4 text-2xl font-semibold tracking-tight sm:px-6">{page.url.pathname === "/ai/chats" ? "New chat" : "Conversation"}</h1>
+    <div class="min-h-48 min-w-0 flex-1 shrink-0">
+      {@render children()}
+    </div>
   <Chatbox
     onSubmit={async (args) => {
       const model = modelsHook.models.find((m) => m.value === args.model);
@@ -257,4 +261,7 @@ const showChatbox = $derived(
     isModelsLoading={modelsHook.isLoading}
     loadModels={modelsHook.loadModels}
   />
+  </div>
+{:else}
+  {@render children()}
 {/if}

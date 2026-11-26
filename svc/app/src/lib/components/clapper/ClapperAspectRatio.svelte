@@ -39,7 +39,7 @@ const selected = $derived<AspectRatioOption>(
       "data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground",
       "disabled:pointer-events-none disabled:opacity-50",
     )}
-    aria-label="Aspect ratio"
+    aria-label={`Aspect ratio, ${selected.value}`}
   >
     {@render glyph(selected, 16)}
     <span>{selected.value}</span>

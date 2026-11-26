@@ -15,7 +15,7 @@
         ".svelte-kit/env.d.ts",
         ".svelte-kit/non-ambient.d.ts",
         ".svelte-kit/types/**/*.ts",
-        "svelte.config.js",
+        "svelte.config.ts",
         "vite.config.ts"
     ],
     "exclude": ["node_modules"]

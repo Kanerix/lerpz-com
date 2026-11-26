@@ -3,6 +3,19 @@
     "root": false,
     "extends": ["@lerpz/biome-config/svelte"],
     "files": {
-        "includes": ["**", "!src/lib/api", "!**/.svelte-kit", "!**/static"]
+        "includes": [
+            "**",
+            "!!src/lib/api",
+            "!!**/node_modules",
+            "!!**/.svelte-kit",
+            "!!**/build",
+            "!**/static"
+        ]
+    },
+    "vcs": {
+        "enabled": true,
+        "clientKind": "git",
+        "useIgnoreFile": true,
+        "root": "../.."
     }
 }

@@ -8,7 +8,7 @@
     },
     "scripts": {
         "check": "echo 'no typescript sources to check'",
-        "lint": "biome check",
-        "format": "biome format --write"
+        "lint": "bunx --no-install biome check --config-path=../../biome.json --vcs-root=../.. .",
+        "format": "bunx --no-install biome format --write --config-path=../../biome.json --vcs-root=../.. ."
     }
 }

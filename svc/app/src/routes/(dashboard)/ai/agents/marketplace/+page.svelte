@@ -135,7 +135,7 @@ function deploy(template: AgentTemplate) {
 <ScrollArea class="h-full" orientation="vertical">
 <div class="mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 py-8">
   <header class="flex flex-col gap-1">
-    <h1 class="text-2xl font-semibold tracking-tight">Marketplace</h1>
+    <h1 class="text-2xl font-semibold tracking-tight">Agent marketplace</h1>
     <p class="text-sm text-muted-foreground">
       Deploy a prebuilt agent in one click. Each template ships with a
       recommended model and its own memory volume.
@@ -148,6 +148,7 @@ function deploy(template: AgentTemplate) {
       {#each categories as category (category)}
         <button
           type="button"
+          aria-pressed={activeCategory === category}
           onclick={() => (activeCategory = category)}
           class={categoryPillVariants({ active: activeCategory === category })}
         >

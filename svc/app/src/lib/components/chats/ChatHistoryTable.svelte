@@ -74,7 +74,7 @@ const columns: ColumnDef<ConversationResponse>[] = [
     },
     {
         id: "actions",
-        header: "",
+        header: "Actions",
         enableSorting: false,
     },
 ];
@@ -137,7 +137,7 @@ function formatDate(value: string | null | undefined): string {
                   {/if}
                 </button>
               {:else}
-                {headerText(header)}
+                <span class:sr-only={header.column.id === "actions"}>{headerText(header)}</span>
               {/if}
             </th>
           {/each}

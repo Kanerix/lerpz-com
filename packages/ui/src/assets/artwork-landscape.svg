@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 500" fill="none" preserveAspectRatio="xMidYMid slice" focusable="false">
+  <title>Lerpz landscape artwork</title>
+  <defs>
+    <clipPath id="s1-landscape-frame">
+      <rect x="120" y="164" width="360" height="196" rx="8"/>
+    </clipPath>
+  </defs>
+  <path fill="#ffffff" d="M0 0H600V500H0z"/>
+  <g>
+    <g transform="rotate(-4 300 250)">
+      <rect x="84" y="80" width="408" height="372" rx="10" fill="#edf1f8" stroke="#d9e1ed"/>
+    </g>
+    <rect x="96" y="64" width="408" height="372" rx="10" fill="#ffffff" stroke="#d9e1ed"/>
+    <path d="M120 92h112M120 108h72" stroke="#596b84" stroke-width="2" stroke-opacity="0.6"/>
+    <path d="M120 132h360" stroke="#d9e1ed"/>
+    <path d="M452 92h28M452 100h18" stroke="#d9e1ed" stroke-width="2"/>
+    <g clip-path="url(#s1-landscape-frame)">
+      <rect x="120" y="164" width="360" height="196" fill="#edf1f8"/>
+      <circle cx="418" cy="206" r="18" fill="#ed8d77"/>
+      <path d="M120 246h360" stroke="#d9e1ed"/>
+      <path d="M120 284 192 240 252 276 326 230 408 278 480 256V360H120z" fill="#e8eef8"/>
+      <path d="M120 306C184 306 208 268 272 278S378 324 480 284V360H120z" fill="#0d9488" fill-opacity="0.2"/>
+      <path d="M120 334C212 304 246 326 312 322S414 298 480 320V360H120z" fill="#e8eef8"/>
+      <path d="M120 334C212 304 246 326 312 322S414 298 480 320" stroke="#596b84" stroke-width="2" stroke-opacity="0.5"/>
+      <path d="M144 188h84M144 200h52" stroke="#596b84" stroke-width="2" stroke-opacity="0.5"/>
+    </g>
+    <rect x="120" y="164" width="360" height="196" rx="8" stroke="#d9e1ed"/>
+    <path d="M120 388h360" stroke="#d9e1ed"/>
+    <path d="M120 408h144M452 408h28" stroke="#596b84" stroke-width="2" stroke-opacity="0.5"/>
+  </g>
+</svg>

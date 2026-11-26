@@ -3,25 +3,14 @@ import Icon from "@iconify/svelte";
 import { resolve } from "$app/paths";
 </script>
 
-<div class="border-b border-primary/25 bg-primary/10">
-  <div class="mx-auto flex max-w-5xl items-start gap-3 px-4 py-3">
-    <Icon
-      icon="fa6-solid:plug-circle-exclamation"
-      class="mt-0.5 size-4 shrink-0 text-primary"
-      aria-hidden="true"
-    />
-    <p class="text-sm leading-relaxed text-foreground">
-      <span class="font-semibold">The app is probably switched off.</span>
-      Running a Kubernetes cluster around the clock isn't cheap, and I'm the one
-      paying for it, so I shut it down when nobody's using it. If the app won't
-      load, that's why.
-      <a
-        href={resolve("/contact")}
-        class="font-medium text-primary underline underline-offset-4 transition-opacity hover:opacity-80"
-      >
-        Give me a shout
-      </a>
-      and I'll turn it back on.
+<aside aria-label="Lerpz AI availability" class="border-b border-border bg-muted/50">
+  <div class="site-container flex flex-col gap-1 py-3 text-sm sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+    <p class="flex items-start gap-2.5 leading-relaxed text-muted-foreground">
+      <Icon icon="fa6-solid:plug-circle-exclamation" class="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
+      <span><span class="font-medium text-foreground">Lerpz AI may be switched off.</span> I shut the cluster down when it's not in use to keep costs down.</span>
     </p>
+    <a href={resolve("/contact")} class="ml-6 inline-flex min-h-11 w-fit shrink-0 items-center gap-2 rounded-sm font-medium underline underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:ml-0">
+      Ask me to switch it on <Icon icon="fa6-solid:arrow-right" class="size-3" aria-hidden="true" />
+    </a>
   </div>
-</div>
+</aside>

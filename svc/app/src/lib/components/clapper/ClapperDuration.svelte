@@ -28,7 +28,7 @@ const selected = $derived(resolveDuration(clapperStore.duration));
       "data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground",
       "disabled:pointer-events-none disabled:opacity-50",
     )}
-    aria-label="Clip duration"
+    aria-label={`Clip duration, ${selected.value}s`}
   >
     <Icon icon="fa6-regular:clock" class="size-3.5 text-muted-foreground" />
     <span>{selected.value}s</span>

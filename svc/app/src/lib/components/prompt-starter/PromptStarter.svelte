@@ -1,7 +1,9 @@
 <script lang="ts">
 import Icon from "@iconify/svelte";
+import { Button, ProductArtwork } from "@lerpz/ui";
 import { cn } from "@lerpz/ui/lib/utils";
 import ModelAvatar from "$lib/components/avatar/ModelAvatar.svelte";
+
 import type { PromptExample } from "./prompt-starter.js";
 
 let {
@@ -10,48 +12,52 @@ let {
     description,
     examples,
     onSelect,
+    scene,
+    label = "A little room to think",
     class: className,
 }: {
-    /** Hosting provider behind the chosen model. */
     provider?: string | null;
-    /** Headline, such as "Start a conversation". */
     title: string;
-    /** Supporting line beneath the title. */
     description: string;
-    /** Cards offered under the copy. Picking one loads its prompt. */
     examples: PromptExample[];
-    /** Called with the picked example's prompt. */
     onSelect: (prompt: string) => void;
+    scene: "chat-thinking" | "image-composition" | "video-keyframes";
+    label?: string;
     class?: string;
 } = $props();
 </script>
 
-<div
-  class={cn(
-    "flex flex-col items-center justify-center px-4 text-center",
-    className,
-  )}
->
-  <div class="flex w-full max-w-xl flex-col items-center gap-6">
-    <div class="flex flex-col items-center gap-3">
-      <ModelAvatar {provider} size="lg" />
-      <h2 class="text-xl font-semibold tracking-tight">{title}</h2>
-      <p class="text-sm text-muted-foreground max-w-sm">{description}</p>
+<div class={cn("enter flex w-full min-w-0 flex-col items-center px-4 py-6 text-center sm:py-8", className)}>
+  <div class="my-auto flex w-full max-w-3xl shrink-0 flex-col items-center gap-6">
+    <div class="relative isolate flex w-full flex-col items-center gap-4">
+      <div aria-hidden="true" class="pointer-events-none relative h-16 w-48 max-w-full overflow-hidden sm:h-20 sm:w-56">
+        <ProductArtwork {scene} class="absolute inset-0 h-full w-full" />
+      </div>
+      <p class="section-label">{label}</p>
+      <h2 class="max-w-2xl text-xl font-semibold tracking-tight sm:text-2xl">{title}</h2>
+      <p class="max-w-lg text-sm leading-relaxed text-muted-foreground sm:text-base">{description}</p>
     </div>
-    <div class="grid w-full gap-2 sm:grid-cols-2">
+    <div class="grid w-full gap-3 sm:grid-cols-2">
       {#each examples as example (example.title)}
-        <button
-          type="button"
+        <Button
+          variant="outline"
           onclick={() => onSelect(example.prompt)}
-          class="group flex cursor-pointer flex-col gap-1 rounded-xl border border-border bg-card/40 p-3 text-left transition-colors hover:border-primary/40 hover:bg-accent"
+          class="surface-interactive group h-auto min-w-0 flex-col items-stretch gap-3 whitespace-normal rounded-2xl border-border/70 bg-card p-4 text-left sm:p-5"
         >
-          <span class="flex items-center gap-2 text-sm font-medium">
-            <Icon icon={example.icon} class="size-3.5 text-muted-foreground transition-colors group-hover:text-primary" />
-            {example.title}
+          <span class="flex items-center gap-3 text-sm font-medium">
+            <span class="flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground">
+              <Icon icon={example.icon} class="size-4" />
+            </span>
+            <span class="flex-1">{example.title}</span>
+            <Icon icon="fa6-solid:arrow-right" class="size-3 text-muted-foreground" />
           </span>
-          <span class="line-clamp-2 text-xs text-muted-foreground">{example.prompt}</span>
-        </button>
+          <span class="text-sm font-normal leading-relaxed text-muted-foreground">{example.prompt}</span>
+        </Button>
       {/each}
+    </div>
+    <div class="flex items-center gap-2 text-xs text-muted-foreground">
+      <ModelAvatar {provider} />
+      <span>Pick a starting point, then make it yours.</span>
     </div>
   </div>
 </div>

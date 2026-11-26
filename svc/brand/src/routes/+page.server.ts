@@ -10,7 +10,7 @@ const palette = [
     {
         token: "background",
         label: "Background",
-        purpose: "The warm base behind every page.",
+        purpose: "Pearl in light mode. Midnight in dark mode.",
     },
     {
         token: "foreground",
@@ -32,13 +32,28 @@ const palette = [
         label: "Border",
         purpose: "Hairlines that separate content.",
     },
+    {
+        token: "card",
+        label: "Surface",
+        purpose: "A distinct surface for controls, panels and artwork.",
+    },
+    {
+        token: "chart-2",
+        label: "Sea glass",
+        purpose: "A supporting colour for artwork and data, not actions.",
+    },
+    {
+        token: "chart-3",
+        label: "Apricot",
+        purpose: "A warm counterpoint in artwork and data visualisation.",
+    },
 ];
 
 export const load: PageServerLoad = () => {
     const light = stylesheet.match(/:root\s*\{([^}]+)\}/)?.[1];
     const dark = stylesheet.match(/\.dark\s*\{([^}]+)\}/)?.[1];
     if (!light || !dark)
-        throw new Error("The shared UI theme blocks are missing.");
+        throw new Error("The shared theme blocks are missing.");
 
     return {
         colours: palette.map((colour) => {
@@ -47,7 +62,7 @@ export const load: PageServerLoad = () => {
             const darkValue = dark.match(declaration)?.[1]?.trim();
             if (!lightValue || !darkValue) {
                 throw new Error(
-                    `The shared UI colour ${colour.token} is missing.`,
+                    `The shared colour ${colour.token} is missing.`,
                 );
             }
             return { ...colour, light: lightValue, dark: darkValue };

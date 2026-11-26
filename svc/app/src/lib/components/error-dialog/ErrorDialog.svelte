@@ -104,7 +104,7 @@ function handleOpenChange(details: { open: boolean }) {
 <Dialog bind:open onOpenChange={handleOpenChange}>
   <DialogBackdrop />
   <DialogPositioner>
-    <DialogContent class="max-h-[85vh] overflow-hidden">
+    <DialogContent class="max-h-[85vh] overflow-y-auto">
       {#if problem}
         <div class="flex flex-col overflow-y-auto">
           <!-- Header: title + description -->

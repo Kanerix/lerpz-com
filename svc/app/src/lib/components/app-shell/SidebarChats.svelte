@@ -154,7 +154,7 @@ const groups = $derived.by(() => {
   </div>
 {:else if query.isError && !query.data}
   <SidebarGroup class="group-data-[state=collapsed]:hidden">
-    <SidebarGroupLabel>Chats</SidebarGroupLabel>
+    <SidebarGroupLabel class="text-xs font-medium tracking-[0.12em] text-sidebar-foreground uppercase">Recent chats</SidebarGroupLabel>
     <SidebarGroupContent>
       <div in:fade={{ duration: 150 }}>
         <ErrorState
@@ -168,17 +168,19 @@ const groups = $derived.by(() => {
   </SidebarGroup>
 {:else if (query.data?.length ?? 0) === 0}
   <SidebarGroup class="group-data-[state=collapsed]:hidden">
-    <SidebarGroupLabel>Chats</SidebarGroupLabel>
+    <SidebarGroupLabel class="text-xs font-medium tracking-[0.12em] text-sidebar-foreground uppercase">Recent chats</SidebarGroupLabel>
     <SidebarGroupContent>
-      <p class="text-muted-foreground px-2 py-4 text-center text-xs">
-        No conversations yet.<br />Start a chat to get going.
-      </p>
+      <div class="flex flex-col gap-2 px-2.5 py-4">
+        <Icon icon="fa6-regular:message" class="size-5 text-sidebar-foreground/35" />
+        <p class="text-xs font-medium text-sidebar-foreground">A fresh start.</p>
+        <p class="text-xs leading-relaxed text-sidebar-foreground">Your conversations will appear here. Start with a new chat.</p>
+      </div>
     </SidebarGroupContent>
   </SidebarGroup>
 {:else}
   {#each groups as [label, items], gi}
     <SidebarGroup class="group-data-[state=collapsed]:hidden">
-      <SidebarGroupLabel>{label}</SidebarGroupLabel>
+      <SidebarGroupLabel class="px-2.5 text-xs font-medium tracking-[0.1em] text-sidebar-foreground uppercase">{label}</SidebarGroupLabel>
       <SidebarGroupContent>
         <SidebarMenu>
           {#each items as conv, ii (conv.id)}
@@ -193,23 +195,30 @@ const groups = $derived.by(() => {
                   easing: cubicOut,
                 }}
               >
-                <SidebarMenuButton {href} isActive={pathname === href}>
+                <SidebarMenuButton
+                  {href}
+                  isActive={pathname === href}
+                  aria-current={pathname === href ? "page" : undefined}
+                  title={conv.title ?? "Untitled"}
+                  class="h-9 gap-2.5 rounded-lg pr-8 text-xs text-sidebar-foreground data-[active=true]:bg-sidebar-accent data-[active=true]:text-sidebar-accent-foreground data-[active=true]:shadow-[inset_2px_0_0_var(--sidebar-primary)]"
+                >
+                  <Icon icon="fa6-regular:message" class="size-3 shrink-0 text-sidebar-foreground/40" />
                   <span class="min-w-0 truncate">{conv.title ?? "Untitled"}</span>
                 </SidebarMenuButton>
               </div>
               <DropdownMenu side="right" align="start" sideOffset={4}>
                 <DropdownMenuTrigger
                   data-sidebar="menu-action"
-                  aria-label="Chat options"
-                  class="absolute right-1 top-1/2 flex size-6 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground opacity-0 outline-none transition-opacity hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-sidebar-ring group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 data-[state=open]:opacity-100"
+                  aria-label={`Options for ${conv.title ?? "Untitled chat"}`}
+                  class="chat-options absolute right-1 top-1/2 flex size-7 -translate-y-1/2 items-center justify-center rounded-md text-sidebar-foreground/60 opacity-0 outline-none transition-opacity hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-sidebar-ring group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 data-[state=open]:opacity-100"
                 >
                   {#if isPending}
-                    <Icon icon="fa6-solid:spinner" class="size-3.5 animate-spin" />
+                    <Icon icon="fa6-solid:spinner" class="size-3.5 animate-spin motion-reduce:animate-none" />
                   {:else}
                     <Icon icon="fa6-solid:ellipsis" class="size-3.5" />
                   {/if}
                 </DropdownMenuTrigger>
-                <DropdownMenuContent class="w-40">
+                <DropdownMenuContent class="w-44 rounded-xl p-1.5">
                   <DropdownMenuItem value="info" onclick={() => openInfo(conv)}>
                     <Icon icon="fa6-solid:circle-info" />
                     Info
@@ -235,3 +244,11 @@ const groups = $derived.by(() => {
 {/if}
 
 <ChatInfoDialog bind:open={infoOpen} conversation={infoConversation} />
+
+<style>
+  @media (hover: none) {
+    :global(.chat-options) {
+      opacity: 1;
+    }
+  }
+</style>

@@ -77,7 +77,7 @@ function handleOpenChange(details: { open: boolean }) {
 <Dialog bind:open onOpenChange={handleOpenChange}>
   <DialogBackdrop />
   <DialogPositioner>
-    <DialogContent class="max-h-[85vh] overflow-hidden">
+    <DialogContent class="max-h-[85vh] overflow-y-auto">
       <div class="flex flex-col overflow-y-auto">
         <!-- Header -->
         <div class="flex items-start gap-3 p-6 pb-4">
@@ -87,12 +87,12 @@ function handleOpenChange(details: { open: boolean }) {
             <Icon icon="fa6-solid:circle-info" class="size-4.5" />
           </span>
           <div class="min-w-0 flex-1 space-y-1">
-            <DialogTitle class="truncate" {title}>{title}</DialogTitle>
+            <DialogTitle class="break-words" {title}>{title}</DialogTitle>
             <DialogDescription>Conversation details</DialogDescription>
           </div>
           <DialogClose
             aria-label="Close"
-            class="-mr-2 -mt-2 flex size-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            class="-mr-2 -mt-2 flex size-8 pointer-coarse:size-11 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
           >
             <Icon icon="fa6-solid:xmark" class="size-4" />
           </DialogClose>

@@ -23,7 +23,7 @@ let html = $derived.by(() => {
 
 <style>
 .markdown-body :global(> * + *) {
-    margin-top: 0.5rem;
+    margin-top: 0.875rem;
 }
 
 .markdown-body :global(h1),
@@ -62,27 +62,13 @@ let html = $derived.by(() => {
 
 .markdown-body :global(pre) {
     background: var(--muted);
-    border-radius: 0.5rem;
-    padding: 0.75rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 0.875rem;
+    padding: 1rem 1.25rem;
     overflow-x: auto;
-    /* Match the ScrollArea component's thumb (Firefox). */
-    scrollbar-width: thin;
-    scrollbar-color: var(--border) transparent;
+
 }
-/* Match the ScrollArea component's thumb (WebKit/Chromium). */
-.markdown-body :global(pre::-webkit-scrollbar) {
-    height: 0.625rem;
-    width: 0.625rem;
-}
-.markdown-body :global(pre::-webkit-scrollbar-track) {
-    background: transparent;
-}
-.markdown-body :global(pre::-webkit-scrollbar-thumb) {
-    background: var(--border);
-    border-radius: 9999px;
-    border: 2px solid transparent;
-    background-clip: padding-box;
-}
+
 .markdown-body :global(pre code) {
     background: transparent;
     padding: 0;
@@ -115,57 +101,26 @@ let html = $derived.by(() => {
     border-top: 1px solid var(--border);
 }
 
-/*
- * Variant for messages rendered on the solid primary bubble: the default
- * prose colors (muted code background, primary links) are invisible there, so
- * derive everything from the bubble's own foreground color instead.
- */
-.markdown-on-primary :global(code) {
-    background: color-mix(in oklch, var(--primary-foreground) 20%, transparent);
-}
-.markdown-on-primary :global(pre) {
-    background: color-mix(in oklch, var(--primary-foreground) 15%, transparent);
-    scrollbar-color: color-mix(in oklch, var(--primary-foreground) 40%, transparent) transparent;
-}
-.markdown-on-primary :global(pre::-webkit-scrollbar-thumb) {
-    background: color-mix(in oklch, var(--primary-foreground) 40%, transparent);
-}
-.markdown-on-primary :global(a) {
-    color: inherit;
-    text-decoration: underline;
-}
-.markdown-on-primary :global(blockquote) {
-    border-left-color: color-mix(in oklch, var(--primary-foreground) 40%, transparent);
-    color: inherit;
-}
-.markdown-on-primary :global(th),
-.markdown-on-primary :global(td) {
-    border-color: color-mix(in oklch, var(--primary-foreground) 30%, transparent);
-}
-.markdown-on-primary :global(hr) {
-    border-top-color: color-mix(in oklch, var(--primary-foreground) 30%, transparent);
-}
 
-/* highlight.js token theme (GitHub-style), matched to class-based dark mode. */
 .markdown-body :global(.hljs) {
     color: var(--foreground);
     background: transparent;
 }
 .markdown-body :global(.hljs-comment),
 .markdown-body :global(.hljs-quote) {
-    color: #6a737d;
+    color: var(--muted-foreground);
     font-style: italic;
 }
 .markdown-body :global(.hljs-keyword),
 .markdown-body :global(.hljs-selector-tag),
 .markdown-body :global(.hljs-deletion) {
-    color: #d73a49;
+    color: var(--chart-3);
 }
 .markdown-body :global(.hljs-string),
 .markdown-body :global(.hljs-meta .hljs-string),
 .markdown-body :global(.hljs-regexp),
 .markdown-body :global(.hljs-addition) {
-    color: #032f62;
+    color: var(--chart-2);
 }
 .markdown-body :global(.hljs-number),
 .markdown-body :global(.hljs-literal),
@@ -173,23 +128,23 @@ let html = $derived.by(() => {
 .markdown-body :global(.hljs-template-variable),
 .markdown-body :global(.hljs-attr),
 .markdown-body :global(.hljs-attribute) {
-    color: #005cc5;
+    color: var(--primary);
 }
 .markdown-body :global(.hljs-title),
 .markdown-body :global(.hljs-title.function_),
 .markdown-body :global(.hljs-section) {
-    color: #6f42c1;
+    color: var(--chart-4);
 }
 .markdown-body :global(.hljs-built_in),
 .markdown-body :global(.hljs-type),
 .markdown-body :global(.hljs-title.class_),
 .markdown-body :global(.hljs-meta) {
-    color: #e36209;
+    color: var(--chart-5);
 }
 .markdown-body :global(.hljs-name),
 .markdown-body :global(.hljs-symbol),
 .markdown-body :global(.hljs-bullet) {
-    color: #22863a;
+    color: var(--chart-2);
 }
 .markdown-body :global(.hljs-emphasis) {
     font-style: italic;
@@ -198,43 +153,19 @@ let html = $derived.by(() => {
     font-weight: 600;
 }
 
-:global(.dark) .markdown-body :global(.hljs-comment),
-:global(.dark) .markdown-body :global(.hljs-quote) {
-    color: #8b949e;
+.markdown-body :global(li + li) {
+    margin-top: 0.35rem;
 }
-:global(.dark) .markdown-body :global(.hljs-keyword),
-:global(.dark) .markdown-body :global(.hljs-selector-tag),
-:global(.dark) .markdown-body :global(.hljs-deletion) {
-    color: #ff7b72;
+
+.markdown-body :global(a:focus-visible) {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
+    border-radius: 0.125rem;
 }
-:global(.dark) .markdown-body :global(.hljs-string),
-:global(.dark) .markdown-body :global(.hljs-meta .hljs-string),
-:global(.dark) .markdown-body :global(.hljs-regexp),
-:global(.dark) .markdown-body :global(.hljs-addition) {
-    color: #a5d6ff;
-}
-:global(.dark) .markdown-body :global(.hljs-number),
-:global(.dark) .markdown-body :global(.hljs-literal),
-:global(.dark) .markdown-body :global(.hljs-variable),
-:global(.dark) .markdown-body :global(.hljs-template-variable),
-:global(.dark) .markdown-body :global(.hljs-attr),
-:global(.dark) .markdown-body :global(.hljs-attribute) {
-    color: #79c0ff;
-}
-:global(.dark) .markdown-body :global(.hljs-title),
-:global(.dark) .markdown-body :global(.hljs-title.function_),
-:global(.dark) .markdown-body :global(.hljs-section) {
-    color: #d2a8ff;
-}
-:global(.dark) .markdown-body :global(.hljs-built_in),
-:global(.dark) .markdown-body :global(.hljs-type),
-:global(.dark) .markdown-body :global(.hljs-title.class_),
-:global(.dark) .markdown-body :global(.hljs-meta) {
-    color: #ffa657;
-}
-:global(.dark) .markdown-body :global(.hljs-name),
-:global(.dark) .markdown-body :global(.hljs-symbol),
-:global(.dark) .markdown-body :global(.hljs-bullet) {
-    color: #7ee787;
+
+.markdown-body :global(table) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
 }
 </style>

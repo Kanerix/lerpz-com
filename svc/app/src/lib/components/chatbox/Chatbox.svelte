@@ -1,17 +1,13 @@
 <script lang="ts">
 import Icon from "@iconify/svelte";
-import { Button } from "@lerpz/ui";
+import { Button, PromptComposer, PromptInputRow } from "@lerpz/ui";
 import { cubicOut } from "svelte/easing";
 import { resolveModelSelection } from "$lib/ai/model-provider.js";
 import { filterModelsByModality, type Model } from "$lib/ai/models.svelte.js";
 import { chatboxStore } from "$lib/components/chatbox/chatbox.store.svelte.js";
 import { ErrorDialog } from "$lib/components/error-dialog/index.js";
 import { REASONING_KEY } from "$lib/components/model-selector/reasoning.js";
-import {
-    PromptComposer,
-    PromptInputRow,
-    PromptSubmitButton,
-} from "$lib/components/prompt/index.js";
+import { PromptSubmitButton } from "$lib/components/prompt/index.js";
 import { fly } from "$lib/utils/transitions.js";
 import ChatboxSettings from "./ChatboxSettings.svelte";
 import ChatStatusBar from "./ChatStatusBar.svelte";
@@ -19,7 +15,7 @@ import type { ChatboxSubmitArgs } from "./chatbox-context.svelte.js";
 import { setChatboxContext } from "./chatbox-context.svelte.js";
 import MarkdownEditor from "./MarkdownEditor.svelte";
 
-const placeholder = "Send a message!";
+const placeholder = "What would you like to explore?";
 
 let {
     onSubmit,
@@ -179,7 +175,7 @@ function handleEnter() {
 
 <PromptComposer
   bind:cardEl
-  class="absolute bottom-0 left-1/2 -translate-x-1/2"
+  class="shrink-0"
 >
   {#snippet statusBar()}
     <ChatStatusBar
@@ -193,7 +189,7 @@ function handleEnter() {
     {#if chatboxStore.followButtonVisible}
       <div
         transition:fly={{ y: 12, duration: 200, easing: cubicOut }}
-        class="absolute bottom-full left-1/2 z-10 mb-7 -translate-x-1/2"
+        class="flex justify-center pb-3"
       >
         <Button
           variant="outline"
@@ -215,7 +211,7 @@ function handleEnter() {
       disabled={isPending}
       {placeholder}
       autofocus
-      class="grow self-stretch px-1 py-1.5"
+      class="min-w-0 grow self-stretch px-1 py-2"
     />
     <PromptSubmitButton
       loading={isSubmitPending}

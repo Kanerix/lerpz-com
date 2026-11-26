@@ -1,15 +1,7 @@
 <script lang="ts">
 import { InteractionStatus } from "@azure/msal-browser";
 import Icon from "@iconify/svelte";
-import {
-    Button,
-    Card,
-    CardContent,
-    CardDescription,
-    CardFooter,
-    CardHeader,
-    CardTitle,
-} from "@lerpz/ui";
+import { BrandMark, Button, ProductArtwork, ThemeButton } from "@lerpz/ui";
 import { goto } from "$app/navigation";
 import { page } from "$app/state";
 import {
@@ -17,7 +9,6 @@ import {
     storeLegalConsent,
 } from "$lib/auth/legal-consent.js";
 import { msalStore } from "$lib/auth/msal.svelte.js";
-import ThemeButton from "$lib/components/ThemeButton.svelte";
 
 // Whether the user has agreed to the legal policies. Starts `false` so the
 // server-rendered markup is stable, then hydrates from the persisted value so a
@@ -82,31 +73,49 @@ function dismissError() {
 }
 </script>
 
-<div class="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-background px-4">
-  <!-- Ambient background glow -->
-  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
-    <div class="absolute -top-40 left-1/2 h-125 w-125 -translate-x-1/2 rounded-full bg-primary/15 blur-3xl"></div>
-    <div class="absolute -bottom-40 left-1/2 h-100 w-150 -translate-x-1/2 rounded-full bg-primary/5 blur-3xl"></div>
-  </div>
+<svelte:head>
+  <title>{error ? "Sign-in failed" : "Sign in"} | Lerpz AI</title>
+</svelte:head>
 
-  <div class="absolute top-4 right-4">
-    <ThemeButton />
-  </div>
-
-  <div class="w-full max-w-sm">
-    <div class="mb-8 flex flex-col items-center">
-      <div class="flex size-16 items-center justify-center rounded-2xl border border-border/60 bg-card/60 shadow-sm ring-1 ring-primary/5 backdrop-blur-sm">
-        <img src="/lerpz.svg" alt="Lerpz" class="size-9" />
+<main class="login-layout min-h-svh min-w-0 bg-background [overflow-wrap:anywhere] p-4 sm:p-6">
+  <section class="login-art relative hidden min-h-[32rem] overflow-hidden rounded-[2rem] border border-border bg-card lg:flex" aria-labelledby="workspace-intro">
+    <div class="absolute inset-0" aria-hidden="true">
+      <ProductArtwork scene="gateway" class="h-full w-full" />
+    </div>
+    <div class="relative z-10 flex w-full flex-col justify-between gap-10 p-8 xl:p-10">
+      <a href="/ai/chats" class="flex min-h-11 w-fit items-center rounded-lg focus-visible:outline-2 focus-visible:outline-ring" aria-label="Lerpz AI home">
+        <BrandMark name="Lerpz AI" />
+      </a>
+      <div class="login-story reveal flex max-w-lg flex-col gap-6">
+        <span class="text-xs font-medium tracking-[0.18em] text-muted-foreground uppercase">Room for your next idea</span>
+        <h2 id="workspace-intro" class="section-heading">A clearer space.<br />A bigger possibility.</h2>
+        <p class="max-w-sm text-base leading-relaxed text-muted-foreground">Think through a question, create something new, or put an agent to work. It starts here.</p>
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-border/70 pt-6 text-xs font-medium text-muted-foreground">
+          <span class="flex items-center gap-2"><Icon icon="fa6-regular:message" class="size-3.5" />Chat</span>
+          <span class="flex items-center gap-2"><Icon icon="fa6-regular:image" class="size-3.5" />Create</span>
+          <span class="flex items-center gap-2"><Icon icon="fa6-solid:robot" class="size-3.5" />Agents</span>
+        </div>
       </div>
     </div>
+  </section>
 
-    <Card class="border-border/60 bg-card/70 shadow-xl backdrop-blur-md">
-      <CardHeader class="text-center">
-        <CardTitle class="text-2xl">Welcome back</CardTitle>
-        <CardDescription>Sign in with your organization account to continue.</CardDescription>
-      </CardHeader>
+  <section class="relative flex min-h-[calc(100svh-2rem)] min-w-0 max-w-full flex-col px-2 sm:min-h-[calc(100svh-3rem)] sm:px-6 lg:px-10">
+    <div class="flex min-w-0 max-w-full flex-wrap items-center justify-between gap-4 py-2">
+      <a href="/ai/chats" aria-label="Lerpz AI home" class="flex min-h-11 min-w-0 max-w-full items-center rounded-md focus-visible:outline-2 focus-visible:outline-ring lg:invisible">
+        <BrandMark name="Lerpz AI" />
+      </a>
+      <ThemeButton />
+    </div>
 
-      <CardContent class="flex flex-col gap-4">
+    <div class="enter mx-auto flex min-w-0 w-full max-w-sm flex-1 flex-col justify-center gap-6 py-8">
+      <div class="flex flex-col gap-3">
+        <span class="text-xs font-medium tracking-[0.16em] text-muted-foreground uppercase">Your workspace awaits</span>
+        <h1 class="page-title min-w-0 max-w-full">Sign in</h1>
+        <p class="text-sm leading-relaxed text-muted-foreground">Sign in with your organisation account to pick up where your ideas left off.</p>
+      </div>
+
+      <div class="flex flex-col gap-5">
+
         {#if error}
           <div
             role="alert"
@@ -119,7 +128,7 @@ function dismissError() {
                 <p class="mt-1 break-all text-destructive/80">
                   {description ?? "Something went wrong while signing you in."}
                 </p>
-                <p class="mt-2 font-mono text-xs text-destructive/60">{error}</p>
+                <p class="mt-2 break-all font-mono text-xs text-destructive/60">{error}</p>
               </div>
             </div>
             <Button
@@ -133,29 +142,34 @@ function dismissError() {
           </div>
         {/if}
 
-        <label class="flex items-start gap-3 rounded-lg border border-border/60 bg-background/40 px-3 py-2.5 text-left text-sm text-muted-foreground transition-colors hover:bg-background/70">
+        <div class="flex items-start gap-3 rounded-xl border border-border bg-card px-4 py-4 text-left text-sm text-muted-foreground transition-colors hover:border-ring/40">
           <input
+            id="legal-consent"
             type="checkbox"
+            aria-describedby="legal-policies"
             checked={legalAccepted}
             onchange={(e) => toggleLegalConsent(e.currentTarget.checked)}
-            class="mt-0.5 size-4 shrink-0 rounded border-input accent-primary"
+            class="mt-3 size-5 shrink-0 rounded border-input accent-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           />
-          <span class="leading-relaxed">
-            I agree to the
-            <a href="/legal/terms" class="font-medium text-foreground underline underline-offset-2 hover:opacity-80">Terms of Service</a>,
-            <a href="/legal/privacy" class="font-medium text-foreground underline underline-offset-2 hover:opacity-80">Privacy Policy</a>, and
-            <a href="/legal/cookies" class="font-medium text-foreground underline underline-offset-2 hover:opacity-80">Cookie Policy</a>.
-          </span>
-        </label>
+          <div class="flex min-w-0 flex-col gap-2 leading-relaxed">
+            <label for="legal-consent" class="flex min-h-11 min-w-0 max-w-full cursor-pointer items-center font-medium">I agree to the legal policies.</label>
+            <p id="legal-policies">Read the
+            <a href="/legal/terms" class="inline-flex min-h-11 min-w-0 max-w-full items-center rounded-sm font-medium text-foreground underline underline-offset-4 hover:text-primary focus-visible:outline-2 focus-visible:outline-ring">Terms of Service</a>,
+            <a href="/legal/privacy" class="inline-flex min-h-11 min-w-0 max-w-full items-center rounded-sm font-medium text-foreground underline underline-offset-4 hover:text-primary focus-visible:outline-2 focus-visible:outline-ring">Privacy Policy</a>, and
+            <a href="/legal/cookies" class="inline-flex min-h-11 min-w-0 max-w-full items-center rounded-sm font-medium text-foreground underline underline-offset-4 hover:text-primary focus-visible:outline-2 focus-visible:outline-ring">Cookie Policy</a>.
+            </p>
+          </div>
+        </div>
 
         <Button
           size="lg"
           onclick={handleLogin}
           disabled={signingIn || msalStore.inProgress !== InteractionStatus.None || !legalAccepted}
-          class="w-full gap-2"
+          class="surface-interactive min-h-12 w-full gap-3 rounded-xl"
+          aria-busy={signingIn}
         >
           {#if signingIn}
-            <Icon icon="fa6-solid:spinner" class="size-4 animate-spin" />
+            <Icon icon="fa6-solid:spinner" class="size-4 animate-spin motion-reduce:animate-none" />
           {:else}
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 23 23" class="size-4" aria-hidden="true">
               <path fill="#f35325" d="M1 1h10v10H1z" />
@@ -164,19 +178,42 @@ function dismissError() {
               <path fill="#ffba08" d="M12 12h10v10H12z" />
             </svg>
           {/if}
-          Sign in with Microsoft
+          {signingIn ? "Signing in…" : "Sign in with Microsoft"}
         </Button>
-      </CardContent>
-
-      <CardFooter>
-        <p class="w-full text-center text-xs text-muted-foreground">
-          By signing in, you agree to your organization's policies.
+        <p class="text-center text-xs leading-relaxed text-muted-foreground">
+          Your organisation's policies also apply when you sign in.
         </p>
-      </CardFooter>
-    </Card>
+      </div>
 
-    <p class="mt-6 text-center text-xs text-muted-foreground">
-      Secured by Microsoft Entra ID
-    </p>
-  </div>
-</div>
+      <div class="flex items-center justify-center gap-2 border-t border-border/70 pt-6 text-xs text-muted-foreground">
+        <Icon icon="fa6-solid:shield-halved" class="size-3.5" />
+        Secured by Microsoft Entra ID
+      </div>
+    </div>
+  </section>
+</main>
+
+<style>
+  .login-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .login-art {
+    isolation: isolate;
+  }
+
+  .login-story {
+    border-radius: 1rem;
+    background: color-mix(in oklab, var(--card) 82%, transparent);
+    box-shadow: 0 0 4rem 3rem color-mix(in oklab, var(--card) 82%, transparent);
+    backdrop-filter: blur(8px);
+  }
+
+  @media (min-width: 64rem) {
+    .login-layout {
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    }
+  }
+</style>

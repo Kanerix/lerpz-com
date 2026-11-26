@@ -8,8 +8,8 @@
         "build": "vite build",
         "preview": "vite preview",
         "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
-        "lint": "bunx --no-install biome check --config-path=biome.json",
-        "format": "bunx --no-install biome format --write --config-path=biome.json"
+        "lint": "bunx --no-install biome check --config-path=biome.json .",
+        "format": "bunx --no-install biome format --write --config-path=biome.json ."
     },
     "dependencies": {
         "@iconify/svelte": "^4.0.0",

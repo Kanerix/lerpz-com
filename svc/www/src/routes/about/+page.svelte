@@ -1,7 +1,8 @@
 <script lang="ts">
 import Icon from "@iconify/svelte";
-import { Button } from "@lerpz/ui";
+import { Button, CompanyArtwork } from "@lerpz/ui";
 import { resolve } from "$app/paths";
+
 import { site } from "$lib/config.js";
 
 const principles = [
@@ -27,16 +28,18 @@ const principles = [
   <title>About | Lerpz</title>
   <meta
     name="description"
-    content="Why Lerpz AI exists, how it's put together, and who builds it."
+    content="Meet the developer behind Lerpz and learn why Lerpz AI exists and how it's built."
   />
 </svelte:head>
 
-<section class="flex flex-col gap-4 py-8 md:py-12">
-  <p class="text-sm font-medium text-muted-foreground uppercase tracking-widest">About</p>
-  <h1 class="max-w-3xl text-4xl font-semibold tracking-tight md:text-5xl">
-    I got tired of paying for five different AI tools.
-  </h1>
-  <p class="max-w-2xl text-lg leading-relaxed text-muted-foreground">
+<section class="page-intro enter flex flex-col">
+  <p class="section-label">01 / About Lerpz</p>
+  <h1 class="page-title max-w-2xl">About Lerpz</h1>
+  <p class="max-w-2xl text-xl leading-relaxed text-muted-foreground">
+    I build independent software at Lerpz. I got tired of paying for five
+    different AI tools, so I started Lerpz AI to bring them together.
+  </p>
+  <p class="max-w-2xl leading-relaxed text-muted-foreground">
     Most places end up with AI scattered all over. A chat tool here, an image
     generator there, separate logins and separate bills, and nobody quite sure
     who's allowed to use what. Lerpz AI is my attempt at replacing that with one
@@ -44,22 +47,29 @@ const principles = [
   </p>
 </section>
 
-<section class="flex flex-col gap-8 py-8 md:py-12">
-  <div class="flex max-w-2xl flex-col gap-2">
-    <h2 class="text-2xl font-semibold tracking-tight md:text-3xl">How I work</h2>
-    <p class="leading-relaxed text-muted-foreground">
-      Three things I keep coming back to.
-    </p>
+<figure class="reveal relative isolate flex min-h-80 min-w-0 flex-col wrap-anywhere justify-between overflow-hidden rounded-2xl border border-border bg-card p-6 sm:min-h-[28rem] sm:p-10">
+  <CompanyArtwork scene="structure" class="absolute inset-0 h-full w-full" />
+  <span class="section-label relative">Separate threads. A shared direction.</span>
+  <figcaption class="relative flex flex-col gap-3">
+    <span class="section-heading max-w-xl">Bring it all into the picture.</span>
+    <span class="recursive-mono text-xs text-muted-foreground">Lerpz / An independent project</span>
+  </figcaption>
+</figure>
+
+<section class="page-section reveal grid min-w-0 grid-cols-1 gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-12">
+  <div class="flex min-w-0 flex-col gap-6">
+    <p class="section-label">02 / How I work</p>
+    <h2 class="section-heading">Small by choice. Hands-on by nature.</h2>
   </div>
 
-  <ol class="flex flex-col">
+  <ol class="flex min-w-0 flex-col">
     {#each principles as principle, i (principle.title)}
-      <li class="grid gap-2 border-t border-border/60 py-6 sm:grid-cols-[4rem_1fr] sm:gap-8">
-        <span class="font-mono text-sm text-primary">
+      <li class="grid min-w-0 grid-cols-1 gap-3 border-t border-border py-8 sm:grid-cols-[2rem_minmax(0,1fr)] sm:gap-6">
+        <span class="recursive-mono text-xs text-muted-foreground">
           {String(i + 1).padStart(2, "0")}
         </span>
-        <div class="flex flex-col gap-2">
-          <h3 class="text-base font-semibold">{principle.title}</h3>
+        <div class="flex min-w-0 flex-col gap-2">
+          <h3 class="text-xl font-semibold tracking-tight">{principle.title}</h3>
           <p class="max-w-2xl leading-relaxed text-muted-foreground">
             {principle.description}
           </p>
@@ -69,18 +79,19 @@ const principles = [
   </ol>
 </section>
 
-<section class="flex flex-col gap-5 rounded-xl border bg-card/40 p-6 md:p-8">
-  <h2 class="text-2xl font-semibold tracking-tight">Want to know who's behind it?</h2>
+<section class="page-section reveal flex flex-col gap-6 border-t border-border">
+  <p class="section-label">03 / The person behind it</p>
+  <h2 class="section-heading max-w-2xl">Get to know the builder, too.</h2>
   <p class="max-w-2xl leading-relaxed text-muted-foreground">
     My CV has the official version: jobs, education, where I've worked. The code
     is public too, if you'd rather just read that. Or you can ask me something.
   </p>
   <div class="flex flex-wrap items-center gap-3">
-    <Button href={site.portfolioUrl} target="_blank" rel="noopener noreferrer">
+    <Button variant="outline" href={site.portfolioUrl} target="_blank" rel="noopener noreferrer">
       View my CV
       <Icon icon="fa6-solid:arrow-up-right-from-square" class="size-3.5" />
     </Button>
-    <Button variant="outline" href={resolve("/contact")}>
+    <Button href={resolve("/contact")}>
       Contact me
       <Icon icon="fa6-solid:arrow-right" class="size-3.5" />
     </Button>

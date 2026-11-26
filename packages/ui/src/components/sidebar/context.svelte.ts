@@ -10,6 +10,7 @@ export class SidebarContext {
     /** Mobile off-canvas drawer open state. */
     openMobile = $state(false);
     isMobile = $state(false);
+    drawer = $state<HTMLDialogElement | null>(null);
     /** Transient hover-to-expand state (desktop only). */
     hovered = $state(false);
 

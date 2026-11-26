@@ -294,7 +294,7 @@ const skeletonCount = 9;
       </p>
     </div>
 
-    <div class="inline-flex w-fit rounded-lg border border-border bg-muted/30 p-1">
+    <div class="inline-flex w-fit max-w-full flex-wrap rounded-lg border border-border bg-muted/30 p-1">
       <Button
         variant={mode === "gallery" ? "default" : "ghost"}
         size="sm"
@@ -338,7 +338,7 @@ const skeletonCount = 9;
             }}
             ondragleave={() => (isDragging = false)}
             ondrop={onDrop}
-            class={dropZoneVariants({ dragging: isDragging })}
+            class={`${dropZoneVariants({ dragging: isDragging })} relative focus-within:outline-2 focus-within:outline-ring`}
           >
             <Icon
               icon="fa6-solid:cloud-arrow-up"
@@ -358,7 +358,7 @@ const skeletonCount = 9;
               id="byo-image-input"
               type="file"
               accept="image/*"
-              class="hidden"
+              class="sr-only"
               onchange={onFileInput}
             />
           </label>
@@ -401,7 +401,7 @@ const skeletonCount = 9;
             </Button>
           </div>
         {:else}
-          <div class="grid max-h-112 grid-cols-3 gap-2 overflow-y-auto p-1">
+          <div class="grid max-h-112 grid-cols-2 sm:grid-cols-3 gap-2 overflow-y-auto p-1">
             {#each images as image (image.id)}
               {@const isSelected = image.id === selectedId}
               <button

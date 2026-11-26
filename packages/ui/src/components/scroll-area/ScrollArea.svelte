@@ -1,5 +1,4 @@
 <script lang="ts">
-import { ScrollArea } from "@ark-ui/svelte/scroll-area";
 import type { Snippet } from "svelte";
 import { cn } from "../../lib/utils.js";
 
@@ -16,35 +15,19 @@ let {
 } = $props();
 </script>
 
-<ScrollArea.Root
-  data-slot="scroll-area"
-  class={cn("relative overflow-hidden", className)}
->
-  <ScrollArea.Viewport
-    bind:ref={viewportRef}
-    class="size-full rounded-[inherit] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+<div data-slot="scroll-area" class={cn("relative overflow-hidden", className)}>
+  <!-- svelte-ignore a11y_no_noninteractive_tabindex (Native scroll viewports need keyboard focus for arrow and page scrolling.) -->
+  <div
+    bind:this={viewportRef}
+    data-slot="scroll-area-viewport"
+    tabindex="0"
+    class={cn(
+      "size-full rounded-[inherit] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+      orientation === "vertical" ? "overflow-x-hidden overflow-y-auto" : orientation === "horizontal" ? "overflow-x-auto overflow-y-hidden" : "overflow-auto",
+    )}
   >
-    <ScrollArea.Content
-      class={cn(orientation === "vertical" && "w-full min-w-0!")}
-    >
+    <div data-slot="scroll-area-content" class={cn(orientation === "vertical" && "w-full min-w-0")}>
       {@render children?.()}
-    </ScrollArea.Content>
-  </ScrollArea.Viewport>
-  {#if orientation === "vertical" || orientation === "both"}
-    <ScrollArea.Scrollbar
-      orientation="vertical"
-      class="hidden w-2.5 p-0.5 select-none touch-none transition-colors data-[overflow-y]:flex"
-    >
-      <ScrollArea.Thumb class="relative flex-1 bg-border rounded-full" />
-    </ScrollArea.Scrollbar>
-  {/if}
-  {#if orientation === "horizontal" || orientation === "both"}
-    <ScrollArea.Scrollbar
-      orientation="horizontal"
-      class="hidden flex-col h-2.5 p-0.5 select-none touch-none transition-colors data-[overflow-x]:flex"
-    >
-      <ScrollArea.Thumb class="relative flex-1 bg-border rounded-full" />
-    </ScrollArea.Scrollbar>
-  {/if}
-  <ScrollArea.Corner />
-</ScrollArea.Root>
+    </div>
+  </div>
+</div>
