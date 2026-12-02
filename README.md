@@ -50,14 +50,14 @@ Terraform definitions they deploy to, and the migrations that back them.
 | `qdrant` | Vector database | Qdrant | 6333 / 6334 |
 | `postgres` | Primary database | PostgreSQL | 6432 |
 | `dragonfly` | Cache | Dragonfly (Redis-compatible) | 6379 |
-| `minio` | Object storage | MinIO | 6000 / 6001 |
+| `seaweedfs` | Object storage | SeaweedFS | 6000 / 6001 |
 
 Ports 3000 to 3999 are web pages, 4000 to 4999 are publicly reachable APIs,
 5000 to 5999 are internal services, and 6000 to 6999 is third-party
 infrastructure. The infrastructure ports above are what you connect to **from
-your machine**; in-network those containers keep their vendor defaults
-(`postgres:5432`, `minio:9000`). See [docs/NAMING.md](docs/NAMING.md) for the
-naming rules and the conventions for adding a new service.
+your machine**; in-network use the container ports
+(`postgres:5432`, `seaweedfs:8333`). See [docs/NAMING.md](docs/NAMING.md) for
+the naming rules and the conventions for adding a new service.
 
 ## Architecture
 
@@ -189,6 +189,36 @@ Add these entries to `/etc/hosts`:
 127.0.0.1 lerpz.local www.lerpz.local app.lerpz.local api.lerpz.local agent.lerpz.local container.lerpz.local
 ```
 
+### 4. Configure local object storage
+
+For an API running on the host, create `svc/api/.env` from
+`svc/api/.env.example` and set:
+
+```dotenv
+AWS_ACCESS_KEY_ID=lerpz
+AWS_SECRET_ACCESS_KEY=Password123
+AWS_REGION=us-east-1
+AWS_S3_ENDPOINT=http://localhost:6000
+AWS_S3_BUCKET=lerpz
+```
+
+For Docker Compose or Kubernetes, set the same values in
+`svc/api/.env.docker`, but use `AWS_S3_ENDPOINT=http://seaweedfs:8333`.
+These credentials are for local development only.
+
+SeaweedFS uses the digest-pinned `ghcr.io/chrislusf/seaweedfs:4.56` image
+with the all-in-one `weed mini` command. The S3 API maps container port 8333
+to host port 6000. The Admin UI is configured on container port 9001 and maps
+to host port 6001, at
+<http://localhost:6001> in Compose. Startup creates the `lerpz` bucket without
+an initialisation Job or container. Anonymous users can read objects in that
+bucket, but cannot write objects or list the bucket.
+
+Data is stored under `/data`, backed by the `seaweedfs_data` Compose volume
+or the `data-seaweedfs-0` Kubernetes PVC. This is a local single-node setup,
+not a highly available production deployment. See
+[docs/STORAGE.md](docs/STORAGE.md) for storage migration instructions.
+
 ## Local Kubernetes
 
 The `k8s/` directory runs the complete stack in a local single-node kind cluster.
@@ -230,8 +260,10 @@ for Artoo's Responses and embedding requirements. Use these local cluster values
 | `artoo`                 | `DATABASE_URL`                  | `postgres://lerpz:Password123@postgres:5432/primary` |
 | `api`                   | `REDIS_URL`                     | `redis://dragonfly:6379`                             |
 | `artoo`                 | `QDRANT_URL_GRPC`               | `http://qdrant:6334`                                 |
-| `api`                   | `AWS_S3_ENDPOINT`               | `http://minio:9000`                                  |
-| `api`                   | MinIO access key and secret     | `minioadmin` and `Password123`                       |
+| `api`                   | `AWS_S3_ENDPOINT`               | `http://seaweedfs:8333`                               |
+| `api`                   | `AWS_ACCESS_KEY_ID`             | `lerpz`                                         |
+| `api`                   | `AWS_SECRET_ACCESS_KEY`         | `Password123`                                        |
+| `api`                   | `AWS_REGION`                    | `us-east-1`                                          |
 | `api`                   | `AWS_S3_BUCKET`                 | `lerpz`                                              |
 | `api`                   | `FORGE_URL`                     | `http://forge:5000`                                  |
 | `forge`                 | `KUBE_NAMESPACE`                | `lerpz`                                              |
@@ -527,3 +559,4 @@ API token and custom-domain setup. The company site remains on GitHub Pages.
 - [docs/BRAND.md](docs/BRAND.md): typeface, colour tokens and frontend traits
 - [docs/INFRA.md](docs/INFRA.md): infrastructure
 - [docs/GUID.md](docs/GUID.md): identifiers
+- [docs/STORAGE.md](docs/STORAGE.md): object storage and migration

@@ -10,10 +10,16 @@ resources:
   - infra/postgres.yaml
   - infra/dragonfly.yaml
   - infra/qdrant.yaml
-  - infra/minio.yaml
+  - infra/seaweedfs.yaml
   - apps/www.yaml
   - apps/app.yaml
   - apps/api.yaml
   - apps/artoo.yaml
   - apps/forge.yaml
   - ingress/ingressroutes.yaml
+
+secretGenerator:
+  - name: seaweedfs-s3
+    namespace: lerpz
+    files:
+      - s3.json=infra/seaweedfs-s3.json

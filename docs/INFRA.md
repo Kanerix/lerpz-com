@@ -60,7 +60,7 @@ graph TD
             Postgres[(PostgreSQL)]
             Dragonfly[(Dragonfly)]
             Qdrant[(Qdrant)]
-            Storage[(MinIO · S3-compatible storage)]
+            Storage[(S3-storage)]
         end
     end
 
@@ -89,6 +89,9 @@ graph TD
     artoo --> Graph
     forge --> KubeAPI
 ```
+
+The local SeaweedFS deployment described below is single-node, not a highly
+available production storage topology.
 
 Each Rust service validates Entra ID tokens through `lerpz-axum`'s Azure
 middleware. For agent management, the browser calls the core API with product
@@ -183,7 +186,8 @@ layout. It places the application and data workloads in the `lerpz` namespace:
 - `apps/`: Deployments and internal Services for `www`, `app`, `api`, `artoo`
   and `forge`.
 - `infra/`: StatefulSets, Services and persistent volume claims for PostgreSQL,
-  Dragonfly, Qdrant and MinIO, plus a MinIO initialisation Job.
+  Dragonfly, Qdrant and SeaweedFS. SeaweedFS creates its bucket on startup
+  without an initialisation Job.
 - `ingress/`: Traefik IngressRoutes for the public services, terminating TLS
   with the `lerpz-tls` Secret. Forge creates authenticated runtime routes
   dynamically and has no public management route.
@@ -214,14 +218,39 @@ This is also the practical way to run `forge`, which provisions agent
 infrastructure through the Kubernetes API and exits on startup if no cluster
 answers. See [Local Kubernetes](../README.md#local-kubernetes).
 
+## Local object storage
+
+Compose and Kubernetes use the digest-pinned `ghcr.io/chrislusf/seaweedfs:4.56`
+image with the all-in-one `weed mini` command. The service is named `seaweedfs`.
+Its S3 API listens on container port 8333, published on host port 6000 in
+Compose. The Admin UI is configured on container port 9001, published on host
+port 6001 in Compose.
+
+The API uses `http://seaweedfs:8333` inside Compose or Kubernetes and
+`http://localhost:6000` when running directly on the host against Compose.
+Local credentials are `lerpz` / `Password123`, with region `us-east-1`
+and bucket `lerpz`. See the
+[API configuration](../README.md#4-configure-local-object-storage) for the
+required environment variables.
+
+Startup creates the bucket without an initialisation Job or container. The
+`lerpz` bucket permits anonymous object reads, but not anonymous writes or
+bucket listing. This makes local object URLs public; it is not a private
+media delivery policy.
+
+SeaweedFS persists `/data` in the `seaweedfs_data` Compose volume or the
+`data-seaweedfs-0` Kubernetes PVC. This all-in-one single-node deployment is
+for local development, not highly available production storage. See
+[STORAGE.md](STORAGE.md) for migration instructions.
+
 ## Planned: user media delivery
 
-`api` requires an S3 endpoint and will not start without one. MinIO supplies
-that endpoint inside Kubernetes, at `http://minio:9000` in the local setup.
-The manifests include its persistent storage and initialisation Job, but no
-CDN or signed-cookie delivery configuration. The flow below remains planned.
-API-only cookies do not cover `cdn.lerpz.com`; this flow needs a compatible
-cookie scope or a separate cookie-setting design.
+`api` requires an S3 endpoint and will not start without one. SeaweedFS
+supplies that endpoint at `http://seaweedfs:8333` in the local cluster.
+The manifests include persistent storage, but no CDN or signed-cookie delivery
+configuration. The private origin flow below remains planned and differs from
+local anonymous object reads. API-only cookies do not cover `cdn.lerpz.com`;
+this flow needs a compatible cookie scope or a separate cookie-setting design.
 
 ```mermaid
 sequenceDiagram

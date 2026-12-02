@@ -1,4 +1,4 @@
-infra_services := "postgres dragonfly qdrant minio"
+infra_services := "postgres dragonfly qdrant seaweedfs"
 db_url := "postgres://lerpz:Password123@localhost:6432/primary"
 
 export SQLX_OFFLINE := "true"
@@ -22,7 +22,7 @@ dev: infra
 [group('start')]
 infra:
     docker compose up -d --wait {{ infra_services }}
-    docker compose up -d minio-init
+
 
 # Product UI on http://localhost:3001
 [group('start')]

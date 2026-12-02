@@ -97,23 +97,24 @@ There are two different ports in play, and only one of them is ours to allocate:
   genuinely collide. These follow the ranges above.
 - **The container port**: each container and each Kubernetes Service has its
   own IP, so there is nothing to collide with. Third-party images keep their
-  vendor default here, because that is what `pg_isready`, `psql`, `redis-cli`,
-  and `mc` expect with no flags.
+  vendor default here, because that is what `pg_isready`, `psql` and
+  `redis-cli` expect with no flags. SeaweedFS keeps S3 on port 8333 and
+  explicitly configures its Admin UI on port 9001.
 
 So Postgres is reachable at `localhost:6432` from your machine, but services
 inside the network still address it as `postgres:5432`. The same split applies
-to MinIO: `localhost:6000` from the host, `minio:9000` in-network.
+to SeaweedFS: `localhost:6000` from the host, `seaweedfs:8333` in-network.
 
 | Service     | Host        | Container   |
 | ----------- | ----------- | ----------- |
 | `postgres`  | 6432        | 5432        |
 | `qdrant`    | 6333 / 6334 | 6333 / 6334 |
 | `dragonfly` | 6379        | 6379        |
-| `minio`     | 6000 / 6001 | 9000 / 9001 |
+| `seaweedfs` | 6000 / 6001 | 8333 / 9001 |
 
 Qdrant and Dragonfly need no remapping, because their conventional ports already
-sit in the 6000 range. Postgres keeps its recognisable `432` suffix, and MinIO's
-API and console stay adjacent.
+sit in the 6000 range. Postgres keeps its recognisable `432` suffix. SeaweedFS's
+S3 API and Admin UI use adjacent host ports, 6000 and 6001.
 
 ## Rules for new services
 
