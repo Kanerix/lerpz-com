@@ -127,10 +127,10 @@ async function copyColour(token: string, value: string) {
 </script>
 
 <svelte:head>
-  <title>Lerpz brand centre</title>
+  <title>Brand centre | Lerpz</title>
   <meta name="description" content="The Lerpz identity in practice. Explore our logo, colour palette, variable typography and artwork, and download the assets." />
   <link rel="canonical" href="https://brand.lerpz.com/" />
-  <meta property="og:title" content="Lerpz brand centre" />
+  <meta property="og:title" content="Brand centre | Lerpz" />
   <meta property="og:description" content="A shared language for everything we make. Explore the identity and take the assets with you." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://brand.lerpz.com/" />

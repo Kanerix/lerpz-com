@@ -36,7 +36,7 @@ const groups: SiteFooterGroup[] = [
 </script>
 
 <svelte:head>
-  <title>Lerpz brand centre</title>
+  <title>Brand centre | Lerpz</title>
 </svelte:head>
 
 <ModeWatcher />
