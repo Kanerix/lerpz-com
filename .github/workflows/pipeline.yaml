@@ -1,4 +1,4 @@
-name: "Pipeline"
+name: "Project pipeline"
 
 on:
   workflow_dispatch:
@@ -28,10 +28,6 @@ on:
         type: boolean
         default: false
   push:
-    branches:
-      - main
-      - dev
-  pull_request:
     branches:
       - main
       - dev
@@ -72,22 +68,21 @@ jobs:
           echo "| artoo | ${{ needs.prepare.outputs.artoo }} |" >> $GITHUB_STEP_SUMMARY
           echo "| forge | ${{ needs.prepare.outputs.forge }} |" >> $GITHUB_STEP_SUMMARY
 
-  # www is a fully static site, so it deploys to GitHub Pages rather than to a
-  # container app like the others. Pages serves a single site per repository, so
-  # this only runs on main to keep dev pushes off the live company site.
   deploy-www:
     name: "Deploy www"
     needs: [prepare, check]
     if: |
-      github.ref_name == 'main' &&
+      github.ref == 'refs/heads/main' &&
       (needs.prepare.outputs.www == 'true' || inputs.www == true)
-    uses: ./.github/workflows/deploy-gh-page.yaml
+    uses: ./.github/workflows/deploy-cloudflare-page.yaml
     with:
       service: www
+      account-id: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+      project-name: ${{ vars.CLOUDFLARE_WWW_PROJECT }}
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
     permissions:
       contents: read
-      pages: write
-      id-token: write
 
   deploy-brand:
     name: "Deploy brand"
