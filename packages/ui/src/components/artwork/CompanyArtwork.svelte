@@ -77,7 +77,7 @@ let {
     <path d="m268 216 57-64 61 64 33-34 49 44v10a8 8 0 0 1-8 8H276a8 8 0 0 1-8-8Z" fill="var(--muted)" />
     <path d="m285 215 40-45 44 45m23 0 27-28 33 35" stroke="var(--chart-2)" stroke-width="3" />
     <path d="M272 263h92m64 0h36" stroke="var(--muted-foreground)" stroke-width="2" />
-    <path d="M200 290h46v-32h6m-8-6 8 6-8 6" stroke="var(--muted-foreground)" stroke-width="2" />
+    <path d="M200 290v12h78v-20m-6 8 6-8 6 8" stroke="var(--muted-foreground)" stroke-width="2" />
   {:else if scene === "agent"}
     <path d="M322 130h30v-20h76v38m-6-8 6 8 6-8M428 300v18H210v-14m-6 8 6-8 6 8" stroke="var(--muted-foreground)" stroke-width="2" />
     <rect x="100" y="88" width="222" height="216" rx="10" fill="var(--card)" stroke="var(--border)" />
