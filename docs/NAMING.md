@@ -31,10 +31,9 @@ For anything public, the service name _is_ the subdomain: `svc/app` →
 
 ### `www`: Company site
 
-Fully prerendered static HTML with no server runtime, so it can be hosted for
-free on GitHub Pages or Azure Static Web Apps. Kept separate from `app` so
-marketing copy deploys independently, caches aggressively, and never drags the
-authentication bundle along with it.
+Fully prerendered static HTML with no server runtime, hosted on Cloudflare
+Pages. Kept separate from `app` so marketing copy deploys independently, caches
+aggressively, and never drags the authentication bundle along with it.
 
 ### `app`: Product UI
 
@@ -48,12 +47,8 @@ the core service.
 
 ### `artoo`: AI agent
 
-R2-D2 is the most capable and resourceful droid in the galaxy. He acts
-autonomously, assesses situations on the fly, interfaces with foreign systems,
-and executes missions without being told exactly how. An AI agent that operates
-independently, reasons over data, and returns results maps onto this kind of
-self-directed capability. Unlike the rest of the platform, it is a thing
-users address by name.
+R2-D2 is a resourceful droid from Star Wars, known for helping repair starships
+and supporting his companions on missions.
 
 Publicly reachable at `agent.lerpz.com`: it terminates a delegated Entra user
 token (`access_as_user`) and applies CORS, because the browser streams from it
@@ -69,8 +64,7 @@ environment an agent runs in. Deliberately _not_ named `orchestrator`,
 specific in a Kubernetes cluster and would poison every grep.
 
 Internal only: it holds RBAC over the namespace, so it has no ingress and is
-reachable only from `api` and `artoo`. It is currently the platform's only
-internal service.
+reachable only from `api` and `artoo`.
 
 ## Port ranges
 
@@ -115,19 +109,3 @@ to SeaweedFS: `localhost:6000` from the host, `seaweedfs:8333` in-network.
 Qdrant and Dragonfly need no remapping, because their conventional ports already
 sit in the 6000 range. Postgres keeps its recognisable `432` suffix. SeaweedFS's
 S3 API and Admin UI use adjacent host ports, 6000 and 6001.
-
-## Rules for new services
-
-1. **Name the role, not the technology.** `api`, not `axum`. The name should
-   survive a rewrite.
-2. **Public service → its subdomain.** `docs`, `status`, `cdn`, `admin`.
-3. **Internal service → a role noun, on a 5000 port.** `forge`, `worker`,
-   `gateway`, `events`.
-4. **Name by domain once there is more than one API.** Not `api2` or `api-v2`,
-   but `auth`, `billing`, `search`.
-5. **Lowercase, ASCII, one word.** Hyphens only when no single word exists.
-   These names become crate names, container names, hostnames, and DNS labels.
-6. **Avoid names that collide with infrastructure vocabulary.** Nothing should
-   be called `ingress`, `operator`, `controller`, or `scheduler`.
-7. **Reserve product names for things users perceive as an entity.** `artoo`
-   qualifies; almost nothing else will.

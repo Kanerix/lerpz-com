@@ -537,8 +537,7 @@ generation modalities.
 |---|---|
 | [`pipeline.yaml`](.github/workflows/pipeline.yaml) | Detects changed services and fans out to the others |
 | [`deploy-container.yaml`](.github/workflows/deploy-container.yaml) | `app`, `api`, `artoo`, `forge` as containers |
-| [`deploy-gh-page.yaml`](.github/workflows/deploy-gh-page.yaml) | `www` to GitHub Pages |
-| [`deploy-cloudflare-page.yaml`](.github/workflows/deploy-cloudflare-page.yaml) | `brand` to Cloudflare Pages |
+| [`deploy-cloudflare-page.yaml`](.github/workflows/deploy-cloudflare-page.yaml) | `www` and `brand` to separate Cloudflare Pages projects |
 
 `pipeline.yaml` also runs a `check` job on every push and pull request, which
 calls [`check.yaml`](.github/workflows/check.yaml) for the Rust and TypeScript
@@ -548,13 +547,16 @@ Only changed services are deployed. Both `www` and `brand` publish from `main`
 after checks pass. The container deploy jobs are commented out in
 `pipeline.yaml`.
 
-The brand centre uses a separate Cloudflare Pages project at `brand.lerpz.com`.
-See [svc/brand/README.md](svc/brand/README.md) for the required GitHub variables,
-API token and custom-domain setup. The company site remains on GitHub Pages.
+The company site and brand centre use separate Cloudflare Pages Direct Upload
+projects at `lerpz.com` and `brand.lerpz.com`. See
+[svc/www/README.md](svc/www/README.md) and
+[svc/brand/README.md](svc/brand/README.md) for the required GitHub variables,
+API token and custom-domain setup.
 
 ## Documentation
 
 - [docs/NAMING.md](docs/NAMING.md): service naming and port conventions
 - [docs/BRAND.md](docs/BRAND.md): typeface, colour tokens and frontend traits
 - [docs/INFRA.md](docs/INFRA.md): infrastructure
+
 - [docs/GUID.md](docs/GUID.md): identifiers

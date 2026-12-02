@@ -1,26 +1,28 @@
 # Infrastructure
 
-The target is Kubernetes for the whole Lerpz stack, as in [`k8s/`](../k8s),
-not Azure Kubernetes Service (AKS) or Azure Container Apps.
+The public static sites use Cloudflare Pages. The application services target
+Kubernetes, as in [`k8s/`](../k8s), not Azure Kubernetes Service (AKS) or Azure
+Container Apps.
 
 ## Where each service runs
 
-| Service | Target     | Production domain |
-| ------- | ---------- | ----------------- |
-| `www`   | Kubernetes | `lerpz.com`       |
-| `app`   | Kubernetes | `app.lerpz.com`   |
-| `api`   | Kubernetes | `api.lerpz.com`   |
-| `artoo` | Kubernetes | `agent.lerpz.com` |
-| `forge` | Kubernetes | internal          |
+| Service | Target           | Production domain |
+| ------- | ---------------- | ----------------- |
+| `www`   | Cloudflare Pages | `lerpz.com`       |
+| `brand` | Cloudflare Pages | `brand.lerpz.com` |
+| `app`   | Kubernetes       | `app.lerpz.com`   |
+| `api`   | Kubernetes       | `api.lerpz.com`   |
+| `artoo` | Kubernetes       | `agent.lerpz.com` |
+| `forge` | Kubernetes       | internal          |
 
 > [!IMPORTANT]
 > The production topology below is the target, not a claim about live deployments.
-> [`pipeline.yaml`](../.github/workflows/pipeline.yaml) still sends `www` to
-> GitHub Pages. Its `deploy-app`, `deploy-api`, `deploy-artoo` and `deploy-forge`
-> jobs are commented out. The existing
+> [`pipeline.yaml`](../.github/workflows/pipeline.yaml) deploys `www` and `brand`
+> to separate Cloudflare Pages projects. Its `deploy-app`, `deploy-api`,
+> `deploy-artoo` and `deploy-forge` jobs are commented out. The existing
 > [`deploy-container.yaml`](../.github/workflows/deploy-container.yaml) targets
 > Azure Container Apps, not Kubernetes, and needs replacing before those jobs
-> are enabled. `www` also needs to move to the Kubernetes deployment path.
+> are enabled.
 
 All five services have container images, including the static `www` site.
 [`k8s/justfile`](../k8s/justfile) builds them and loads them directly into kind
@@ -46,9 +48,13 @@ omitted. The isolated runtime transport follows the same policy.
 graph TD
     User
 
+    subgraph pages[Cloudflare Pages]
+        www[www · lerpz.com]
+        brand[brand · brand.lerpz.com]
+    end
+
     subgraph k8s[Kubernetes]
         Traefik[Traefik ingress]
-        www[www · lerpz.com]
         app[app · app.lerpz.com]
         api[api · api.lerpz.com]
         artoo[artoo · agent.lerpz.com]
@@ -68,8 +74,9 @@ graph TD
     Graph[Microsoft Graph]
     LiteLLM[LiteLLM]
 
+    User -->|HTTPS| www
+    User -->|HTTPS| brand
     User -->|HTTPS| Traefik
-    Traefik --> www
     Traefik --> app
     Traefik --> api
     Traefik --> artoo
@@ -225,13 +232,6 @@ image with the all-in-one `weed mini` command. The service is named `seaweedfs`.
 Its S3 API listens on container port 8333, published on host port 6000 in
 Compose. The Admin UI is configured on container port 9001, published on host
 port 6001 in Compose.
-
-The API uses `http://seaweedfs:8333` inside Compose or Kubernetes and
-`http://localhost:6000` when running directly on the host against Compose.
-Local credentials are `lerpz` / `Password123`, with region `us-east-1`
-and bucket `lerpz`. See the
-[API configuration](../README.md#4-configure-local-object-storage) for the
-required environment variables.
 
 Startup creates the bucket without an initialisation Job or container. The
 `lerpz` bucket permits anonymous object reads, but not anonymous writes or
