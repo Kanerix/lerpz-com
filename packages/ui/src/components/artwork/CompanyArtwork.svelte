@@ -79,7 +79,10 @@ let {
     <path d="M272 263h92m64 0h36" stroke="var(--muted-foreground)" stroke-width="2" />
     <path d="M200 290v12h78v-20m-6 8 6-8 6 8" stroke="var(--muted-foreground)" stroke-width="2" />
   {:else if scene === "agent"}
-    <path d="M322 130h30v-20h76v38m-6-8 6 8 6-8M428 300v18H210v-14m-6 8 6-8 6 8" stroke="var(--muted-foreground)" stroke-width="2" />
+    <g stroke="var(--muted-foreground)" stroke-width="2">
+      <path d="M322 130h100q6 0 6 6v12M428 300v20q0 6-6 6H216q-6 0-6-6v-10" />
+      <path d="m422 142 6 6 6-6M204 316l6-6 6 6" />
+    </g>
     <rect x="100" y="88" width="222" height="216" rx="10" fill="var(--card)" stroke="var(--border)" />
     <text x="122" y="122" fill="var(--muted-foreground)">Tasks</text>
     <path d="M100 138h222" stroke="var(--border)" />
