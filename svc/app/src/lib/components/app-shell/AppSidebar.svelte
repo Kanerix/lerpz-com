@@ -81,6 +81,12 @@ const categories: SidebarCategory[] = [
 
 const pages: (ShellLink & { role?: string })[] = [
     { label: "Docs", href: "/docs", icon: "fa6-regular:file-lines" },
+    {
+        label: "Brand centre",
+        href: "https://brand.lerpz.com/",
+        icon: "fa6-solid:palette",
+        external: true,
+    },
     { label: "Settings", href: "/settings", icon: "fa6-solid:gear" },
     {
         label: "Admin",
