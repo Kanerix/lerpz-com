@@ -216,8 +216,7 @@ bucket, but cannot write objects or list the bucket.
 
 Data is stored under `/data`, backed by the `seaweedfs_data` Compose volume
 or the `data-seaweedfs-0` Kubernetes PVC. This is a local single-node setup,
-not a highly available production deployment. See
-[docs/STORAGE.md](docs/STORAGE.md) for storage migration instructions.
+not a highly available production deployment.
 
 ## Local Kubernetes
 
@@ -559,4 +558,3 @@ API token and custom-domain setup. The company site remains on GitHub Pages.
 - [docs/BRAND.md](docs/BRAND.md): typeface, colour tokens and frontend traits
 - [docs/INFRA.md](docs/INFRA.md): infrastructure
 - [docs/GUID.md](docs/GUID.md): identifiers
-- [docs/STORAGE.md](docs/STORAGE.md): object storage and migration

@@ -240,8 +240,7 @@ media delivery policy.
 
 SeaweedFS persists `/data` in the `seaweedfs_data` Compose volume or the
 `data-seaweedfs-0` Kubernetes PVC. This all-in-one single-node deployment is
-for local development, not highly available production storage. See
-[STORAGE.md](STORAGE.md) for migration instructions.
+for local development, not highly available production storage.
 
 ## Planned: user media delivery
 
