@@ -1,12 +1,13 @@
+use lerpz_axum::{
+    middleware::azure::AzureAccessToken,
+    problem::{HandlerResult, ProblemSchema},
+};
+
 use axum::{
     Json,
     extract::{Query, State},
 };
 use kube::api::ListParams;
-use lerpz_axum::{
-    middleware::azure::AzureAccessToken,
-    problem::{HandlerResult, ProblemSchema},
-};
 use serde::Deserialize;
 use utoipa::IntoParams;
 

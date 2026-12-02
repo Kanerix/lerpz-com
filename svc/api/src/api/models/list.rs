@@ -1,15 +1,15 @@
-use axum::{Json, extract::State};
 use lerpz_axum::{
     middleware::azure::AzureAccessToken,
     problem::{HandlerResult, ProblemSchema},
 };
 
+use axum::{Json, extract::State};
+
+use super::ModelResponse;
 use crate::{
     oapi::MODELS_TAG,
     state::{AppState, DatabasePool},
 };
-
-use super::ModelResponse;
 
 #[utoipa::path(
     method(get),

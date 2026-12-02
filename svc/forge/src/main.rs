@@ -1,19 +1,20 @@
-use crate::config::CONFIG;
-use crate::oapi::api_doc;
-use crate::state::AppState;
+use lerpz_axum::middleware::azure::AzureConfig;
+use lerpz_axum::middleware::instance::CaptureInstanceLayer;
+use lerpz_axum::shutdown_signal;
 
 use axum::http::Method;
 use axum::response::{Html, IntoResponse, Redirect};
 use axum::{Json, routing::get};
-use lerpz_axum::middleware::azure::AzureConfig;
-use lerpz_axum::middleware::instance::CaptureInstanceLayer;
-use lerpz_axum::shutdown_signal;
 use scalar_api_reference::scalar_html;
 use serde_json::json;
 use tower_http::cors::{Any, CorsLayer};
 use tower_http::trace::TraceLayer;
 use tracing_subscriber::{EnvFilter, layer::SubscriberExt, util::SubscriberInitExt};
 use utoipa_axum::router::OpenApiRouter;
+
+use crate::config::CONFIG;
+use crate::oapi::api_doc;
+use crate::state::AppState;
 
 mod api;
 mod config;

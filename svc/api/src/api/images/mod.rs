@@ -1,3 +1,6 @@
+use lerpz_axum::problem::{HandlerResult, Problem};
+use lerpz_metadata::models::AnalysisMetadata;
+
 use async_openai::types::chat::{
     ChatCompletionRequestMessageContentPartImageArgs,
     ChatCompletionRequestMessageContentPartTextArgs, ChatCompletionRequestSystemMessageArgs,
@@ -6,17 +9,14 @@ use async_openai::types::chat::{
 };
 use axum::http::StatusCode;
 use base64::{Engine as _, engine::general_purpose::STANDARD as BASE64};
-use lerpz_axum::problem::{HandlerResult, Problem};
-use lerpz_metadata::models::AnalysisMetadata;
 use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
+use utoipa_axum::{router::OpenApiRouter, routes};
 
 use crate::{
     config::CONFIG,
     state::{AppState, OpenAI},
 };
-
-use utoipa_axum::{router::OpenApiRouter, routes};
 
 mod analysis;
 mod analyze_upload;

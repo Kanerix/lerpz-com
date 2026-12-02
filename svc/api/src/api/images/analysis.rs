@@ -1,8 +1,3 @@
-use axum::{
-    Json,
-    extract::{Path, State},
-    http::StatusCode,
-};
 use lerpz_axum::{
     middleware::azure::AzureAccessToken,
     problem::{HandlerResult, Problem, ProblemSchema},
@@ -10,14 +5,19 @@ use lerpz_axum::{
 use lerpz_metadata::{
     Metadata, MetadataClient, MetadataKind, MetadataUpdates, models::StorageMetadata,
 };
+
+use axum::{
+    Json,
+    extract::{Path, State},
+    http::StatusCode,
+};
 use uuid::Uuid;
 
+use super::ImageAnalysisResponse;
 use crate::{
     oapi::IMAGES_TAG,
     state::{AppState, DatabasePool, OpenAI, S3Client},
 };
-
-use super::ImageAnalysisResponse;
 
 #[utoipa::path(
     method(post),

@@ -6,6 +6,8 @@
 
 use std::collections::BTreeMap;
 
+use lerpz_axum::{middleware::azure::AzureAccessToken, problem::Problem};
+
 use axum::http::StatusCode;
 use k8s_openapi::{
     api::{apps::v1::Deployment, core::v1::PersistentVolumeClaim},
@@ -15,7 +17,6 @@ use kube::{
     Api,
     api::{DeleteParams, Preconditions},
 };
-use lerpz_axum::{middleware::azure::AzureAccessToken, problem::Problem};
 
 use crate::{config::CONFIG, state::KubeClient};
 

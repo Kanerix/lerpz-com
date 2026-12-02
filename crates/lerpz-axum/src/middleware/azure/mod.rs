@@ -33,13 +33,14 @@
 //!
 //! This does not support multi-tenant applications (yet).
 
+use std::{ops::Deref, sync::Arc};
+
 use axum::{
     extract::{FromRef, FromRequestParts},
     http::{HeaderMap, header::AUTHORIZATION, request::Parts},
 };
 use secrecy::{ExposeSecret, SecretString};
 use serde::{Deserialize, Deserializer};
-use std::{ops::Deref, sync::Arc};
 
 use crate::problem::Problem;
 
@@ -329,10 +330,11 @@ fn bearer_token(headers: &mut HeaderMap) -> Result<&str, Problem> {
 
 #[cfg(test)]
 mod tests {
+    use std::borrow::Cow;
+
     use axum::http::{HeaderValue, Request};
     use jsonwebtoken::jwk::JwkSet;
     use serde_json::{Value, json};
-    use std::borrow::Cow;
 
     use super::{config::JwksCache, *};
 

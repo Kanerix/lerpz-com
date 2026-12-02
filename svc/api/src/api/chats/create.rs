@@ -1,14 +1,15 @@
 use std::convert::Infallible;
 
-use axum::{
-    Json,
-    extract::State,
-    response::{Sse, sse::Event},
-};
 use lerpz_ai::gateway::{ChatMessage, ChatRequest as GenerationChatRequest};
 use lerpz_axum::{
     middleware::azure::AzureAccessToken,
     problem::{HandlerResult, ProblemSchema},
+};
+
+use axum::{
+    Json,
+    extract::State,
+    response::{Sse, sse::Event},
 };
 use serde::Deserialize;
 use tokio_stream::Stream;

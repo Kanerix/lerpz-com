@@ -1,4 +1,5 @@
 use lerpz_axum::oapi::EntraAuth;
+
 use utoipa::{Modify, OpenApi};
 
 use crate::config::CONFIG;

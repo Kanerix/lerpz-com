@@ -5,11 +5,12 @@ use std::{
     sync::{Arc, LazyLock},
 };
 
-use axum::http::HeaderValue;
 use lerpz_utils::{
     env::{get_env_from, get_env_parse},
     generate_config,
 };
+
+use axum::http::HeaderValue;
 use reqwest::Url;
 use secrecy::SecretString;
 

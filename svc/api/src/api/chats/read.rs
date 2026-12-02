@@ -1,13 +1,14 @@
+use lerpz_axum::{
+    middleware::azure::AzureAccessToken,
+    problem::{HandlerResult, Problem, ProblemSchema},
+};
+
 use axum::{
     Json,
     extract::{Path, State},
     http::StatusCode,
 };
 use chrono::Utc;
-use lerpz_axum::{
-    middleware::azure::AzureAccessToken,
-    problem::{HandlerResult, Problem, ProblemSchema},
-};
 use serde::Serialize;
 use utoipa::ToSchema;
 use uuid::Uuid;

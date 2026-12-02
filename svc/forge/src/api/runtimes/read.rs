@@ -1,10 +1,11 @@
-use axum::{
-    Json,
-    extract::{Path, State},
-};
 use lerpz_axum::{
     middleware::azure::AzureAccessToken,
     problem::{HandlerResult, ProblemSchema},
+};
+
+use axum::{
+    Json,
+    extract::{Path, State},
 };
 
 use crate::{

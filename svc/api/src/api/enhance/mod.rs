@@ -6,12 +6,13 @@
 //! transformation, so the enhanced prompt is returned as a plain JSON body
 //! rather than streamed.
 
+use lerpz_axum::problem::{HandlerResult, Problem};
+
 use async_openai::types::chat::{
     ChatCompletionRequestSystemMessageArgs, ChatCompletionRequestUserMessageArgs,
     CreateChatCompletionRequestArgs,
 };
 use axum::http::StatusCode;
-use lerpz_axum::problem::{HandlerResult, Problem};
 use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
 use utoipa_axum::{router::OpenApiRouter, routes};

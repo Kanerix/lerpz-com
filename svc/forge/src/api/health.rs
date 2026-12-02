@@ -1,10 +1,11 @@
 use std::time::Duration;
 
+use lerpz_axum::problem::{HandlerResult, ProblemSchema};
+
 use axum::Json;
 use axum::extract::State;
 use axum::http::StatusCode;
 use kube::api::ListParams;
-use lerpz_axum::problem::{HandlerResult, ProblemSchema};
 use serde::Serialize;
 use tokio::time::timeout;
 use utoipa::ToSchema;

@@ -1,12 +1,11 @@
 use chrono::{DateTime, Utc};
 use uuid::Uuid;
 
+use super::StorageProvider;
 use crate::{
     StorageLocation, StorageLocationSource,
     models::{AnalysisMetadata, GeneralMetadata, GenerationMetadata, Metadata, StorageMetadata},
 };
-
-use super::StorageProvider;
 
 #[derive(sqlx::FromRow)]
 pub struct ImageRow {

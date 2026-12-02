@@ -1,8 +1,8 @@
-use crate::state::AppState;
-
 use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
 use utoipa_axum::{router::OpenApiRouter, routes};
+
+use crate::state::AppState;
 
 mod read;
 mod update;

@@ -6,6 +6,8 @@
 
 use std::{borrow::Cow, panic::Location};
 
+#[cfg(feature = "sse")]
+use axum::response::sse::Event;
 use axum::{
     Json,
     http::{StatusCode, request::Parts},
@@ -13,9 +15,6 @@ use axum::{
 };
 use serde::{Deserialize, Serialize};
 use uuid::Uuid;
-
-#[cfg(feature = "sse")]
-use axum::response::sse::Event;
 
 /// The body sent when a [`Problem`] cannot be serialized into an SSE event.
 ///

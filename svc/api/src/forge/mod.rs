@@ -1,7 +1,8 @@
 use std::time::{Duration, Instant};
 
-use axum::http::StatusCode;
 use lerpz_axum::problem::{HandlerResult, Problem};
+
+use axum::http::StatusCode;
 use reqwest::{Client, Method, RequestBuilder, Response, Url};
 use secrecy::{ExposeSecret, SecretString};
 use serde::{Deserialize, Serialize, de::DeserializeOwned};

@@ -1,12 +1,13 @@
 use std::time::Instant;
 
-use axum::{
-    extract::{Path, State},
-    http::StatusCode,
-};
 use lerpz_axum::{
     middleware::azure::{AzureAccessToken, RawAzureToken},
     problem::{HandlerResult, ProblemSchema},
+};
+
+use axum::{
+    extract::{Path, State},
+    http::StatusCode,
 };
 
 use super::validate_name;

@@ -1,8 +1,9 @@
-use axum::{Json, extract::State};
 use lerpz_axum::{
     middleware::azure::AzureAccessToken,
     problem::{HandlerResult, ProblemSchema},
 };
+
+use axum::{Json, extract::State};
 
 use crate::{
     api::enhance::{EnhanceRequest, EnhanceResponse, enhance_prompt},

@@ -1,12 +1,13 @@
+use lerpz_axum::{
+    middleware::azure::AzureAccessToken,
+    problem::{HandlerResult, ProblemSchema},
+};
+
 use axum::{
     extract::{Path, State},
     http::StatusCode,
 };
 use kube::api::ListParams;
-use lerpz_axum::{
-    middleware::azure::AzureAccessToken,
-    problem::{HandlerResult, ProblemSchema},
-};
 use uuid::Uuid;
 
 use crate::{

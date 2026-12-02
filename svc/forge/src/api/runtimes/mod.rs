@@ -1,11 +1,10 @@
-use crate::state::AppState;
-
 use k8s_openapi::api::apps::v1::Deployment;
 use kube::ResourceExt;
 use serde::Serialize;
 use utoipa::ToSchema;
 use utoipa_axum::{router::OpenApiRouter, routes};
 
+use crate::state::AppState;
 use crate::{networking, resources};
 
 mod authorize;

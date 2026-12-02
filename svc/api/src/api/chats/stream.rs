@@ -8,9 +8,10 @@
 
 use std::convert::Infallible;
 
-use axum::{http::StatusCode, response::sse::Event};
 use lerpz_ai::gateway::{ChatEvent, ChatGeneration, ChatRequest, ChatStream, litellm::Provider};
 use lerpz_axum::problem::{HandlerResult, Problem};
+
+use axum::{http::StatusCode, response::sse::Event};
 use tokio_stream::{Stream, StreamExt as _};
 use uuid::Uuid;
 

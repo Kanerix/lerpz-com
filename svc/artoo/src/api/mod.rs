@@ -1,8 +1,8 @@
 //! HTTP API router for the AI agent service.
 
-use crate::state::AppState;
-
 use utoipa_axum::{router::OpenApiRouter, routes};
+
+use crate::state::AppState;
 
 mod chat;
 

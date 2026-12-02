@@ -1,8 +1,8 @@
 use std::hint::black_box;
 
-use criterion::{Criterion, criterion_group, criterion_main};
-
 use lerpz_pwd::{hash_pwd, validate_pwd};
+
+use criterion::{Criterion, criterion_group, criterion_main};
 
 fn bench_hash_pwd(c: &mut Criterion) {
     c.bench_function("hash_pwd", |b| {

@@ -1,11 +1,11 @@
 use std::hint::black_box;
 
-use criterion::{BenchmarkId, Criterion, criterion_group, criterion_main};
-
 use lerpz_utils::upn::{
     UserInfo, generate_upn, generate_upn_into, generate_upn_with_iteration, is_valid_domain,
     replace_char,
 };
+
+use criterion::{BenchmarkId, Criterion, criterion_group, criterion_main};
 
 fn basic_upn_generation(c: &mut Criterion) {
     let user_info = UserInfo::new("Kasper", vec!["Jønsson"], 2020, "lerpz.com");

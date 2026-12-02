@@ -1,14 +1,5 @@
 use std::convert::Infallible;
 
-use axum::{
-    Json,
-    extract::State,
-    http::StatusCode,
-    response::{Sse, sse::Event},
-};
-use base64::{Engine as _, engine::general_purpose::STANDARD as BASE64};
-use chrono::Utc;
-use image::ImageReader;
 use lerpz_ai::gateway::{
     ImageEvent, ImageGeneration, ImageRequest as ImageGenRequest, UpstreamError, litellm::Provider,
 };
@@ -20,6 +11,16 @@ use lerpz_metadata::{
     Metadata, MetadataClient,
     models::{GeneralMetadata, GenerationMetadata, StorageMetadata},
 };
+
+use axum::{
+    Json,
+    extract::State,
+    http::StatusCode,
+    response::{Sse, sse::Event},
+};
+use base64::{Engine as _, engine::general_purpose::STANDARD as BASE64};
+use chrono::Utc;
+use image::ImageReader;
 use serde::Deserialize;
 use serde_json::json;
 use tokio_stream::{Stream, StreamExt as _};

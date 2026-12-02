@@ -1,9 +1,10 @@
+use lerpz_axum::problem::{HandlerResult, Problem, ProblemSchema};
+use lerpz_metadata::{MetadataClient, MetadataKind, models::StorageMetadata};
+
 use axum::{
     extract::{Path, State},
     http::StatusCode,
 };
-use lerpz_axum::problem::{HandlerResult, Problem, ProblemSchema};
-use lerpz_metadata::{MetadataClient, MetadataKind, models::StorageMetadata};
 use uuid::Uuid;
 
 use crate::{

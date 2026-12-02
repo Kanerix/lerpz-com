@@ -1,5 +1,7 @@
 use std::collections::BTreeMap;
 
+use lerpz_axum::problem::{HandlerResult, Problem};
+
 use k8s_openapi::{
     api::{
         apps::v1::Deployment,
@@ -15,7 +17,6 @@ use kube::{
     api::PostParams,
     core::{ApiResource, DynamicObject, GroupVersionKind},
 };
-use lerpz_axum::problem::{HandlerResult, Problem};
 use serde_json::json;
 
 use crate::{config::CONFIG, resources, state::KubeClient};

@@ -3,12 +3,11 @@ use serde::Serialize;
 use serde_json::Value;
 use tokio_stream::{Stream, StreamExt as _};
 
+use super::{Client, Provider};
 use crate::gateway::{
     ChatEvent, ChatGeneration, ChatMessage, ChatRequest, ChatStream, ErrorKind, UpstreamError,
     classify_error, error::classify_openai_error,
 };
-
-use super::{Client, Provider};
 
 #[derive(Serialize)]
 struct CompletionRequest {

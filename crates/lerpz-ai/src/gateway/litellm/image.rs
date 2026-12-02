@@ -5,12 +5,11 @@ use base64::{Engine as _, engine::general_purpose::STANDARD as BASE64};
 use image::ImageFormat;
 use serde::Deserialize;
 
+use super::{Client, Provider};
 use crate::gateway::{
     ErrorKind, ImageEvent, ImageGeneration, ImageRequest, ImageStream, UpstreamError,
     classify_error, error::classify_openai_error,
 };
-
-use super::{Client, Provider};
 
 // The SDK response enum selects URL first when both fields are present.
 #[derive(Deserialize)]

@@ -1,8 +1,3 @@
-use axum::{
-    Json,
-    extract::{Query, State},
-};
-use chrono::{DateTime, Utc};
 use lerpz_axum::{
     middleware::azure::AzureAccessToken,
     problem::{HandlerResult, ProblemSchema},
@@ -11,6 +6,12 @@ use lerpz_metadata::{
     postgres::{StorageProvider, rows::VideoRow},
     public_url,
 };
+
+use axum::{
+    Json,
+    extract::{Query, State},
+};
+use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use utoipa::{IntoParams, ToSchema};
 use uuid::Uuid;

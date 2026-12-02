@@ -1,5 +1,6 @@
-use axum::extract::FromRef;
 use lerpz_axum::middleware::azure::AzureConfig;
+
+use axum::extract::FromRef;
 
 /// The in-cluster Kubernetes API client.
 ///

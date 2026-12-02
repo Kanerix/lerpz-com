@@ -1,18 +1,18 @@
-use axum::{Json, extract::State, http::StatusCode};
-use base64::{Engine as _, engine::general_purpose::STANDARD as BASE64};
 use lerpz_axum::{
     middleware::azure::AzureAccessToken,
     problem::{HandlerResult, Problem, ProblemSchema},
 };
+
+use axum::{Json, extract::State, http::StatusCode};
+use base64::{Engine as _, engine::general_purpose::STANDARD as BASE64};
 use serde::Deserialize;
 use utoipa::ToSchema;
 
+use super::ImageAnalysisResponse;
 use crate::{
     oapi::IMAGES_TAG,
     state::{AppState, OpenAI},
 };
-
-use super::ImageAnalysisResponse;
 
 /// Body for analysing a caller-supplied ("bring your own") image.
 #[derive(Debug, Deserialize, ToSchema)]

@@ -1,6 +1,6 @@
-use crate::state::AppState;
-
 use utoipa_axum::{router::OpenApiRouter, routes};
+
+use crate::state::AppState;
 
 mod delete;
 mod start;

@@ -1,18 +1,18 @@
-use axum::{Json, extract::State, http::StatusCode};
 use lerpz_axum::{
     middleware::azure::AzureAccessToken,
     problem::{HandlerResult, Problem, ProblemSchema},
 };
+
+use axum::{Json, extract::State, http::StatusCode};
 use serde::Deserialize;
 use serde_json::json;
 use utoipa::ToSchema;
 
+use super::{ModelResponse, ModelSettings};
 use crate::{
     oapi::MODELS_TAG,
     state::{AppState, DatabasePool},
 };
-
-use super::{ModelResponse, ModelSettings};
 
 /// Parameters for creating a new model.
 #[derive(Debug, Deserialize, ToSchema)]

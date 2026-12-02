@@ -2,8 +2,9 @@
 
 use std::sync::Arc;
 
-use axum::extract::FromRef;
 use lerpz_axum::middleware::azure::AzureConfig;
+
+use axum::extract::FromRef;
 
 use crate::factory::AgentFactory;
 

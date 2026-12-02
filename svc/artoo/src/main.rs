@@ -1,18 +1,18 @@
 use std::time::Duration;
 
+use lerpz_ai::gateway::litellm::build_client;
+use lerpz_axum::middleware::azure::AzureConfig;
+use lerpz_axum::shutdown_signal;
+
 use axum::Json;
 use axum::response::Html;
 use axum::response::{IntoResponse, Redirect};
 use axum::routing::get;
 use http::Method;
-use lerpz_ai::gateway::litellm::build_client;
-use lerpz_axum::middleware::azure::AzureConfig;
-use lerpz_axum::shutdown_signal;
 use qdrant_client::Qdrant;
 use qdrant_client::qdrant::QueryPointsBuilder;
 use rig_core::client::EmbeddingsClient;
 use scalar_api_reference::scalar_html;
-
 use secrecy::ExposeSecret;
 use serde_json::json;
 use sqlx::postgres::PgPoolOptions;

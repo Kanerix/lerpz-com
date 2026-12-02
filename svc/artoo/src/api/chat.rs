@@ -2,12 +2,13 @@
 
 use std::sync::Arc;
 
+use lerpz_axum::middleware::azure::AzureAccessToken;
+use lerpz_axum::problem::{HandlerResult, Problem, ProblemSchema};
+
 use axum::http::HeaderMap;
 use axum::response::Sse;
 use axum::{Json, extract::State};
 use http::{StatusCode, header};
-use lerpz_axum::middleware::azure::AzureAccessToken;
-use lerpz_axum::problem::{HandlerResult, Problem, ProblemSchema};
 use serde::Deserialize;
 use utoipa::ToSchema;
 

@@ -5,11 +5,12 @@ use std::{
     sync::{Arc, LazyLock},
 };
 
-use http::HeaderValue;
 use lerpz_utils::{
     env::{get_env_from, get_env_parse},
     generate_config,
 };
+
+use http::HeaderValue;
 use secrecy::SecretString;
 
 /// The environment the server is running in.

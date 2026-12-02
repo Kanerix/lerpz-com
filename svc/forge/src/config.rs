@@ -6,11 +6,12 @@ use std::{
     sync::{Arc, LazyLock},
 };
 
-use axum::http::{HeaderValue, Uri};
 use lerpz_utils::{
     env::{get_env_from, get_env_parse},
     generate_config,
 };
+
+use axum::http::{HeaderValue, Uri};
 
 /// The environment the server is running in.
 #[derive(strum::EnumString, Debug, Clone, Copy, PartialEq, Eq)]

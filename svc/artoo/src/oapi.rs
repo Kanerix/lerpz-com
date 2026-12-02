@@ -1,6 +1,7 @@
 //! OpenAPI documentation definition for the AI agent HTTP service.
 
 use lerpz_axum::oapi::EntraAuth;
+
 use utoipa::{Modify, OpenApi};
 
 use crate::config::CONFIG;

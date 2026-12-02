@@ -3,9 +3,8 @@ use reqwest::StatusCode;
 use serde::Deserialize;
 use serde_json::Value;
 
-use crate::gateway::{Model, ModelListing, UpstreamError, classify_error};
-
 use super::{Client, Provider};
+use crate::gateway::{Model, ModelListing, UpstreamError, classify_error};
 
 #[derive(Deserialize)]
 struct ModelInfoResponse {

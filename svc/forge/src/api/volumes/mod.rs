@@ -1,5 +1,3 @@
-use crate::state::AppState;
-
 use k8s_openapi::api::core::v1::PersistentVolumeClaim;
 use kube::ResourceExt;
 use serde::Serialize;
@@ -7,6 +5,7 @@ use utoipa::ToSchema;
 use utoipa_axum::{router::OpenApiRouter, routes};
 
 use crate::resources;
+use crate::state::AppState;
 
 mod create;
 mod delete;

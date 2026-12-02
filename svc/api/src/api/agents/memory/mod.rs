@@ -1,5 +1,6 @@
-use axum::http::StatusCode;
 use lerpz_axum::problem::Problem;
+
+use axum::http::StatusCode;
 use serde::Serialize;
 use utoipa::ToSchema;
 use utoipa_axum::{router::OpenApiRouter, routes};

@@ -1,19 +1,19 @@
 use std::collections::{BTreeMap, btree_map};
 
-use axum::{Json, extract::State, http::StatusCode};
 use lerpz_ai::gateway::{Model, ModelListing as _, UpstreamError, litellm::Provider};
 use lerpz_axum::{
     middleware::azure::AzureAccessToken,
     problem::{HandlerResult, Problem, ProblemSchema},
 };
+
+use axum::{Json, extract::State, http::StatusCode};
 use serde_json::json;
 
+use super::ModelResponse;
 use crate::{
     oapi::MODELS_TAG,
     state::{AppState, DatabasePool, OpenAI},
 };
-
-use super::ModelResponse;
 
 #[utoipa::path(
     method(post),

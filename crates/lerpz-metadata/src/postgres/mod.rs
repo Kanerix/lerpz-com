@@ -8,7 +8,6 @@ use crate::{
     error::{Error, Result},
     models::{AnalysisMetadata, GenerationMetadata, Metadata, MetadataUpdates, StorageMetadata},
 };
-
 use rows::{AudioRow, ImageRow, VideoRow};
 
 /// Postgres-side representation of the storage provider.

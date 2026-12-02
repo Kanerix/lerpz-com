@@ -4,12 +4,11 @@ use async_openai::{config::OpenAIConfig, error::OpenAIError, traits::AsyncTryFro
 use serde::Deserialize;
 use serde_json::{Value, json};
 
+use super::{Client, Provider};
 use crate::gateway::{
     ErrorKind, UpstreamError, VideoEvent, VideoGeneration, VideoJob, VideoRequest, VideoStream,
     classify_error, error::classify_openai_error,
 };
-
-use super::{Client, Provider};
 
 const POLL_INTERVAL: Duration = Duration::from_secs(20);
 const MAX_POLL_ATTEMPTS: usize = 90;

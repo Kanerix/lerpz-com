@@ -1,20 +1,16 @@
-use crate::config::CONFIG;
-use crate::forge::ForgeClient;
-use crate::oapi::api_doc;
-use crate::state::AppState;
-
 use std::sync::Arc;
 use std::time::Duration;
 
-use aws_sdk_s3::config::{BehaviorVersion, Credentials, Region};
-use axum::http::Method;
-use axum::response::{Html, IntoResponse, Redirect};
-use axum::{Json, routing::get};
 use lerpz_ai::gateway::litellm::{Client, LiteLLMConfig};
 use lerpz_axum::middleware::azure::AzureConfig;
 use lerpz_axum::middleware::instance::CaptureInstanceLayer;
 use lerpz_axum::oapi::EntraAuth;
 use lerpz_axum::shutdown_signal;
+
+use aws_sdk_s3::config::{BehaviorVersion, Credentials, Region};
+use axum::http::Method;
+use axum::response::{Html, IntoResponse, Redirect};
+use axum::{Json, routing::get};
 use redis::aio::ConnectionManager;
 use scalar_api_reference::scalar_html;
 use secrecy::ExposeSecret;
@@ -25,6 +21,11 @@ use tower_http::trace::TraceLayer;
 use tracing_subscriber::{EnvFilter, layer::SubscriberExt, util::SubscriberInitExt};
 use utoipa::Modify;
 use utoipa_axum::router::OpenApiRouter;
+
+use crate::config::CONFIG;
+use crate::forge::ForgeClient;
+use crate::oapi::api_doc;
+use crate::state::AppState;
 
 mod api;
 mod config;

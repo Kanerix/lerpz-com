@@ -1,10 +1,11 @@
-use axum::{
-    extract::{Path, State},
-    http::StatusCode,
-};
 use lerpz_axum::{
     middleware::azure::AzureAccessToken,
     problem::{HandlerResult, Problem, ProblemSchema},
+};
+
+use axum::{
+    extract::{Path, State},
+    http::StatusCode,
 };
 
 use crate::{

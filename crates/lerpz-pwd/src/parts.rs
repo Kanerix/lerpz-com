@@ -1,5 +1,6 @@
-use regex::Regex;
 use std::{str::FromStr, sync::LazyLock};
+
+use regex::Regex;
 
 use super::{DEFAULT_SCHEME, error::Error};
 
