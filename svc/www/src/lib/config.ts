@@ -7,5 +7,6 @@ export const site = {
     appUrl: "https://app.lerpz.com",
     contactEmail: "kas@lerpz.com",
     portfolioUrl: "https://portfolio.lerpz.com",
+    brandUrl: "https://brand.lerpz.com",
     githubUrl: "https://github.com/kanerix/lerpz-com",
 } as const;

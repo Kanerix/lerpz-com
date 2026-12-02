@@ -9,6 +9,7 @@ const links = [
     { label: "Platform", href: resolve("/#platform") },
     { label: "About", href: resolve("/about") },
     { label: "Contact", href: resolve("/contact") },
+    { label: "Brand centre", href: site.brandUrl, external: true },
     { label: "Portfolio", href: site.portfolioUrl, external: true },
 ];
 </script>
