@@ -206,7 +206,7 @@ For Docker Compose or Kubernetes, set the same values in
 `svc/api/.env.docker`, but use `AWS_S3_ENDPOINT=http://seaweedfs:8333`.
 These credentials are for local development only.
 
-SeaweedFS uses the digest-pinned `ghcr.io/chrislusf/seaweedfs:4.56` image
+SeaweedFS uses the digest-pinned `docker.io/chrislusf/seaweedfs:4.56` image
 with the all-in-one `weed mini` command. The S3 API maps container port 8333
 to host port 6000. The Admin UI is configured on container port 9001 and maps
 to host port 6001, at

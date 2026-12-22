@@ -227,7 +227,7 @@ answers. See [Local Kubernetes](../README.md#local-kubernetes).
 
 ## Local object storage
 
-Compose and Kubernetes use the digest-pinned `ghcr.io/chrislusf/seaweedfs:4.56`
+Compose and Kubernetes use the digest-pinned `docker.io/chrislusf/seaweedfs:4.56`
 image with the all-in-one `weed mini` command. The service is named `seaweedfs`.
 Its S3 API listens on container port 8333, published on host port 6000 in
 Compose. The Admin UI is configured on container port 9001, published on host
