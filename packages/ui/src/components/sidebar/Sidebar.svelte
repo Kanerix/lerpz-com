@@ -68,102 +68,117 @@ function handleDrawerClick(event: MouseEvent) {
 </script>
 
 {#if sidebar.isMobile}
-  <dialog
-    bind:this={sidebar.drawer}
-    aria-label="Workspace navigation"
-    data-slot="sidebar"
-    data-state="expanded"
-    data-collapsible={collapsible}
-    style="width: min(var(--sidebar-width), 100vw);"
-    oncancel={(event) => { event.preventDefault(); sidebar.setOpenMobile(false); }}
-    onclose={() => sidebar.setOpenMobile(false)}
-    onclick={(event) => {
-      if (event.target !== event.currentTarget) {
-        handleDrawerClick(event);
-        return;
-      }
-      const bounds = event.currentTarget.getBoundingClientRect();
-      if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) sidebar.setOpenMobile(false);
-      else handleDrawerClick(event);
-    }}
-    class={cn(
-      "sidebar-drawer group fixed inset-y-0 left-0 z-50 m-0 h-svh max-h-none max-w-none flex-col p-0",
-      "bg-sidebar text-sidebar-foreground",
-      "border-0 border-r border-sidebar-border shadow-xl",
-      className
-    )}
-    {...rest}
-  >
-    <Button variant="ghost" size="icon" class="absolute right-5 top-4.5 z-[60] size-11" aria-label="Close sidebar" onclick={() => sidebar.setOpenMobile(false)}>
-      <Icon icon="fa6-solid:xmark" class="size-5" aria-hidden="true" />
-    </Button>
-    {@render children?.()}
-  </dialog>
-{:else}
-  <aside
-    data-slot="sidebar"
-    data-state={sidebar.state}
-    data-collapsible={collapsible}
-    style="width: {reservedWidth}; min-width: 0;"
-    class={cn(
-      "group peer relative block shrink-0 grow-0",
-      "sticky top-0 h-svh",
-      "text-sidebar-foreground transition-[width] duration-200",
-      isHoverExpanded ? "z-40" : "z-20",
-      className
-    )}
-    onmouseenter={handleEnter}
-    onmouseleave={handleLeave}
-    {...rest}
-  >
-    <div
-      style="width: {visualWidth};"
-      class={cn(
-        "absolute inset-y-0 left-0 flex h-full flex-col bg-sidebar",
-        "border-r border-sidebar-border",
-        "transition-[width,box-shadow] duration-200",
-        isHoverExpanded
-          ? "shadow-[4px_0_24px_-2px_rgba(0,0,0,0.18)]"
-          : "shadow-[1px_0_8px_0_rgba(0,0,0,0.06)]"
-      )}
+    <dialog
+        bind:this={sidebar.drawer}
+        aria-label="Workspace navigation"
+        data-slot="sidebar"
+        data-state="expanded"
+        data-collapsible={collapsible}
+        style="width: min(var(--sidebar-width), 100vw);"
+        oncancel={(event) => {
+            event.preventDefault();
+            sidebar.setOpenMobile(false);
+        }}
+        onclose={() => sidebar.setOpenMobile(false)}
+        onclick={(event) => {
+            if (event.target !== event.currentTarget) {
+                handleDrawerClick(event);
+                return;
+            }
+            const bounds = event.currentTarget.getBoundingClientRect();
+            if (
+                event.clientX < bounds.left ||
+                event.clientX > bounds.right ||
+                event.clientY < bounds.top ||
+                event.clientY > bounds.bottom
+            )
+                sidebar.setOpenMobile(false);
+            else handleDrawerClick(event);
+        }}
+        class={cn(
+            "sidebar-drawer group fixed inset-y-0 left-0 z-50 m-0 h-svh max-h-none max-w-none flex-col p-0",
+            "bg-sidebar text-sidebar-foreground",
+            "border-0 border-r border-sidebar-border shadow-xl",
+            className,
+        )}
+        {...rest}
     >
-      {@render children?.()}
-    </div>
-  </aside>
+        <Button
+            variant="ghost"
+            size="icon"
+            class="absolute right-5 top-4.5 z-[60] size-11"
+            aria-label="Close sidebar"
+            onclick={() => sidebar.setOpenMobile(false)}
+        >
+            <Icon icon="fa6-solid:xmark" class="size-5" aria-hidden="true" />
+        </Button>
+        {@render children?.()}
+    </dialog>
+{:else}
+    <aside
+        data-slot="sidebar"
+        data-state={sidebar.state}
+        data-collapsible={collapsible}
+        style="width: {reservedWidth}; min-width: 0;"
+        class={cn(
+            "group peer relative block shrink-0 grow-0",
+            "sticky top-0 h-svh",
+            "text-sidebar-foreground transition-[width] duration-200",
+            isHoverExpanded ? "z-40" : "z-20",
+            className,
+        )}
+        onmouseenter={handleEnter}
+        onmouseleave={handleLeave}
+        {...rest}
+    >
+        <div
+            style="width: {visualWidth};"
+            class={cn(
+                "absolute inset-y-0 left-0 flex h-full flex-col bg-sidebar",
+                "border-r border-sidebar-border",
+                "transition-[width,box-shadow] duration-200",
+                isHoverExpanded
+                    ? "shadow-[4px_0_24px_-2px_rgba(0,0,0,0.18)]"
+                    : "shadow-[1px_0_8px_0_rgba(0,0,0,0.06)]",
+            )}
+        >
+            {@render children?.()}
+        </div>
+    </aside>
 {/if}
 
 <style>
-  .sidebar-drawer {
+.sidebar-drawer {
     display: none;
     opacity: 0;
     transform: translateX(-100%);
-  }
+}
 
-  .sidebar-drawer[open] {
+.sidebar-drawer[open] {
     display: flex;
     opacity: 1;
     transform: translateX(0);
-  }
+}
 
-  .sidebar-drawer::backdrop {
+.sidebar-drawer::backdrop {
     background: color-mix(in srgb, var(--overlay) 65%, transparent);
     backdrop-filter: blur(4px);
-  }
+}
 
-  @media (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) {
     .sidebar-drawer {
-      transition:
-        transform var(--duration-normal) var(--ease-out),
-        opacity var(--duration-normal),
-        display var(--duration-normal) allow-discrete,
-        overlay var(--duration-normal) allow-discrete;
+        transition:
+            transform var(--duration-normal) var(--ease-out),
+            opacity var(--duration-normal),
+            display var(--duration-normal) allow-discrete,
+            overlay var(--duration-normal) allow-discrete;
     }
 
     @starting-style {
-      .sidebar-drawer[open] {
-        opacity: 0;
-        transform: translateX(-100%);
-      }
+        .sidebar-drawer[open] {
+            opacity: 0;
+            transform: translateX(-100%);
+        }
     }
-  }
+}
 </style>

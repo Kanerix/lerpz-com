@@ -11,9 +11,9 @@ let {
 </script>
 
 <Popover.CloseTrigger
-  data-slot="popover-close"
-  class={cn("cursor-pointer", className)}
-  {...rest}
+    data-slot="popover-close"
+    class={cn("cursor-pointer", className)}
+    {...rest}
 >
-  {@render children?.()}
+    {@render children?.()}
 </Popover.CloseTrigger>

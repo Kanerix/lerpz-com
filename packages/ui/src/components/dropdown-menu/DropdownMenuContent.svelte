@@ -19,21 +19,21 @@ const portalContainer = $derived(
 </script>
 
 {#key portalContainer}
-<Portal container={portalContainer}>
-  <Menu.Positioner class="isolate z-50">
-    <Menu.Content
-      data-slot="dropdown-menu-content"
-      class={cn(
-        "z-50 min-w-48 p-1 bg-popover text-popover-foreground",
-        "rounded-lg border shadow-2xl outline-none",
-        "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
-        "data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
-        className
-      )}
-      {...rest}
-    >
-      {@render children?.()}
-    </Menu.Content>
-  </Menu.Positioner>
-</Portal>
+    <Portal container={portalContainer}>
+        <Menu.Positioner class="isolate z-50">
+            <Menu.Content
+                data-slot="dropdown-menu-content"
+                class={cn(
+                    "z-50 min-w-48 p-1 bg-popover text-popover-foreground",
+                    "rounded-lg border shadow-2xl outline-none",
+                    "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
+                    "data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
+                    className,
+                )}
+                {...rest}
+            >
+                {@render children?.()}
+            </Menu.Content>
+        </Menu.Positioner>
+    </Portal>
 {/key}

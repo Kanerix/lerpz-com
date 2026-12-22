@@ -11,9 +11,9 @@ let {
 </script>
 
 <Dialog.Description
-  data-slot="dialog-description"
-  class={cn("text-sm text-muted-foreground", className)}
-  {...rest}
+    data-slot="dialog-description"
+    class={cn("text-sm text-muted-foreground", className)}
+    {...rest}
 >
-  {@render children?.()}
+    {@render children?.()}
 </Dialog.Description>

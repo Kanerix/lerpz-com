@@ -8,6 +8,10 @@ let { children }: { children: Snippet } = $props();
 </script>
 
 <SiteShell {children}>
-  {#snippet header()}<Header />{/snippet}
-  {#snippet footer()}<Footer />{/snippet}
+    {#snippet header()}
+        <Header />
+    {/snippet}
+    {#snippet footer()}
+        <Footer />
+    {/snippet}
 </SiteShell>

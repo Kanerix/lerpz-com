@@ -36,40 +36,71 @@ const tools = [
 ];
 </script>
 
-<section id="tools" class="reveal flex scroll-mt-24 flex-col gap-10 border-t border-border py-16 md:py-24">
-  <div class="grid gap-6 md:grid-cols-2 md:items-end">
-    <div class="flex flex-col gap-4">
-      <p class="section-label">01 / From thought to first draft</p>
-      <h2 class="section-heading max-w-lg">One workspace.<br />Room to explore.</h2>
+<section
+    id="tools"
+    class="reveal flex scroll-mt-24 flex-col gap-10 border-t border-border py-16 md:py-24"
+>
+    <div class="grid gap-6 md:grid-cols-2 md:items-end">
+        <div class="flex flex-col gap-4">
+            <p class="section-label">01 / From thought to first draft</p>
+            <h2 class="section-heading max-w-lg">
+                One workspace.<br>Room to explore.
+            </h2>
+        </div>
+        <p
+            class="max-w-md text-base leading-relaxed text-muted-foreground md:justify-self-end"
+        >
+            The same tools and models for everyone in your organisation. Choose
+            a starting point and make something of your own.
+        </p>
     </div>
-    <p class="max-w-md text-base leading-relaxed text-muted-foreground md:justify-self-end">
-      The same tools and models for everyone in your organisation.
-      Choose a starting point and make something of your own.
-    </p>
-  </div>
-  <div class="grid gap-5 md:grid-cols-3">
-    {#each tools as tool (tool.name)}
-      <Card class="surface-interactive overflow-hidden rounded-2xl bg-card">
-
-        <CardContent class="flex flex-1 flex-col gap-5 p-6">
-          <div class="flex items-center justify-between gap-3">
-            <span class="section-label flex items-center gap-2"><Icon icon={tool.icon} class="size-3.5" />{tool.name}</span>
-            <Badge variant="outline">{tool.badge}</Badge>
-          </div>
-          <h3 class="text-xl font-semibold tracking-tight">{tool.title}</h3>
-          <p class="flex-1 text-sm leading-relaxed text-muted-foreground">{tool.description}</p>
-          <Button variant="ghost" href={tool.href} class="w-fit px-0 hover:bg-transparent">
-            Open {tool.name.toLowerCase()} <Icon icon="fa6-solid:arrow-right" class="size-3.5" />
-          </Button>
-        </CardContent>
-      </Card>
-    {/each}
-  </div>
-  <div class="flex flex-col justify-between gap-4 border-y border-border py-6 sm:flex-row sm:items-center">
-    <div class="flex flex-col gap-1">
-      <h3 class="text-base font-medium">Already have an image?</h3>
-      <p class="text-sm text-muted-foreground">Ask questions about it with image analysis.</p>
+    <div class="grid gap-5 md:grid-cols-3">
+        {#each tools as tool (tool.name)}
+            <Card
+                class="surface-interactive overflow-hidden rounded-2xl bg-card"
+            >
+                <CardContent class="flex flex-1 flex-col gap-5 p-6">
+                    <div class="flex items-center justify-between gap-3">
+                        <span class="section-label flex items-center gap-2"
+                            ><Icon
+                                icon={tool.icon}
+                                class="size-3.5"
+                            />{tool.name}</span
+                        >
+                        <Badge variant="outline">{tool.badge}</Badge>
+                    </div>
+                    <h3 class="text-xl font-semibold tracking-tight">
+                        {tool.title}
+                    </h3>
+                    <p
+                        class="flex-1 text-sm leading-relaxed text-muted-foreground"
+                    >
+                        {tool.description}
+                    </p>
+                    <Button
+                        variant="ghost"
+                        href={tool.href}
+                        class="w-fit px-0 hover:bg-transparent"
+                    >
+                        Open {tool.name.toLowerCase()}
+                        <Icon icon="fa6-solid:arrow-right" class="size-3.5" />
+                    </Button>
+                </CardContent>
+            </Card>
+        {/each}
     </div>
-    <Button variant="outline" href="/ai/images/analysis">Analyse an image <Icon icon="fa6-solid:arrow-right" class="size-3.5" /></Button>
-  </div>
+    <div
+        class="flex flex-col justify-between gap-4 border-y border-border py-6 sm:flex-row sm:items-center"
+    >
+        <div class="flex flex-col gap-1">
+            <h3 class="text-base font-medium">Already have an image?</h3>
+            <p class="text-sm text-muted-foreground">
+                Ask questions about it with image analysis.
+            </p>
+        </div>
+        <Button variant="outline" href="/ai/images/analysis"
+            >Analyse an image
+            <Icon icon="fa6-solid:arrow-right" class="size-3.5" /></Button
+        >
+    </div>
 </section>

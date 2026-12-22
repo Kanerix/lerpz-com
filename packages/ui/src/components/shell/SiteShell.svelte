@@ -14,11 +14,22 @@ let {
 </script>
 
 <SkipLink targetId={mainId} />
-<div data-slot="site-shell" class={cn("relative flex min-h-svh min-w-0 flex-col bg-background text-foreground", className)}>
-  {@render header()}
-  {@render notice?.()}
-  <main id={mainId} tabindex="-1" data-slot="site-shell-main" class="mx-auto w-full min-w-0 max-w-6xl flex-1 scroll-mt-24 px-5 sm:px-8">
-    {@render children()}
-  </main>
-  {@render footer?.()}
+<div
+    data-slot="site-shell"
+    class={cn(
+        "relative flex min-h-svh min-w-0 flex-col bg-background text-foreground",
+        className,
+    )}
+>
+    {@render header()}
+    {@render notice?.()}
+    <main
+        id={mainId}
+        tabindex="-1"
+        data-slot="site-shell-main"
+        class="mx-auto w-full min-w-0 max-w-6xl flex-1 scroll-mt-24 px-5 sm:px-8"
+    >
+        {@render children()}
+    </main>
+    {@render footer?.()}
 </div>

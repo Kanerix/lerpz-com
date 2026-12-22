@@ -24,6 +24,4 @@ const positioning = $derived({
 });
 </script>
 
-<Menu.Root {positioning} {...rest}>
-  {@render children?.()}
-</Menu.Root>
+<Menu.Root {positioning} {...rest}> {@render children?.()} </Menu.Root>

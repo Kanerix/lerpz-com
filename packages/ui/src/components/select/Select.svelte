@@ -34,10 +34,11 @@ const positioning = $derived({
 </script>
 
 <Select.Root
-  {collection}
-  value={selectValue}
-  {positioning}
-  onValueChange={(details: { value: string[] }) => onValueChange?.(details.value[0] ?? null)}
+    {collection}
+    value={selectValue}
+    {positioning}
+    onValueChange={(details: { value: string[] }) =>
+        onValueChange?.(details.value[0] ?? null)}
 >
-  {@render children?.()}
+    {@render children?.()}
 </Select.Root>

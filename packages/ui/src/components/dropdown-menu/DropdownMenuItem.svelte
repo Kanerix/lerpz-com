@@ -25,21 +25,21 @@ const uid = $props.id();
 </script>
 
 <Menu.Item
-  data-slot="dropdown-menu-item"
-  value={value ?? uid}
-  {disabled}
-  {onclick}
-  class={cn(
-    "relative flex items-center gap-2 px-3 py-2 text-sm",
-    "cursor-pointer select-none rounded-lg outline-none transition-colors",
-    "[&_svg]:pointer-events-none [&_svg]:shrink-0",
-    "[&_svg:not([class*='size-'])]:size-4",
-    "focus:bg-accent focus:text-accent-foreground",
-    "hover:bg-accent hover:text-accent-foreground",
-    "data-disabled:pointer-events-none data-disabled:opacity-50",
-    className
-  )}
-  {...rest}
+    data-slot="dropdown-menu-item"
+    value={value ?? uid}
+    {disabled}
+    {onclick}
+    class={cn(
+        "relative flex items-center gap-2 px-3 py-2 text-sm",
+        "cursor-pointer select-none rounded-lg outline-none transition-colors",
+        "[&_svg]:pointer-events-none [&_svg]:shrink-0",
+        "[&_svg:not([class*='size-'])]:size-4",
+        "focus:bg-accent focus:text-accent-foreground",
+        "hover:bg-accent hover:text-accent-foreground",
+        "data-disabled:pointer-events-none data-disabled:opacity-50",
+        className,
+    )}
+    {...rest}
 >
-  {@render children?.()}
+    {@render children?.()}
 </Menu.Item>

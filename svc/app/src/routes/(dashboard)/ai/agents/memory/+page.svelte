@@ -126,125 +126,194 @@ async function confirmDelete() {
 </script>
 
 <ScrollArea class="h-full" orientation="vertical">
-  <div class="mx-auto flex w-full max-w-3xl flex-col gap-8 px-4 py-8">
-    <header class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-      <div class="flex flex-col gap-1">
-        <h1 class="text-2xl font-semibold tracking-tight">Agent memory</h1>
-        <p class="text-sm text-muted-foreground">
-          Saved memory for your agents. Deleting an agent keeps its memory.
-        </p>
-      </div>
-      <Button
-        variant="outline"
-        disabled={!enabled || memoryQuery.isFetching || deleting}
-        onclick={refresh}
-      >
-        {memoryQuery.isFetching ? "Refreshing…" : "Refresh"}
-      </Button>
-    </header>
+    <div class="mx-auto flex w-full max-w-3xl flex-col gap-8 px-4 py-8">
+        <header
+            class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"
+        >
+            <div class="flex flex-col gap-1">
+                <h1 class="text-2xl font-semibold tracking-tight">
+                    Agent memory
+                </h1>
+                <p class="text-sm text-muted-foreground">
+                    Saved memory for your agents. Deleting an agent keeps its
+                    memory.
+                </p>
+            </div>
+            <Button
+                variant="outline"
+                disabled={!enabled || memoryQuery.isFetching || deleting}
+                onclick={refresh}
+            >
+                {memoryQuery.isFetching ? "Refreshing…" : "Refresh"}
+            </Button>
+        </header>
 
-    {#if !enabled}
-      <p class="text-sm text-muted-foreground" role="status">Sign in to manage agent memory.</p>
-    {:else}
-      <section class="flex flex-col gap-4" aria-labelledby="memory-heading">
-        <h2 id="memory-heading">Agent memory</h2>
-        {#if memoryQuery.isError}
-          <div role="alert">
-            <ErrorState
-              compact
-              title={memoryQuery.data ? "Couldn't refresh agent memory" : "Couldn't load agent memory"}
-              description={memoryQuery.data ? "The last fetched data is shown below and may be out of date. Refresh before deleting memory." : "Refresh to try again."}
-              onRetry={refresh}
-              retrying={memoryQuery.isFetching || deleting}
-              retryLabel="Refresh"
-            />
-          </div>
-        {/if}
+        {#if !enabled}
+            <p class="text-sm text-muted-foreground" role="status">
+                Sign in to manage agent memory.
+            </p>
+        {:else}
+            <section
+                class="flex flex-col gap-4"
+                aria-labelledby="memory-heading"
+            >
+                <h2 id="memory-heading">Agent memory</h2>
+                {#if memoryQuery.isError}
+                    <div role="alert">
+                        <ErrorState
+                            compact
+                            title={memoryQuery.data
+                                ? "Couldn't refresh agent memory"
+                                : "Couldn't load agent memory"}
+                            description={memoryQuery.data
+                                ? "The last fetched data is shown below and may be out of date. Refresh before deleting memory."
+                                : "Refresh to try again."}
+                            onRetry={refresh}
+                            retrying={memoryQuery.isFetching || deleting}
+                            retryLabel="Refresh"
+                        />
+                    </div>
+                {/if}
 
-        {#if memoryQuery.isPending}
-          <p class="text-sm text-muted-foreground" role="status">Loading agent memory…</p>
-        {:else if memoryQuery.data && memories.length === 0}
-          <p class="border-t border-border py-8 text-sm text-muted-foreground">
-            {memoryQuery.isError ? "The last fetched list contained no agent memory." : "No saved memory. Enable memory when creating an agent to keep its data."}
-          </p>
-        {:else if memories.length > 0}
-          <ul class="flex flex-col divide-y divide-border border-y border-border">
-            {#each memories as memory (memory.agent_name)}
-              {@const blockReason = deletionBlockReason(memory)}
-              <li class="flex min-w-0 flex-col gap-4 py-6">
-                <div class="flex flex-wrap items-center gap-2">
-                  <h3 class="min-w-0 break-all text-sm font-semibold">{memory.agent_name}</h3>
-                  <Badge variant="outline" class="capitalize">{memory.status.replaceAll("_", " ")}</Badge>
-                </div>
-                <dl class="grid min-w-0 gap-3 text-sm sm:grid-cols-2">
-                  <div class="flex min-w-0 flex-col gap-1">
-                    <dt class="text-muted-foreground">Usage</dt>
-                    <dd>{memory.in_use ? "In use" : "Not in use"}</dd>
-                  </div>
-                  <div class="flex min-w-0 flex-col gap-1">
-                    <dt class="text-muted-foreground">Created</dt>
-                    <dd>{memory.created_at ? formatDate(memory.created_at) : "Not reported"}</dd>
-                  </div>
-                </dl>
-                <div class="flex flex-col items-start gap-2">
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    disabled={deleting || blockReason !== null}
-                    aria-describedby={blockReason ? `delete-block-${memory.agent_name}` : undefined}
-                    onclick={() => (pendingDelete = memory)}
-                  >
-                    Delete memory
-                  </Button>
-                  {#if blockReason}
-                    <p id={`delete-block-${memory.agent_name}`} class="break-words text-xs text-muted-foreground">{blockReason}</p>
-                  {/if}
-                </div>
-              </li>
-            {/each}
-          </ul>
+                {#if memoryQuery.isPending}
+                    <p class="text-sm text-muted-foreground" role="status">
+                        Loading agent memory…
+                    </p>
+                {:else if memoryQuery.data && memories.length === 0}
+                    <p
+                        class="border-t border-border py-8 text-sm text-muted-foreground"
+                    >
+                        {memoryQuery.isError
+                            ? "The last fetched list contained no agent memory."
+                            : "No saved memory. Enable memory when creating an agent to keep its data."}
+                    </p>
+                {:else if memories.length > 0}
+                    <ul
+                        class="flex flex-col divide-y divide-border border-y border-border"
+                    >
+                        {#each memories as memory (memory.agent_name)}
+                            {@const blockReason = deletionBlockReason(memory)}
+                            <li class="flex min-w-0 flex-col gap-4 py-6">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h3
+                                        class="min-w-0 break-all text-sm font-semibold"
+                                    >
+                                        {memory.agent_name}
+                                    </h3>
+                                    <Badge variant="outline" class="capitalize"
+                                        >{memory.status.replaceAll(
+                                            "_",
+                                            " ",
+                                        )}</Badge
+                                    >
+                                </div>
+                                <dl
+                                    class="grid min-w-0 gap-3 text-sm sm:grid-cols-2"
+                                >
+                                    <div class="flex min-w-0 flex-col gap-1">
+                                        <dt class="text-muted-foreground">
+                                            Usage
+                                        </dt>
+                                        <dd>
+                                            {memory.in_use
+                                                ? "In use"
+                                                : "Not in use"}
+                                        </dd>
+                                    </div>
+                                    <div class="flex min-w-0 flex-col gap-1">
+                                        <dt class="text-muted-foreground">
+                                            Created
+                                        </dt>
+                                        <dd>
+                                            {memory.created_at
+                                                ? formatDate(memory.created_at)
+                                                : "Not reported"}
+                                        </dd>
+                                    </div>
+                                </dl>
+                                <div class="flex flex-col items-start gap-2">
+                                    <Button
+                                        variant="outline"
+                                        size="sm"
+                                        disabled={deleting ||
+                                            blockReason !== null}
+                                        aria-describedby={blockReason
+                                            ? `delete-block-${memory.agent_name}`
+                                            : undefined}
+                                        onclick={() => (pendingDelete = memory)}
+                                    >
+                                        Delete memory
+                                    </Button>
+                                    {#if blockReason}
+                                        <p
+                                            id={`delete-block-${memory.agent_name}`}
+                                            class="break-words text-xs text-muted-foreground"
+                                        >
+                                            {blockReason}
+                                        </p>
+                                    {/if}
+                                </div>
+                            </li>
+                        {/each}
+                    </ul>
+                {/if}
+            </section>
         {/if}
-      </section>
-    {/if}
-  </div>
+    </div>
 </ScrollArea>
 
 <Dialog
-  role="alertdialog"
-  open={pendingDelete !== null}
-  closeOnEscape={!deleting}
-  closeOnInteractOutside={!deleting}
-  onOpenChange={(details: { open: boolean }) => { if (!details.open) cancelDelete(); }}
+    role="alertdialog"
+    open={pendingDelete !== null}
+    closeOnEscape={!deleting}
+    closeOnInteractOutside={!deleting}
+    onOpenChange={(details: { open: boolean }) => {
+        if (!details.open) cancelDelete();
+    }}
 >
-  <DialogBackdrop />
-  <DialogPositioner>
-    <DialogContent class="max-h-[85vh] w-full max-w-md overflow-y-auto">
-      <div class="flex flex-col gap-4 p-6">
-        <DialogTitle>Delete agent memory?</DialogTitle>
-        <DialogDescription class="break-words">
-          Delete saved memory for {pendingDelete?.agent_name}? This can permanently destroy its stored data.
-          Deletion cannot be undone here.
-        </DialogDescription>
-        <p class="text-sm text-muted-foreground">
-          We will check that the memory is not in use before requesting deletion.
-        </p>
-        {#if pendingDelete && !deleting}
-          {@const blockReason = deletionBlockReason(pendingDelete)}
-          {#if blockReason}
-            <p class="break-words text-sm text-destructive" role="status">{blockReason}</p>
-          {/if}
-        {/if}
-        <div class="flex flex-wrap justify-end gap-2">
-          <Button variant="outline" disabled={deleting} onclick={cancelDelete}>Cancel</Button>
-          <Button
-            variant="destructive"
-            disabled={deleting || !pendingDelete || deletionBlockReason(pendingDelete) !== null}
-            onclick={confirmDelete}
-          >
-            {deleting ? "Checking and deleting…" : "Delete memory"}
-          </Button>
-        </div>
-      </div>
-    </DialogContent>
-  </DialogPositioner>
+    <DialogBackdrop />
+    <DialogPositioner>
+        <DialogContent class="max-h-[85vh] w-full max-w-md overflow-y-auto">
+            <div class="flex flex-col gap-4 p-6">
+                <DialogTitle>Delete agent memory?</DialogTitle>
+                <DialogDescription class="break-words">
+                    Delete saved memory for {pendingDelete?.agent_name}? This
+                    can permanently destroy its stored data. Deletion cannot be
+                    undone here.
+                </DialogDescription>
+                <p class="text-sm text-muted-foreground">
+                    We will check that the memory is not in use before
+                    requesting deletion.
+                </p>
+                {#if pendingDelete && !deleting}
+                    {@const blockReason = deletionBlockReason(pendingDelete)}
+                    {#if blockReason}
+                        <p
+                            class="break-words text-sm text-destructive"
+                            role="status"
+                        >
+                            {blockReason}
+                        </p>
+                    {/if}
+                {/if}
+                <div class="flex flex-wrap justify-end gap-2">
+                    <Button
+                        variant="outline"
+                        disabled={deleting}
+                        onclick={cancelDelete}
+                        >Cancel</Button
+                    >
+                    <Button
+                        variant="destructive"
+                        disabled={deleting ||
+                            !pendingDelete ||
+                            deletionBlockReason(pendingDelete) !== null}
+                        onclick={confirmDelete}
+                    >
+                        {deleting ? "Checking and deleting…" : "Delete memory"}
+                    </Button>
+                </div>
+            </div>
+        </DialogContent>
+    </DialogPositioner>
 </Dialog>

@@ -19,9 +19,9 @@ $effect(() => {
 </script>
 
 {#if msalStore.inProgress !== InteractionStatus.None}
-  <LoadingPage />
+    <LoadingPage />
 {:else if msalStore.accounts.length === 0}
-  <LoadingPage />
+    <LoadingPage />
 {:else}
-  <AppShell {children} />
+    <AppShell {children} />
 {/if}

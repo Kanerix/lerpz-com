@@ -24,14 +24,14 @@ $effect(() => {
 </script>
 
 <div class={cn("relative inline-grid whitespace-nowrap", className)}>
-  {#key currentIndex}
-    <span
-      class="col-start-1 row-start-1"
-      in:fly={{ y: 20, duration: 300 }}
-      out:fly={{ y: -20, duration: 300 }}
-      style="display: inline-block;"
-    >
-      {items[currentIndex]}
-    </span>
-  {/key}
+    {#key currentIndex}
+        <span
+            class="col-start-1 row-start-1"
+            in:fly={{ y: 20, duration: 300 }}
+            out:fly={{ y: -20, duration: 300 }}
+            style="display: inline-block;"
+        >
+            {items[currentIndex]}
+        </span>
+    {/key}
 </div>

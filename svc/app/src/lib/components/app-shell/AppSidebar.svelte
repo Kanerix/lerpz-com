@@ -105,27 +105,33 @@ const visiblePages = $derived(
 </script>
 
 <WorkspaceSidebar
-  name="Lerpz AI"
-  homeHref="/ai/chats"
-  currentPath={page.url.pathname}
-  navigation={categories}
-  secondary={resourcesOpen ? visiblePages : []}
-  action={{ label: "New chat", href: "/ai/chats", icon: "fa6-solid:plus" }}
+    name="Lerpz AI"
+    homeHref="/ai/chats"
+    currentPath={page.url.pathname}
+    navigation={categories}
+    secondary={resourcesOpen ? visiblePages : []}
+    action={{ label: "New chat", href: "/ai/chats", icon: "fa6-solid:plus" }}
 >
-  {#snippet recent()}
-    <SidebarChats />
-  {/snippet}
-  {#snippet account()}
-    <Button
-      variant="ghost"
-      size="xs"
-      class="h-5 min-h-0 -mx-3 -mt-3 max-w-none self-stretch rounded-none border-0 p-0 text-muted-foreground group-data-[state=collapsed]:m-0 pointer-coarse:h-6"
-      aria-label={resourcesOpen ? "Hide resources" : "Show resources"}
-      aria-expanded={resourcesOpen}
-      onclick={() => (resourcesOpen = !resourcesOpen)}
-    >
-      <Icon icon={resourcesOpen ? "fa6-solid:caret-down" : "fa6-solid:caret-up"} class="size-4" aria-hidden="true" />
-    </Button>
-    <UserInfo />
-  {/snippet}
+    {#snippet recent()}
+        <SidebarChats />
+    {/snippet}
+    {#snippet account()}
+        <Button
+            variant="ghost"
+            size="xs"
+            class="h-5 min-h-0 -mx-3 -mt-3 max-w-none self-stretch rounded-none border-0 p-0 text-muted-foreground group-data-[state=collapsed]:m-0 pointer-coarse:h-6"
+            aria-label={resourcesOpen ? "Hide resources" : "Show resources"}
+            aria-expanded={resourcesOpen}
+            onclick={() => (resourcesOpen = !resourcesOpen)}
+        >
+            <Icon
+                icon={resourcesOpen
+                    ? "fa6-solid:caret-down"
+                    : "fa6-solid:caret-up"}
+                class="size-4"
+                aria-hidden="true"
+            />
+        </Button>
+        <UserInfo />
+    {/snippet}
 </WorkspaceSidebar>

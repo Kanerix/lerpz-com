@@ -11,9 +11,9 @@ let {
 </script>
 
 <Menu.Trigger
-  data-slot="dropdown-menu-trigger"
-  class={cn("cursor-pointer", className)}
-  {...rest}
+    data-slot="dropdown-menu-trigger"
+    class={cn("cursor-pointer", className)}
+    {...rest}
 >
-  {@render children?.()}
+    {@render children?.()}
 </Menu.Trigger>

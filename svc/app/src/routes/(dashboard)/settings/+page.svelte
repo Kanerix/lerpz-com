@@ -76,139 +76,177 @@ async function save(event: SubmitEvent) {
 </script>
 
 <ScrollArea class="h-full" orientation="vertical">
-<div class="mx-auto flex w-full max-w-2xl flex-col gap-8 px-4 py-8">
-  <header class="flex items-center gap-3">
-    <Icon icon="fa6-solid:gear" class="size-6 text-primary" />
-    <div class="flex flex-col gap-1">
-      <h1 class="text-2xl font-semibold tracking-tight">Settings</h1>
-      <p class="text-sm text-muted-foreground">
-        Manage your profile, appearance and notification preferences.
-      </p>
+    <div class="mx-auto flex w-full max-w-2xl flex-col gap-8 px-4 py-8">
+        <header class="flex items-center gap-3">
+            <Icon icon="fa6-solid:gear" class="size-6 text-primary" />
+            <div class="flex flex-col gap-1">
+                <h1 class="text-2xl font-semibold tracking-tight">Settings</h1>
+                <p class="text-sm text-muted-foreground">
+                    Manage your profile, appearance and notification
+                    preferences.
+                </p>
+            </div>
+        </header>
+
+        <form class="flex flex-col gap-8" onsubmit={save}>
+            <!-- Profile -->
+            <section class="flex flex-col gap-4">
+                <h2
+                    class="text-sm font-semibold uppercase tracking-wide text-muted-foreground"
+                >
+                    Profile
+                </h2>
+
+                <div class="flex items-center gap-4">
+                    <UserAvatar size="lg" />
+                    <div class="flex min-w-0 flex-col">
+                        <span class="truncate text-sm font-medium"
+                            >{account?.name}</span
+                        >
+                        <span class="truncate text-xs text-muted-foreground"
+                            >{account?.username}</span
+                        >
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-2">
+                    <label for="email" class="text-sm font-medium">Email</label>
+                    <Input
+                        id="email"
+                        value={account?.username ?? ""}
+                        disabled
+                        readonly
+                    />
+                    <p class="text-xs text-muted-foreground">
+                        Your profile is managed by your organisation and can't
+                        be changed here.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Appearance -->
+            <section class="flex flex-col gap-4">
+                <div class="flex flex-col gap-1">
+                    <h2
+                        class="text-sm font-semibold uppercase tracking-wide text-muted-foreground"
+                    >
+                        Appearance
+                    </h2>
+                    <p class="text-xs text-muted-foreground">
+                        Choose how Lerpz looks. System follows your device
+                        setting.
+                    </p>
+                </div>
+
+                <div class="flex flex-col gap-2">
+                    <label for="theme-preference" class="text-sm font-medium"
+                        >Theme</label
+                    >
+                    <select
+                        id="theme-preference"
+                        name="theme"
+                        value={$userPrefersMode}
+                        onchange={(event) =>
+                            setTheme(event.currentTarget.value)}
+                        class="min-h-11 w-full rounded-lg border border-input bg-input/30 px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-ring sm:w-60"
+                    >
+                        {#each themeOptions as option (option.value)}
+                            <option value={option.value}>{option.label}</option>
+                        {/each}
+                    </select>
+                </div>
+            </section>
+
+            <!-- Notifications -->
+            <section class="flex flex-col gap-4">
+                <h2
+                    class="text-sm font-semibold uppercase tracking-wide text-muted-foreground"
+                >
+                    Notifications
+                </h2>
+
+                <div class="flex flex-col divide-y rounded-xl border">
+                    {#each notifications as item (item.id)}
+                        <div class="flex items-start justify-between gap-4 p-4">
+                            <span class="flex flex-col gap-0.5">
+                                <label
+                                    id={`notification-${item.id}-label`}
+                                    for={`notification-${item.id}`}
+                                    class="flex min-h-11 cursor-pointer items-center text-sm font-medium"
+                                    >{item.title}</label
+                                >
+                                <span
+                                    id={`notification-${item.id}-description`}
+                                    class="text-xs text-muted-foreground"
+                                    >{item.description}</span
+                                >
+                            </span>
+                            <button
+                                id={`notification-${item.id}`}
+                                type="button"
+                                role="switch"
+                                aria-labelledby={`notification-${item.id}-label`}
+                                aria-describedby={`notification-${item.id}-description`}
+                                aria-checked={item.enabled}
+                                onclick={() => (item.enabled = !item.enabled)}
+                                class="relative mt-0.5 inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring pointer-coarse:before:absolute pointer-coarse:before:-inset-y-2.5 pointer-coarse:before:inset-x-0
+                {item.enabled ? "bg-primary" : "bg-input"}"
+                            >
+                                <span
+                                    class="inline-block size-5 translate-x-0.5 rounded-full bg-background shadow transition-transform
+                  {item.enabled ? "translate-x-[22px]" : ""}"
+                                ></span>
+                            </button>
+                        </div>
+                    {/each}
+                </div>
+            </section>
+
+            <!-- Danger zone -->
+            <section class="flex flex-col gap-4">
+                <h2
+                    class="text-sm font-semibold uppercase tracking-wide text-muted-foreground"
+                >
+                    Account
+                </h2>
+                <div
+                    class="flex flex-col gap-3 rounded-xl border border-destructive/40 p-4 sm:flex-row sm:items-center sm:justify-between"
+                >
+                    <div class="flex flex-col gap-0.5">
+                        <span class="text-sm font-medium">Sign out</span>
+                        <span class="text-xs text-muted-foreground">
+                            End your session on this device.
+                        </span>
+                    </div>
+                    <Button
+                        type="button"
+                        variant="outline"
+                        class="text-destructive hover:text-destructive"
+                        onclick={() => msalStore.logoutRedirect()}
+                    >
+                        <Icon
+                            icon="fa6-solid:right-from-bracket"
+                            class="size-4"
+                        />
+                        Sign out
+                    </Button>
+                </div>
+            </section>
+
+            <div class="flex items-center justify-end gap-3 border-t pt-6">
+                <Button type="submit" disabled={saving}>
+                    {#if saving}
+                        <Icon
+                            icon="fa6-solid:spinner"
+                            class="size-4 animate-spin"
+                        />
+                        Saving…
+                    {:else}
+                        <Icon icon="fa6-solid:check" class="size-4" />
+                        Save changes
+                    {/if}
+                </Button>
+            </div>
+        </form>
     </div>
-  </header>
-
-  <form class="flex flex-col gap-8" onsubmit={save}>
-    <!-- Profile -->
-    <section class="flex flex-col gap-4">
-      <h2 class="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-        Profile
-      </h2>
-
-      <div class="flex items-center gap-4">
-        <UserAvatar size="lg" />
-        <div class="flex min-w-0 flex-col">
-          <span class="truncate text-sm font-medium">{account?.name}</span>
-          <span class="truncate text-xs text-muted-foreground">{account?.username}</span>
-        </div>
-      </div>
-
-      <div class="flex flex-col gap-2">
-        <label for="email" class="text-sm font-medium">Email</label>
-        <Input id="email" value={account?.username ?? ""} disabled readonly />
-        <p class="text-xs text-muted-foreground">
-          Your profile is managed by your organisation and can't be changed here.
-        </p>
-      </div>
-    </section>
-
-    <!-- Appearance -->
-    <section class="flex flex-col gap-4">
-      <div class="flex flex-col gap-1">
-        <h2 class="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-          Appearance
-        </h2>
-        <p class="text-xs text-muted-foreground">
-          Choose how Lerpz looks. System follows your device setting.
-        </p>
-      </div>
-
-      <div class="flex flex-col gap-2">
-        <label for="theme-preference" class="text-sm font-medium">Theme</label>
-        <select
-          id="theme-preference"
-          name="theme"
-          value={$userPrefersMode}
-
-          onchange={(event) => setTheme(event.currentTarget.value)}
-          class="min-h-11 w-full rounded-lg border border-input bg-input/30 px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-ring sm:w-60"
-        >
-          {#each themeOptions as option (option.value)}
-            <option value={option.value}>{option.label}</option>
-          {/each}
-        </select>
-      </div>
-    </section>
-
-    <!-- Notifications -->
-    <section class="flex flex-col gap-4">
-      <h2 class="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-        Notifications
-      </h2>
-
-      <div class="flex flex-col divide-y rounded-xl border">
-        {#each notifications as item (item.id)}
-          <div class="flex items-start justify-between gap-4 p-4">
-            <span class="flex flex-col gap-0.5">
-              <label id={`notification-${item.id}-label`} for={`notification-${item.id}`} class="flex min-h-11 cursor-pointer items-center text-sm font-medium">{item.title}</label>
-              <span id={`notification-${item.id}-description`} class="text-xs text-muted-foreground">{item.description}</span>
-            </span>
-            <button
-              id={`notification-${item.id}`}
-              type="button"
-              role="switch"
-              aria-labelledby={`notification-${item.id}-label`}
-              aria-describedby={`notification-${item.id}-description`}
-              aria-checked={item.enabled}
-
-              onclick={() => (item.enabled = !item.enabled)}
-              class="relative mt-0.5 inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring pointer-coarse:before:absolute pointer-coarse:before:-inset-y-2.5 pointer-coarse:before:inset-x-0
-                {item.enabled ? 'bg-primary' : 'bg-input'}"
-            >
-              <span
-                class="inline-block size-5 translate-x-0.5 rounded-full bg-background shadow transition-transform
-                  {item.enabled ? 'translate-x-[22px]' : ''}"
-              ></span>
-            </button>
-          </div>
-        {/each}
-      </div>
-    </section>
-
-    <!-- Danger zone -->
-    <section class="flex flex-col gap-4">
-      <h2 class="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-        Account
-      </h2>
-      <div class="flex flex-col gap-3 rounded-xl border border-destructive/40 p-4 sm:flex-row sm:items-center sm:justify-between">
-        <div class="flex flex-col gap-0.5">
-          <span class="text-sm font-medium">Sign out</span>
-          <span class="text-xs text-muted-foreground">
-            End your session on this device.
-          </span>
-        </div>
-        <Button
-          type="button"
-          variant="outline"
-          class="text-destructive hover:text-destructive"
-          onclick={() => msalStore.logoutRedirect()}
-        >
-          <Icon icon="fa6-solid:right-from-bracket" class="size-4" />
-          Sign out
-        </Button>
-      </div>
-    </section>
-
-    <div class="flex items-center justify-end gap-3 border-t pt-6">
-      <Button type="submit" disabled={saving}>
-        {#if saving}
-          <Icon icon="fa6-solid:spinner" class="size-4 animate-spin" />
-          Saving…
-        {:else}
-          <Icon icon="fa6-solid:check" class="size-4" />
-          Save changes
-        {/if}
-      </Button>
-    </div>
-  </form>
-</div>
 </ScrollArea>

@@ -11,13 +11,13 @@ let {
 </script>
 
 <Avatar.Fallback
-  data-slot="avatar-fallback"
-  class={cn(
-    "flex size-full items-center justify-center text-sm",
-    "bg-muted text-muted-foreground rounded-[inherit]",
-    className
-  )}
-  {...rest}
+    data-slot="avatar-fallback"
+    class={cn(
+        "flex size-full items-center justify-center text-sm",
+        "bg-muted text-muted-foreground rounded-[inherit]",
+        className,
+    )}
+    {...rest}
 >
-  {@render children?.()}
+    {@render children?.()}
 </Avatar.Fallback>

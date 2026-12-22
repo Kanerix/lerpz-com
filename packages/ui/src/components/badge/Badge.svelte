@@ -16,9 +16,9 @@ let {
 </script>
 
 <span
-  data-slot="badge"
-  class={cn(badgeVariants({ variant, className }))}
-  {...rest}
+    data-slot="badge"
+    class={cn(badgeVariants({ variant, className }))}
+    {...rest}
 >
-  {@render children?.()}
+    {@render children?.()}
 </span>

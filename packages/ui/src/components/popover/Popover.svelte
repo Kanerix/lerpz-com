@@ -24,6 +24,4 @@ const positioning = $derived({
 });
 </script>
 
-<Popover.Root {positioning} {...rest}>
-  {@render children?.()}
-</Popover.Root>
+<Popover.Root {positioning} {...rest}> {@render children?.()} </Popover.Root>

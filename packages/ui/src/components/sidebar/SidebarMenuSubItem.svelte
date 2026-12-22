@@ -10,9 +10,9 @@ let {
 </script>
 
 <li
-  data-slot="sidebar-menu-sub-item"
-  class={cn("group/menu-sub-item relative", className)}
-  {...rest}
+    data-slot="sidebar-menu-sub-item"
+    class={cn("group/menu-sub-item relative", className)}
+    {...rest}
 >
-  {@render children?.()}
+    {@render children?.()}
 </li>

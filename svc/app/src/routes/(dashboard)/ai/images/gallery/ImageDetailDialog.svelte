@@ -134,8 +134,7 @@ const detailRows = $derived(
 );
 
 type ImageListCache =
-    | ImageListResponse
-    | InfiniteData<ImageListResponse, string | null>;
+    ImageListResponse | InfiniteData<ImageListResponse, string | null>;
 
 function applyCachedAnalysis(
     account: string,
@@ -215,197 +214,254 @@ function handleOpenChange(details: { open: boolean }) {
 </script>
 
 <Dialog bind:open onOpenChange={handleOpenChange}>
-  <DialogBackdrop />
-  <DialogPositioner>
-    <DialogContent class="max-h-[88vh] w-full max-w-6xl overflow-y-auto">
-      {#if image}
-        <div class="flex min-w-0 flex-col md:flex-row">
-          <!-- Image -->
-          <div
-            class="flex min-h-64 flex-1 items-center justify-center overflow-hidden bg-muted/40 p-4"
-          >
-            {#key image.id}
-              <img
-                src={image.url}
-                alt={image.title ?? image.prompt}
-                width={image.width}
-                height={image.height}
-                class="max-h-[80vh] w-auto max-w-full rounded-lg object-contain shadow-lg"
-                in:fly|global={{ y: 12, duration: 400 }}
-              />
-            {/key}
-          </div>
-
-          <!-- Metadata -->
-          <div
-            class="flex w-full flex-col border-t md:w-80 md:shrink-0 md:border-t-0 md:border-l"
-          >
-            <div
-              class="flex items-start gap-3 p-5 pb-3"
-              in:fly|global={{ y: -8, duration: 300 }}
-            >
-              <div class="min-w-0 flex-1 space-y-1">
-                {#key analysis?.title || image.title}
-                  <div in:fade|global={{ duration: 250 }}>
-                    <DialogTitle class="break-words text-base">
-                      {analysis?.title || image.title || "Untitled"}
-                    </DialogTitle>
-                  </div>
-                {/key}
-                <p class="text-xs text-muted-foreground">Image details</p>
-              </div>
-              <DialogClose
-                aria-label="Close"
-                class="-mr-1 -mt-1 flex size-8 pointer-coarse:size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-              >
-                <Icon icon="fa6-solid:xmark" class="size-4" />
-              </DialogClose>
-            </div>
-
-            {#key image.id}
-              <!-- Prompt fills the leftover space and scrolls on its own. -->
-              <div
-                class="flex min-h-0 flex-1 flex-col gap-1.5 px-5"
-                in:fly|global={{ y: 8, duration: 300, delay: 40 }}
-              >
-                <span class="text-xs font-medium text-muted-foreground">
-                  Prompt
-                </span>
-                <div class="max-h-48 overflow-y-auto">
-                  <p class="break-words pr-3 pb-1 text-sm leading-relaxed">
-                    {image.prompt}
-                  </p>
-                </div>
-              </div>
-
-              <!-- Metadata takes exactly the space it needs. -->
-              <dl class="shrink-0 space-y-4 px-5 pt-4 pb-5 text-sm">
-                {#each detailRows as row, i (row.label)}
-                  <div
-                    class="flex items-center justify-between gap-4"
-                    in:fly|global={{
-                      y: 8,
-                      duration: 300,
-                      delay: 80 + i * 40,
-                    }}
-                  >
-                    <dt class="text-muted-foreground">{row.label}</dt>
-                    <dd class="min-w-0">
-                      {#if row.badge}
-                        <Badge variant="secondary" class="max-w-full truncate">
-                          {row.value}
-                        </Badge>
-                      {:else}
-                        <span class="font-medium">{row.value}</span>
-                      {/if}
-                    </dd>
-                  </div>
-                {/each}
-
-                <div
-                  class="flex flex-col gap-1.5"
-                  in:fly|global={{ y: 8, duration: 300, delay: 240 }}
-                >
-                  <dt class="text-xs font-medium text-muted-foreground">
-                    Tags
-                  </dt>
-                  <dd>
-                    {#if isAnalyzing}
-                      <div class="flex flex-wrap gap-1.5">
-                        {#each Array(4) as _, i (i)}
-                          <Skeleton class="h-5 w-14 rounded-full" />
-                        {/each}
-                      </div>
-                    {:else if analysis && analysis.tags.length > 0}
-                      <div class="flex flex-wrap gap-1.5">
-                        {#each analysis.tags as tag, i (tag)}
-                          <span
-                            in:fly|global={{
-                              y: 6,
-                              duration: 250,
-                              delay: i * 40,
-                            }}
-                          >
-                            <Badge variant="outline">{tag}</Badge>
-                          </span>
-                        {/each}
-                      </div>
-                    {:else}
-                      <span class="text-sm text-muted-foreground">
-                        No tags yet.
-                      </span>
-                    {/if}
-                  </dd>
-                </div>
-              </dl>
-            {/key}
-
-            <div
-              class="flex flex-col gap-2 border-t p-5"
-              in:fly|global={{ y: 8, duration: 300, delay: 120 }}
-            >
-              <Button onclick={analyze} disabled={isAnalyzing}>
-                {#if isAnalyzing}
-                  <Icon icon="fa6-solid:spinner" class="size-4 animate-spin" />
-                  Analyzing…
-                {:else}
-                  <Icon icon="fa6-solid:wand-magic-sparkles" class="size-4" />
-                  {analysis ? "Re-analyze" : "Analyze"}
-                {/if}
-              </Button>
-              {#if onDownload}
-                <Button variant="outline" onclick={() => onDownload?.(image)}>
-                  <Icon icon="fa6-solid:download" class="size-4" />
-                  Download
-                </Button>
-              {/if}
-            </div>
-          </div>
-
-          <!-- Surrounding images -->
-          <div
-            class="flex w-full flex-col overflow-hidden border-t md:w-48 md:shrink-0 md:border-t-0 md:border-l"
-          >
-            <p class="px-4 pt-4 pb-2 text-xs font-medium text-muted-foreground">
-              More images
-            </p>
-            <ScrollArea orientation="vertical" class="flex-1">
-              <div class="flex flex-col gap-2 px-4 pb-4">
-                {#if nearbyQuery.isLoading}
-                  {#each Array(NEARBY_LIMIT) as _, i (i)}
-                    <Skeleton class="aspect-square w-full rounded-lg" />
-                  {/each}
-                {:else if nearbyQuery.isError}
-                  <p class="text-xs text-destructive">
-                    Failed to load more images.
-                  </p>
-                {:else if nearbyImages.length === 0}
-                  <p class="text-xs text-muted-foreground">
-                    No more images to show.
-                  </p>
-                {:else}
-                  {#each nearbyImages as item, i (item.id)}
-                    <button
-                      type="button"
-                      onclick={() => onSelectImage?.(item)}
-                      title={item.title ?? item.prompt}
-                      class="group relative aspect-square overflow-hidden rounded-lg border border-border bg-muted/30 outline-none transition hover:border-primary/50 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-                      in:fly|global={{ y: 12, duration: 300, delay: i * 50 }}
+    <DialogBackdrop />
+    <DialogPositioner>
+        <DialogContent class="max-h-[88vh] w-full max-w-6xl overflow-y-auto">
+            {#if image}
+                <div class="flex min-w-0 flex-col md:flex-row">
+                    <!-- Image -->
+                    <div
+                        class="flex min-h-64 flex-1 items-center justify-center overflow-hidden bg-muted/40 p-4"
                     >
-                      <img
-                        src={item.url}
-                        alt={item.title ?? item.prompt}
-                        loading="lazy"
-                        class="size-full object-cover transition-transform duration-300 group-hover:scale-[1.05]"
-                      />
-                    </button>
-                  {/each}
-                {/if}
-              </div>
-            </ScrollArea>
-          </div>
-        </div>
-      {/if}
-    </DialogContent>
-  </DialogPositioner>
+                        {#key image.id}
+                            <img
+                                src={image.url}
+                                alt={image.title ?? image.prompt}
+                                width={image.width}
+                                height={image.height}
+                                class="max-h-[80vh] w-auto max-w-full rounded-lg object-contain shadow-lg"
+                                in:fly|global={{ y: 12, duration: 400 }}
+                            >
+                        {/key}
+                    </div>
+
+                    <!-- Metadata -->
+                    <div
+                        class="flex w-full flex-col border-t md:w-80 md:shrink-0 md:border-t-0 md:border-l"
+                    >
+                        <div
+                            class="flex items-start gap-3 p-5 pb-3"
+                            in:fly|global={{ y: -8, duration: 300 }}
+                        >
+                            <div class="min-w-0 flex-1 space-y-1">
+                                {#key analysis?.title || image.title}
+                                    <div in:fade|global={{ duration: 250 }}>
+                                        <DialogTitle
+                                            class="break-words text-base"
+                                        >
+                                            {analysis?.title ||
+                                                image.title ||
+                                                "Untitled"}
+                                        </DialogTitle>
+                                    </div>
+                                {/key}
+                                <p class="text-xs text-muted-foreground">
+                                    Image details
+                                </p>
+                            </div>
+                            <DialogClose
+                                aria-label="Close"
+                                class="-mr-1 -mt-1 flex size-8 pointer-coarse:size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                            >
+                                <Icon icon="fa6-solid:xmark" class="size-4" />
+                            </DialogClose>
+                        </div>
+
+                        {#key image.id}
+                            <!-- Prompt fills the leftover space and scrolls on its own. -->
+                            <div
+                                class="flex min-h-0 flex-1 flex-col gap-1.5 px-5"
+                                in:fly|global={{
+                                    y: 8,
+                                    duration: 300,
+                                    delay: 40,
+                                }}
+                            >
+                                <span
+                                    class="text-xs font-medium text-muted-foreground"
+                                >
+                                    Prompt
+                                </span>
+                                <div class="max-h-48 overflow-y-auto">
+                                    <p
+                                        class="break-words pr-3 pb-1 text-sm leading-relaxed"
+                                    >
+                                        {image.prompt}
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Metadata takes exactly the space it needs. -->
+                            <dl
+                                class="shrink-0 space-y-4 px-5 pt-4 pb-5 text-sm"
+                            >
+                                {#each detailRows as row, i (row.label)}
+                                    <div
+                                        class="flex items-center justify-between gap-4"
+                                        in:fly|global={{
+                                            y: 8,
+                                            duration: 300,
+                                            delay: 80 + i * 40,
+                                        }}
+                                    >
+                                        <dt class="text-muted-foreground">
+                                            {row.label}
+                                        </dt>
+                                        <dd class="min-w-0">
+                                            {#if row.badge}
+                                                <Badge
+                                                    variant="secondary"
+                                                    class="max-w-full truncate"
+                                                >
+                                                    {row.value}
+                                                </Badge>
+                                            {:else}
+                                                <span class="font-medium"
+                                                    >{row.value}</span
+                                                >
+                                            {/if}
+                                        </dd>
+                                    </div>
+                                {/each}
+
+                                <div
+                                    class="flex flex-col gap-1.5"
+                                    in:fly|global={{
+                                        y: 8,
+                                        duration: 300,
+                                        delay: 240,
+                                    }}
+                                >
+                                    <dt
+                                        class="text-xs font-medium text-muted-foreground"
+                                    >
+                                        Tags
+                                    </dt>
+                                    <dd>
+                                        {#if isAnalyzing}
+                                            <div class="flex flex-wrap gap-1.5">
+                                                {#each Array(4) as _, i (i)}
+                                                    <Skeleton
+                                                        class="h-5 w-14 rounded-full"
+                                                    />
+                                                {/each}
+                                            </div>
+                                        {:else if analysis &&
+                                            analysis.tags.length > 0}
+                                            <div class="flex flex-wrap gap-1.5">
+                                                {#each analysis.tags as tag, i (tag)}
+                                                    <span
+                                                        in:fly|global={{
+                                                            y: 6,
+                                                            duration: 250,
+                                                            delay: i * 40,
+                                                        }}
+                                                    >
+                                                        <Badge variant="outline"
+                                                            >{tag}</Badge
+                                                        >
+                                                    </span>
+                                                {/each}
+                                            </div>
+                                        {:else}
+                                            <span
+                                                class="text-sm text-muted-foreground"
+                                            >
+                                                No tags yet.
+                                            </span>
+                                        {/if}
+                                    </dd>
+                                </div>
+                            </dl>
+                        {/key}
+
+                        <div
+                            class="flex flex-col gap-2 border-t p-5"
+                            in:fly|global={{ y: 8, duration: 300, delay: 120 }}
+                        >
+                            <Button onclick={analyze} disabled={isAnalyzing}>
+                                {#if isAnalyzing}
+                                    <Icon
+                                        icon="fa6-solid:spinner"
+                                        class="size-4 animate-spin"
+                                    />
+                                    Analyzing…
+                                {:else}
+                                    <Icon
+                                        icon="fa6-solid:wand-magic-sparkles"
+                                        class="size-4"
+                                    />
+                                    {analysis ? "Re-analyze" : "Analyze"}
+                                {/if}
+                            </Button>
+                            {#if onDownload}
+                                <Button
+                                    variant="outline"
+                                    onclick={() => onDownload?.(image)}
+                                >
+                                    <Icon
+                                        icon="fa6-solid:download"
+                                        class="size-4"
+                                    />
+                                    Download
+                                </Button>
+                            {/if}
+                        </div>
+                    </div>
+
+                    <!-- Surrounding images -->
+                    <div
+                        class="flex w-full flex-col overflow-hidden border-t md:w-48 md:shrink-0 md:border-t-0 md:border-l"
+                    >
+                        <p
+                            class="px-4 pt-4 pb-2 text-xs font-medium text-muted-foreground"
+                        >
+                            More images
+                        </p>
+                        <ScrollArea orientation="vertical" class="flex-1">
+                            <div class="flex flex-col gap-2 px-4 pb-4">
+                                {#if nearbyQuery.isLoading}
+                                    {#each Array(NEARBY_LIMIT) as _, i (i)}
+                                        <Skeleton
+                                            class="aspect-square w-full rounded-lg"
+                                        />
+                                    {/each}
+                                {:else if nearbyQuery.isError}
+                                    <p class="text-xs text-destructive">
+                                        Failed to load more images.
+                                    </p>
+                                {:else if nearbyImages.length === 0}
+                                    <p class="text-xs text-muted-foreground">
+                                        No more images to show.
+                                    </p>
+                                {:else}
+                                    {#each nearbyImages as item, i (item.id)}
+                                        <button
+                                            type="button"
+                                            onclick={() =>
+                                                onSelectImage?.(item)}
+                                            title={item.title ?? item.prompt}
+                                            class="group relative aspect-square overflow-hidden rounded-lg border border-border bg-muted/30 outline-none transition hover:border-primary/50 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                                            in:fly|global={{
+                                                y: 12,
+                                                duration: 300,
+                                                delay: i * 50,
+                                            }}
+                                        >
+                                            <img
+                                                src={item.url}
+                                                alt={item.title ?? item.prompt}
+                                                loading="lazy"
+                                                class="size-full object-cover transition-transform duration-300 group-hover:scale-[1.05]"
+                                            >
+                                        </button>
+                                    {/each}
+                                {/if}
+                            </div>
+                        </ScrollArea>
+                    </div>
+                </div>
+            {/if}
+        </DialogContent>
+    </DialogPositioner>
 </Dialog>

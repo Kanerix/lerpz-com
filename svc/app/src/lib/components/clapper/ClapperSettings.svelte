@@ -30,24 +30,24 @@ async function handleEnhance() {
 </script>
 
 <div class="flex flex-wrap items-center gap-2">
-  <ModelSelector
-    disabled={isPending}
-    models={clapper.models}
-    isModelsLoading={clapper.isModelsLoading}
-    value={clapperStore.model}
-    onSelect={(value) => clapperStore.setModel(value)}
-    getAnchorRect={() =>
-      clapperStore.clapperAnchor?.getBoundingClientRect() ?? null}
-  />
-  <ClapperAspectRatio disabled={isPending} />
-  <ClapperDuration disabled={isPending} />
-
-  <!-- Enhance -->
-  <div class="ml-auto">
-    <EnhanceButton
-      loading={isEnhancePending}
-      disabled={isPending || !clapperStore.prompt.trim() || !enhance}
-      onclick={handleEnhance}
+    <ModelSelector
+        disabled={isPending}
+        models={clapper.models}
+        isModelsLoading={clapper.isModelsLoading}
+        value={clapperStore.model}
+        onSelect={(value) => clapperStore.setModel(value)}
+        getAnchorRect={() =>
+            clapperStore.clapperAnchor?.getBoundingClientRect() ?? null}
     />
-  </div>
+    <ClapperAspectRatio disabled={isPending} />
+    <ClapperDuration disabled={isPending} />
+
+    <!-- Enhance -->
+    <div class="ml-auto">
+        <EnhanceButton
+            loading={isEnhancePending}
+            disabled={isPending || !clapperStore.prompt.trim() || !enhance}
+            onclick={handleEnhance}
+        />
+    </div>
 </div>

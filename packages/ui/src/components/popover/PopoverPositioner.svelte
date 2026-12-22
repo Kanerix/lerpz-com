@@ -8,7 +8,11 @@ let { children, ...rest }: { children?: Snippet; [key: string]: unknown } =
 </script>
 
 <Portal>
-  <Popover.Positioner data-slot="popover-positioner" class="isolate z-50" {...rest}>
-    {@render children?.()}
-  </Popover.Positioner>
+    <Popover.Positioner
+        data-slot="popover-positioner"
+        class="isolate z-50"
+        {...rest}
+    >
+        {@render children?.()}
+    </Popover.Positioner>
 </Portal>

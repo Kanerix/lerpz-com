@@ -22,30 +22,33 @@ function handleClick(event: MouseEvent) {
 </script>
 
 {#if href}
-  <Button
-    data-slot="shell-action"
-    {href}
-    variant="outline"
-    size="lg"
-    aria-busy={busy}
-    aria-disabled={disabled || busy}
-    tabindex={disabled || busy ? -1 : undefined}
-    onclick={handleClick}
-    class={cn("aria-disabled:pointer-events-none aria-disabled:opacity-50", className)}
-  >
-    {@render children()}
-  </Button>
+    <Button
+        data-slot="shell-action"
+        {href}
+        variant="outline"
+        size="lg"
+        aria-busy={busy}
+        aria-disabled={disabled || busy}
+        tabindex={disabled || busy ? -1 : undefined}
+        onclick={handleClick}
+        class={cn(
+            "aria-disabled:pointer-events-none aria-disabled:opacity-50",
+            className,
+        )}
+    >
+        {@render children()}
+    </Button>
 {:else}
-  <Button
-    data-slot="shell-action"
-    type="button"
-    variant="outline"
-    size="lg"
-    disabled={disabled || busy}
-    aria-busy={busy}
-    onclick={handleClick}
-    class={cn(className)}
-  >
-    {@render children()}
-  </Button>
+    <Button
+        data-slot="shell-action"
+        type="button"
+        variant="outline"
+        size="lg"
+        disabled={disabled || busy}
+        aria-busy={busy}
+        onclick={handleClick}
+        class={cn(className)}
+    >
+        {@render children()}
+    </Button>
 {/if}

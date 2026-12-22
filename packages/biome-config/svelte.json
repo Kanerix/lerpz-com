@@ -1,5 +1,5 @@
 {
-    "$schema": "https://biomejs.dev/schemas/2.5.0/schema.json",
+    "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
     "javascript": {
         "formatter": {
             "quoteStyle": "double",
@@ -18,6 +18,12 @@
             "indentWidth": 4
         }
     },
+    "html": {
+        "experimentalFullSupportEnabled": true,
+        "formatter": {
+            "enabled": true
+        }
+    },
     "linter": {
         "enabled": true,
         "domains": {
@@ -29,7 +35,7 @@
                 "noUnknownAtRules": "off"
             },
             "nursery": {
-                "useSortedClasses": "off"
+                "useTailwindSortedClasses": "on"
             }
         }
     },

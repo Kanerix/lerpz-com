@@ -11,9 +11,9 @@ let {
 </script>
 
 <Dialog.Title
-  data-slot="dialog-title"
-  class={cn("text-lg font-semibold leading-none", className)}
-  {...rest}
+    data-slot="dialog-title"
+    class={cn("text-lg font-semibold leading-none", className)}
+    {...rest}
 >
-  {@render children?.()}
+    {@render children?.()}
 </Dialog.Title>

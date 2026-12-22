@@ -10,13 +10,13 @@ let {
 </script>
 
 <ul
-  data-slot="sidebar-menu-sub"
-  class={cn(
-    "mx-3.5 flex min-w-0 flex-col gap-1 border-l border-sidebar-border px-2.5 py-0.5",
-    "group-data-[state=collapsed]:hidden",
-    className
-  )}
-  {...rest}
+    data-slot="sidebar-menu-sub"
+    class={cn(
+        "mx-3.5 flex min-w-0 flex-col gap-1 border-l border-sidebar-border px-2.5 py-0.5",
+        "group-data-[state=collapsed]:hidden",
+        className,
+    )}
+    {...rest}
 >
-  {@render children?.()}
+    {@render children?.()}
 </ul>

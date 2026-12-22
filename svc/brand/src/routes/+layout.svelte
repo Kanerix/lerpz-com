@@ -36,26 +36,33 @@ const groups: SiteFooterGroup[] = [
 </script>
 
 <svelte:head>
-  <title>Brand centre | Lerpz</title>
+    <title>Brand centre | Lerpz</title>
 </svelte:head>
 
 <ModeWatcher />
 <SiteShell {children} mainId="main">
-  {#snippet header()}
-    <SiteHeader name="Lerpz brand centre" homeHref={resolve("/")} logoSrc={asset("/lerpz.svg")} {links} currentPath={page.url.pathname + (browser ? page.url.hash : "")} navigationLabel="Brand guidelines">
-      {#snippet actions()}
-        <ShellAction href="https://lerpz.com">Company site</ShellAction>
-      {/snippet}
-    </SiteHeader>
-  {/snippet}
-  {#snippet footer()}
-    <SiteFooter
-      name="Lerpz brand centre"
-      homeHref={resolve("/")}
-      logoSrc={asset("/lerpz.svg")}
-      description="The Lerpz identity. A shared language. An open canvas. For the products we build, the ideas we share, and the things you make with us."
-      {groups}
-      note="The foundations for what comes next."
-    />
-  {/snippet}
+    {#snippet header()}
+        <SiteHeader
+            name="Lerpz brand centre"
+            homeHref={resolve("/")}
+            logoSrc={asset("/lerpz.svg")}
+            {links}
+            currentPath={page.url.pathname + (browser ? page.url.hash : "")}
+            navigationLabel="Brand guidelines"
+        >
+            {#snippet actions()}
+                <ShellAction href="https://lerpz.com">Company site</ShellAction>
+            {/snippet}
+        </SiteHeader>
+    {/snippet}
+    {#snippet footer()}
+        <SiteFooter
+            name="Lerpz brand centre"
+            homeHref={resolve("/")}
+            logoSrc={asset("/lerpz.svg")}
+            description="The Lerpz identity. A shared language. An open canvas. For the products we build, the ideas we share, and the things you make with us."
+            {groups}
+            note="The foundations for what comes next."
+        />
+    {/snippet}
 </SiteShell>

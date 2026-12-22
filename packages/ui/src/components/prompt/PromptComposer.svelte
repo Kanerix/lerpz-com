@@ -46,22 +46,24 @@ onMount(() => {
 </script>
 
 {#if mounted}
-  <div class={cn("enter mx-auto w-full max-w-5xl p-3 sm:p-4", className)}>
-    {@render statusBar?.()}
-    <div
-      bind:this={cardEl}
-      class="relative"
-      role="group"
-      aria-label="Prompt composer"
-      ondragenter={handleDragEnter}
-      ondragleave={handleDragLeave}
-      ondrop={() => (dragActive = false)}
-      ondragend={() => (dragActive = false)}
-    >
-      {@render overlay?.()}
-      <PromptCard class={dragActive ? "border-ring ring-[3px] ring-ring/20" : ""}>
-        {@render children?.()}
-      </PromptCard>
+    <div class={cn("enter mx-auto w-full max-w-5xl p-3 sm:p-4", className)}>
+        {@render statusBar?.()}
+        <div
+            bind:this={cardEl}
+            class="relative"
+            role="group"
+            aria-label="Prompt composer"
+            ondragenter={handleDragEnter}
+            ondragleave={handleDragLeave}
+            ondrop={() => (dragActive = false)}
+            ondragend={() => (dragActive = false)}
+        >
+            {@render overlay?.()}
+            <PromptCard
+                class={dragActive ? "border-ring ring-[3px] ring-ring/20" : ""}
+            >
+                {@render children?.()}
+            </PromptCard>
+        </div>
     </div>
-  </div>
 {/if}

@@ -26,14 +26,17 @@ const artwork = $derived(
 );
 </script>
 
-<div aria-hidden="true" class={cn("error-artwork aspect-[6/5] w-full", className)}>
-  {@html artwork}
+<div
+    aria-hidden="true"
+    class={cn("error-artwork aspect-[6/5] w-full", className)}
+>
+    {@html artwork}
 </div>
 
 <style>
-  .error-artwork :global(svg) {
+.error-artwork :global(svg) {
     display: block;
     width: 100%;
     height: 100%;
-  }
+}
 </style>

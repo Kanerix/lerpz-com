@@ -29,21 +29,28 @@ let {
 </script>
 
 {#if streaming}
-  <Button
-    variant="secondary"
-    size="icon"
-    class="size-10 shrink-0 rounded-full border border-border"
-    onclick={onStop}
-    aria-label={stopLabel}
-  >
-    <Icon icon="fa6-solid:stop" />
-  </Button>
+    <Button
+        variant="secondary"
+        size="icon"
+        class="size-10 shrink-0 rounded-full border border-border"
+        onclick={onStop}
+        aria-label={stopLabel}
+    >
+        <Icon icon="fa6-solid:stop" />
+    </Button>
 {:else}
-  <Button size="icon" class="size-10 shrink-0 rounded-full shadow-sm" {disabled} {onclick} aria-label={label} aria-busy={loading}>
-    {#if loading}
-      <Icon icon="fa6-solid:spinner" class="animate-spin" />
-    {:else}
-      <Icon icon="fa6-solid:arrow-up" />
-    {/if}
-  </Button>
+    <Button
+        size="icon"
+        class="size-10 shrink-0 rounded-full shadow-sm"
+        {disabled}
+        {onclick}
+        aria-label={label}
+        aria-busy={loading}
+    >
+        {#if loading}
+            <Icon icon="fa6-solid:spinner" class="animate-spin" />
+        {:else}
+            <Icon icon="fa6-solid:arrow-up" />
+        {/if}
+    </Button>
 {/if}

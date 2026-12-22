@@ -33,24 +33,24 @@ const classes = $derived(
 </script>
 
 {#if rest.href}
-<a
-  data-slot="sidebar-menu-sub-button"
-  data-sidebar="menu-sub-button"
-  data-active={isActive}
-  class={classes}
-  {...rest}
->
-  {@render children?.()}
-</a>
+    <a
+        data-slot="sidebar-menu-sub-button"
+        data-sidebar="menu-sub-button"
+        data-active={isActive}
+        class={classes}
+        {...rest}
+    >
+        {@render children?.()}
+    </a>
 {:else}
-<button
-  data-slot="sidebar-menu-sub-button"
-  data-sidebar="menu-sub-button"
-  data-active={isActive}
-  type="button"
-  class={classes}
-  {...rest}
->
-  {@render children?.()}
-</button>
+    <button
+        data-slot="sidebar-menu-sub-button"
+        data-sidebar="menu-sub-button"
+        data-active={isActive}
+        type="button"
+        class={classes}
+        {...rest}
+    >
+        {@render children?.()}
+    </button>
 {/if}

@@ -11,9 +11,9 @@ let {
 </script>
 
 <Dialog.CloseTrigger
-  data-slot="dialog-close"
-  class={cn("cursor-pointer", className)}
-  {...rest}
+    data-slot="dialog-close"
+    class={cn("cursor-pointer", className)}
+    {...rest}
 >
-  {@render children?.()}
+    {@render children?.()}
 </Dialog.CloseTrigger>

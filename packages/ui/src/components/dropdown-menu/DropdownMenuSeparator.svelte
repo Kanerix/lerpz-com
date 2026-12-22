@@ -9,7 +9,7 @@ let {
 </script>
 
 <Menu.Separator
-  data-slot="dropdown-menu-separator"
-  class={cn("-mx-1 my-1 h-px bg-border/50", className)}
-  {...rest}
+    data-slot="dropdown-menu-separator"
+    class={cn("-mx-1 my-1 h-px bg-border/50", className)}
+    {...rest}
 />

@@ -14,8 +14,14 @@ const links = [
 ];
 </script>
 
-<SiteHeader name="Lerpz" homeHref={resolve("/")} logoSrc={asset("/lerpz.svg")} {links} currentPath={page.url.pathname + (browser ? page.url.hash : "")}>
-  {#snippet actions()}
-    <ShellAction href={site.appUrl}>Open the app</ShellAction>
-  {/snippet}
+<SiteHeader
+    name="Lerpz"
+    homeHref={resolve("/")}
+    logoSrc={asset("/lerpz.svg")}
+    {links}
+    currentPath={page.url.pathname + (browser ? page.url.hash : "")}
+>
+    {#snippet actions()}
+        <ShellAction href={site.appUrl}>Open the app</ShellAction>
+    {/snippet}
 </SiteHeader>

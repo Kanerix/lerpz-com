@@ -29,5 +29,5 @@ let {
     {asChild}
     {...rest}
 >
-  {@render children?.()}
+    {@render children?.()}
 </Tooltip.Trigger>

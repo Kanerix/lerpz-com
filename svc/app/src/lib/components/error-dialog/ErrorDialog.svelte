@@ -102,241 +102,294 @@ function handleOpenChange(details: { open: boolean }) {
 </script>
 
 <Dialog bind:open onOpenChange={handleOpenChange}>
-  <DialogBackdrop />
-  <DialogPositioner>
-    <DialogContent class="max-h-[85vh] overflow-y-auto">
-      {#if problem}
-        <div class="flex flex-col overflow-y-auto">
-          <!-- Header: title + description -->
-          <div class="flex items-start gap-3 p-6 pb-4">
-            <span
-              class="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-full bg-destructive/10 text-destructive"
-            >
-              <Icon icon="fa6-solid:circle-exclamation" class="size-4.5" />
-            </span>
-            <div class="min-w-0 flex-1 space-y-1">
-              <DialogTitle>{problem.title}</DialogTitle>
-              <DialogDescription>{problem.detail}</DialogDescription>
-            </div>
-            <DialogClose
-              aria-label="Close"
-              class="-mr-2 -mt-2 flex size-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-            >
-              <Icon icon="fa6-solid:xmark" class="size-4" />
-            </DialogClose>
-          </div>
+    <DialogBackdrop />
+    <DialogPositioner>
+        <DialogContent class="max-h-[85vh] overflow-y-auto">
+            {#if problem}
+                <div class="flex flex-col overflow-y-auto">
+                    <!-- Header: title + description -->
+                    <div class="flex items-start gap-3 p-6 pb-4">
+                        <span
+                            class="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-full bg-destructive/10 text-destructive"
+                        >
+                            <Icon
+                                icon="fa6-solid:circle-exclamation"
+                                class="size-4.5"
+                            />
+                        </span>
+                        <div class="min-w-0 flex-1 space-y-1">
+                            <DialogTitle>{problem.title}</DialogTitle>
+                            <DialogDescription
+                                >{problem.detail}</DialogDescription
+                            >
+                        </div>
+                        <DialogClose
+                            aria-label="Close"
+                            class="-mr-2 -mt-2 flex size-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                        >
+                            <Icon icon="fa6-solid:xmark" class="size-4" />
+                        </DialogClose>
+                    </div>
 
-          <!-- Log ID -->
-          {#if logId}
-            <div class="px-6 pb-2">
-              <p class="mb-1.5 px-0.5 text-xs font-medium text-muted-foreground">
-                Log ID
-              </p>
-              <div
-                class="flex items-center gap-2 rounded-lg border bg-muted/40 px-3 py-2"
-              >
-                <p
-                  class="min-w-0 flex-1 truncate font-mono text-sm"
-                  title={logId}
-                >
-                  {logId}
-                </p>
-                <Button
-                  variant="ghost"
-                  size="xs"
-                  onclick={() => copyToClipboard(logId, "logId", "Log ID")}
-                  aria-label={copiedKey === "logId"
-                    ? "Copied Log ID"
-                    : "Copy Log ID"}
-                  class="shrink-0 text-muted-foreground hover:bg-background hover:text-foreground"
-                >
-                  <Icon
-                    icon={copiedKey === "logId"
-                      ? "fa6-solid:check"
-                      : "fa6-regular:copy"}
-                    class="size-3.5"
-                  />
-                  <span>{copiedKey === "logId" ? "Copied" : "Copy"}</span>
-                </Button>
-              </div>
-              <p class="mt-1.5 px-0.5 text-xs text-muted-foreground">
-                Share this Log ID with the developers so they can trace the
-                error.
-              </p>
-            </div>
-          {/if}
+                    <!-- Log ID -->
+                    {#if logId}
+                        <div class="px-6 pb-2">
+                            <p
+                                class="mb-1.5 px-0.5 text-xs font-medium text-muted-foreground"
+                            >
+                                Log ID
+                            </p>
+                            <div
+                                class="flex items-center gap-2 rounded-lg border bg-muted/40 px-3 py-2"
+                            >
+                                <p
+                                    class="min-w-0 flex-1 truncate font-mono text-sm"
+                                    title={logId}
+                                >
+                                    {logId}
+                                </p>
+                                <Button
+                                    variant="ghost"
+                                    size="xs"
+                                    onclick={() =>
+                                        copyToClipboard(
+                                            logId,
+                                            "logId",
+                                            "Log ID",
+                                        )}
+                                    aria-label={copiedKey === "logId"
+                                        ? "Copied Log ID"
+                                        : "Copy Log ID"}
+                                    class="shrink-0 text-muted-foreground hover:bg-background hover:text-foreground"
+                                >
+                                    <Icon
+                                        icon={copiedKey === "logId"
+                                            ? "fa6-solid:check"
+                                            : "fa6-regular:copy"}
+                                        class="size-3.5"
+                                    />
+                                    <span
+                                        >{copiedKey === "logId"
+                                            ? "Copied"
+                                            : "Copy"}</span
+                                    >
+                                </Button>
+                            </div>
+                            <p
+                                class="mt-1.5 px-0.5 text-xs text-muted-foreground"
+                            >
+                                Share this Log ID with the developers so they
+                                can trace the error.
+                            </p>
+                        </div>
+                    {/if}
 
-          <!-- Full JSON preview -->
-          {#if showDetails}
-            <div class="json-preview px-6 pt-2">
-              <div class="overflow-hidden rounded-lg border bg-muted/40">
-                <div
-                  class="flex items-center justify-between border-b px-3 py-1.5"
-                >
-                  <span
-                    class="font-mono text-xs font-medium text-muted-foreground"
-                  >
-                    Response
-                  </span>
-                  <Button
-                    variant="ghost"
-                    size="xs"
-                    onclick={() =>
-                      copyToClipboard(jsonText, "response", "response")}
-                    aria-label={copiedKey === "response"
-                      ? "Copied response"
-                      : "Copy response"}
-                    class="shrink-0 text-muted-foreground hover:bg-background hover:text-foreground"
-                  >
-                    <Icon
-                      icon={copiedKey === "response"
-                        ? "fa6-solid:check"
-                        : "fa6-regular:copy"}
-                      class="size-3.5"
-                    />
-                    <span>{copiedKey === "response" ? "Copied" : "Copy"}</span>
-                  </Button>
-                </div>
-                <ScrollArea orientation="both" class="max-h-64">
-                  <pre
-                    class="p-3 text-xs leading-relaxed"><code
+                    <!-- Full JSON preview -->
+                    {#if showDetails}
+                        <div class="json-preview px-6 pt-2">
+                            <div
+                                class="overflow-hidden rounded-lg border bg-muted/40"
+                            >
+                                <div
+                                    class="flex items-center justify-between border-b px-3 py-1.5"
+                                >
+                                    <span
+                                        class="font-mono text-xs font-medium text-muted-foreground"
+                                    >
+                                        Response
+                                    </span>
+                                    <Button
+                                        variant="ghost"
+                                        size="xs"
+                                        onclick={() =>
+                                            copyToClipboard(
+                                                jsonText,
+                                                "response",
+                                                "response",
+                                            )}
+                                        aria-label={copiedKey === "response"
+                                            ? "Copied response"
+                                            : "Copy response"}
+                                        class="shrink-0 text-muted-foreground hover:bg-background hover:text-foreground"
+                                    >
+                                        <Icon
+                                            icon={copiedKey === "response"
+                                                ? "fa6-solid:check"
+                                                : "fa6-regular:copy"}
+                                            class="size-3.5"
+                                        />
+                                        <span
+                                            >{copiedKey === "response"
+                                                ? "Copied"
+                                                : "Copy"}</span
+                                        >
+                                    </Button>
+                                </div>
+                                <ScrollArea orientation="both" class="max-h-64">
+                                    <pre
+                                        class="p-3 text-xs leading-relaxed"
+                                    ><code
                       class="hljs">{@html highlightedJson}</code></pre>
-                </ScrollArea>
-              </div>
-            </div>
-          {/if}
+                                </ScrollArea>
+                            </div>
+                        </div>
+                    {/if}
 
-          <!-- Actions -->
-          <div class="flex flex-wrap items-center gap-2 p-6 pt-4">
-            <Button
-              variant="ghost"
-              size="sm"
-              onclick={() => (showDetails = !showDetails)}
-            >
-              <Icon
-                icon={showDetails ? "fa6-solid:chevron-up" : "fa6-solid:code"}
-                class="size-3.5"
-              />
-              {showDetails ? "Hide response" : "Show full response"}
-            </Button>
+                    <!-- Actions -->
+                    <div class="flex flex-wrap items-center gap-2 p-6 pt-4">
+                        <Button
+                            variant="ghost"
+                            size="sm"
+                            onclick={() => (showDetails = !showDetails)}
+                        >
+                            <Icon
+                                icon={showDetails
+                                    ? "fa6-solid:chevron-up"
+                                    : "fa6-solid:code"}
+                                class="size-3.5"
+                            />
+                            {showDetails
+                                ? "Hide response"
+                                : "Show full response"}
+                        </Button>
 
-            {#if docsUrl}
-              <Button
-                variant="outline"
-                size="sm"
-                href={docsUrl}
-                target="_blank"
-                rel="noreferrer noopener"
-                class="ml-auto"
-              >
-                <Icon icon="fa6-solid:book" class="size-3.5" />
-                View documentation
-                <Icon
-                  icon="fa6-solid:arrow-up-right-from-square"
-                  class="size-3"
-                />
-              </Button>
-            {/if}
+                        {#if docsUrl}
+                            <Button
+                                variant="outline"
+                                size="sm"
+                                href={docsUrl}
+                                target="_blank"
+                                rel="noreferrer noopener"
+                                class="ml-auto"
+                            >
+                                <Icon icon="fa6-solid:book" class="size-3.5" />
+                                View documentation
+                                <Icon
+                                    icon="fa6-solid:arrow-up-right-from-square"
+                                    class="size-3"
+                                />
+                            </Button>
+                        {/if}
 
-            <DialogClose
-              class={cn(
-                buttonVariants({ variant: "default", size: "sm" }),
-                docsUrl ? "" : "ml-auto",
-              )}
-            >
-              Dismiss
-            </DialogClose>
-          </div>
-        </div>
-      {:else if isFallback}
-        <div class="flex flex-col overflow-y-auto">
-          <!-- Header: generic error summary -->
-          <div class="flex items-start gap-3 p-6 pb-4">
-            <span
-              class="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-full bg-destructive/10 text-destructive"
-            >
-              <Icon icon="fa6-solid:triangle-exclamation" class="size-4.5" />
-            </span>
-            <div class="min-w-0 flex-1 space-y-1">
-              <DialogTitle>Something went wrong</DialogTitle>
-              <DialogDescription>{fallbackMessage}</DialogDescription>
-            </div>
-            <DialogClose
-              aria-label="Close"
-              class="-mr-2 -mt-2 flex size-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-            >
-              <Icon icon="fa6-solid:xmark" class="size-4" />
-            </DialogClose>
-          </div>
-
-          <!-- Full traceback -->
-          {#if showDetails}
-            <div class="px-6 pt-2">
-              <div
-                class="overflow-hidden rounded-lg border bg-muted/40"
-              >
-                <div
-                  class="flex items-center justify-between border-b px-3 py-1.5"
-                >
-                  <span
-                    class="font-mono text-xs font-medium text-muted-foreground"
-                  >
-                    Traceback
-                  </span>
-                  <Button
-                    variant="ghost"
-                    size="xs"
-                    onclick={() =>
-                      copyToClipboard(traceback, "traceback", "traceback")}
-                    aria-label={copiedKey === "traceback"
-                      ? "Copied traceback"
-                      : "Copy traceback"}
-                    class="shrink-0 text-muted-foreground hover:bg-background hover:text-foreground"
-                  >
-                    <Icon
-                      icon={copiedKey === "traceback"
-                        ? "fa6-solid:check"
-                        : "fa6-regular:copy"}
-                      class="size-3.5"
-                    />
-                    <span>{copiedKey === "traceback" ? "Copied" : "Copy"}</span>
-                  </Button>
+                        <DialogClose
+                            class={cn(
+                                buttonVariants({
+                                    variant: "default",
+                                    size: "sm",
+                                }),
+                                docsUrl ? "" : "ml-auto",
+                            )}
+                        >
+                            Dismiss
+                        </DialogClose>
+                    </div>
                 </div>
-                <pre
-                  class="max-h-64 overflow-auto p-3 font-mono text-xs leading-relaxed whitespace-pre-wrap break-words text-foreground/80">{traceback}</pre>
-              </div>
-            </div>
-          {/if}
+            {:else if isFallback}
+                <div class="flex flex-col overflow-y-auto">
+                    <!-- Header: generic error summary -->
+                    <div class="flex items-start gap-3 p-6 pb-4">
+                        <span
+                            class="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-full bg-destructive/10 text-destructive"
+                        >
+                            <Icon
+                                icon="fa6-solid:triangle-exclamation"
+                                class="size-4.5"
+                            />
+                        </span>
+                        <div class="min-w-0 flex-1 space-y-1">
+                            <DialogTitle>Something went wrong</DialogTitle>
+                            <DialogDescription
+                                >{fallbackMessage}</DialogDescription
+                            >
+                        </div>
+                        <DialogClose
+                            aria-label="Close"
+                            class="-mr-2 -mt-2 flex size-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                        >
+                            <Icon icon="fa6-solid:xmark" class="size-4" />
+                        </DialogClose>
+                    </div>
 
-          <!-- Actions -->
-          <div class="flex flex-wrap items-center gap-2 p-6 pt-4">
-            <Button
-              variant="ghost"
-              size="sm"
-              onclick={() => (showDetails = !showDetails)}
-            >
-              <Icon
-                icon={showDetails
-                  ? "fa6-solid:chevron-up"
-                  : "fa6-solid:terminal"}
-                class="size-3.5"
-              />
-              {showDetails ? "Hide traceback" : "Show traceback"}
-            </Button>
+                    <!-- Full traceback -->
+                    {#if showDetails}
+                        <div class="px-6 pt-2">
+                            <div
+                                class="overflow-hidden rounded-lg border bg-muted/40"
+                            >
+                                <div
+                                    class="flex items-center justify-between border-b px-3 py-1.5"
+                                >
+                                    <span
+                                        class="font-mono text-xs font-medium text-muted-foreground"
+                                    >
+                                        Traceback
+                                    </span>
+                                    <Button
+                                        variant="ghost"
+                                        size="xs"
+                                        onclick={() =>
+                                            copyToClipboard(
+                                                traceback,
+                                                "traceback",
+                                                "traceback",
+                                            )}
+                                        aria-label={copiedKey === "traceback"
+                                            ? "Copied traceback"
+                                            : "Copy traceback"}
+                                        class="shrink-0 text-muted-foreground hover:bg-background hover:text-foreground"
+                                    >
+                                        <Icon
+                                            icon={copiedKey === "traceback"
+                                                ? "fa6-solid:check"
+                                                : "fa6-regular:copy"}
+                                            class="size-3.5"
+                                        />
+                                        <span
+                                            >{copiedKey === "traceback"
+                                                ? "Copied"
+                                                : "Copy"}</span
+                                        >
+                                    </Button>
+                                </div>
+                                <pre
+                                    class="max-h-64 overflow-auto p-3 font-mono text-xs leading-relaxed whitespace-pre-wrap break-words text-foreground/80"
+                                >{traceback}</pre>
+                            </div>
+                        </div>
+                    {/if}
 
-            <DialogClose
-              class={cn(
-                buttonVariants({ variant: "default", size: "sm" }),
-                "ml-auto",
-              )}
-            >
-              Dismiss
-            </DialogClose>
-          </div>
-        </div>
-      {/if}
-    </DialogContent>
-  </DialogPositioner>
+                    <!-- Actions -->
+                    <div class="flex flex-wrap items-center gap-2 p-6 pt-4">
+                        <Button
+                            variant="ghost"
+                            size="sm"
+                            onclick={() => (showDetails = !showDetails)}
+                        >
+                            <Icon
+                                icon={showDetails
+                                    ? "fa6-solid:chevron-up"
+                                    : "fa6-solid:terminal"}
+                                class="size-3.5"
+                            />
+                            {showDetails ? "Hide traceback" : "Show traceback"}
+                        </Button>
+
+                        <DialogClose
+                            class={cn(
+                                buttonVariants({
+                                    variant: "default",
+                                    size: "sm",
+                                }),
+                                "ml-auto",
+                            )}
+                        >
+                            Dismiss
+                        </DialogClose>
+                    </div>
+                </div>
+            {/if}
+        </DialogContent>
+    </DialogPositioner>
 </Dialog>
 
 <style>

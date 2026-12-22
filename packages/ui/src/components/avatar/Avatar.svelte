@@ -15,15 +15,15 @@ let {
 </script>
 
 <Avatar.Root
-  data-slot="avatar"
-  data-size={size}
-  class={cn(
-    "relative flex shrink-0 overflow-hidden select-none rounded-full",
-    size === "sm" && "size-6",
-    size === "default" && "size-8",
-    size === "lg" && "size-10",
-    className
-  )}
+    data-slot="avatar"
+    data-size={size}
+    class={cn(
+        "relative flex shrink-0 overflow-hidden select-none rounded-full",
+        size === "sm" && "size-6",
+        size === "default" && "size-8",
+        size === "lg" && "size-10",
+        className,
+    )}
 >
-  {@render children?.()}
+    {@render children?.()}
 </Avatar.Root>

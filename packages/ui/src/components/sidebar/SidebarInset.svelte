@@ -6,11 +6,11 @@ let { children }: { children?: Snippet } = $props();
 </script>
 
 <div
-  data-slot="sidebar-inset"
-  class={cn(
-    "relative flex flex-1 flex-col overflow-hidden h-screen min-w-0",
-    "bg-background"
-  )}
+    data-slot="sidebar-inset"
+    class={cn(
+        "relative flex flex-1 flex-col overflow-hidden h-screen min-w-0",
+        "bg-background",
+    )}
 >
-  {@render children?.()}
+    {@render children?.()}
 </div>

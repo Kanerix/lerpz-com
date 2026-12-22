@@ -27,25 +27,27 @@ const label = $derived(editing ? "Cancel edit" : "Edit message");
 </script>
 
 <Tooltip side="bottom" align={tooltipAlign}>
-  <TooltipTrigger>
-    {#snippet asChild(getProps)}
-      <Button
-        {...getProps()}
-        variant="ghost"
-        size="icon-xs"
-        {disabled}
-        onclick={() => (editing ? onCancel?.() : onEdit?.())}
-        aria-label={label}
-        class={cn("text-muted-foreground", className)}
-      >
-        <Icon
-          icon={editing ? "fa6-solid:xmark" : "fa6-regular:pen-to-square"}
-          class="size-3.5 shrink-0"
-        />
-      </Button>
-    {/snippet}
-  </TooltipTrigger>
-  <TooltipContent>
-    <p>{label}</p>
-  </TooltipContent>
+    <TooltipTrigger>
+        {#snippet asChild(getProps)}
+            <Button
+                {...getProps()}
+                variant="ghost"
+                size="icon-xs"
+                {disabled}
+                onclick={() => (editing ? onCancel?.() : onEdit?.())}
+                aria-label={label}
+                class={cn("text-muted-foreground", className)}
+            >
+                <Icon
+                    icon={editing
+                        ? "fa6-solid:xmark"
+                        : "fa6-regular:pen-to-square"}
+                    class="size-3.5 shrink-0"
+                />
+            </Button>
+        {/snippet}
+    </TooltipTrigger>
+    <TooltipContent>
+        <p>{label}</p>
+    </TooltipContent>
 </Tooltip>

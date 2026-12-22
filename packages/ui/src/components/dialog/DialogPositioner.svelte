@@ -11,9 +11,12 @@ let {
 </script>
 
 <Dialog.Positioner
-  data-slot="dialog-positioner"
-  class={cn("fixed inset-0 z-50 flex items-center justify-center p-4", className)}
-  {...rest}
+    data-slot="dialog-positioner"
+    class={cn(
+        "fixed inset-0 z-50 flex items-center justify-center p-4",
+        className,
+    )}
+    {...rest}
 >
-  {@render children?.()}
+    {@render children?.()}
 </Dialog.Positioner>

@@ -10,5 +10,4 @@ import ErrorState from "$lib/components/ErrorState.svelte";
   unknown paths.
 -->
 
-
 <ErrorState />

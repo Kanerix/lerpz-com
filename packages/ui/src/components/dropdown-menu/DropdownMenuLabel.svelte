@@ -11,9 +11,9 @@ let {
 </script>
 
 <Menu.ItemGroupLabel
-  data-slot="dropdown-menu-label"
-  class={cn("px-3 py-2 text-xs text-muted-foreground", className)}
-  {...rest}
+    data-slot="dropdown-menu-label"
+    class={cn("px-3 py-2 text-xs text-muted-foreground", className)}
+    {...rest}
 >
-  {@render children?.()}
+    {@render children?.()}
 </Menu.ItemGroupLabel>

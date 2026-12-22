@@ -41,11 +41,11 @@ const groups: SiteFooterGroup[] = [
 </script>
 
 <SiteFooter
-  name="Lerpz AI"
-  homeHref={resolve("/")}
-  logoSrc={asset("/lerpz.svg")}
-  description="The AI portal for your organisation. Maintained centrally so everyone works from the same tooling."
-  {groups}
-  copyright="© 2026 Lerpz AI. All rights reserved."
-  note="Your next starting point. Make room for an idea."
+    name="Lerpz AI"
+    homeHref={resolve("/")}
+    logoSrc={asset("/lerpz.svg")}
+    description="The AI portal for your organisation. Maintained centrally so everyone works from the same tooling."
+    {groups}
+    copyright="© 2026 Lerpz AI. All rights reserved."
+    note="Your next starting point. Make room for an idea."
 />

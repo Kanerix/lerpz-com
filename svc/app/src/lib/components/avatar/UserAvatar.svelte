@@ -38,12 +38,12 @@ const initials = $derived(
 </script>
 
 <Avatar {size} class={cn("shrink-0", className)}>
-  <AvatarImage src={photo ?? ""} alt={account?.name ?? "You"} />
-  <AvatarFallback>
-    {#if initials}
-      <span class="text-xs font-medium">{initials}</span>
-    {:else}
-      <Icon icon="fa6-solid:user" class="size-3.5" />
-    {/if}
-  </AvatarFallback>
+    <AvatarImage src={photo ?? ""} alt={account?.name ?? "You"} />
+    <AvatarFallback>
+        {#if initials}
+            <span class="text-xs font-medium">{initials}</span>
+        {:else}
+            <Icon icon="fa6-solid:user" class="size-3.5" />
+        {/if}
+    </AvatarFallback>
 </Avatar>

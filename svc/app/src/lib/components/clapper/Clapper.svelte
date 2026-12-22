@@ -152,41 +152,39 @@ function handleInput(e: Event) {
 </script>
 
 <PromptComposer bind:cardEl class={className}>
-  {#snippet statusBar()}
-    <ClapperStatusBar {isGenerating} {error} />
-  {/snippet}
-  <label for="video-prompt" class="text-sm font-medium">Video prompt</label>
-  <PromptInputRow>
-    <textarea
-      id="video-prompt"
-      bind:this={textareaEl}
-      value={clapperStore.prompt}
-      oninput={handleInput}
-      onkeydown={handleKeydown}
-      disabled={isPending}
-
-      placeholder="Describe the video you want to create…"
-      rows="1"
-      class={cn(
-        "min-w-0 grow resize-none self-stretch bg-transparent px-1 pt-2 text-base",
-        "leading-relaxed placeholder:text-muted-foreground rounded-md focus-visible:outline-hidden",
-        "disabled:cursor-wait disabled:opacity-60",
-      )}
-    ></textarea>
-    <PromptSubmitButton
-      loading={isSubmitPending || isGenerating}
-      disabled={!canSubmit}
-      label="Generate video"
-      onclick={submit}
-    />
-  </PromptInputRow>
-  <ClapperSettings {enhance} {isPending} {isEnhancePending} />
+    {#snippet statusBar()}
+        <ClapperStatusBar {isGenerating} {error} />
+    {/snippet}
+    <label for="video-prompt" class="text-sm font-medium">Video prompt</label>
+    <PromptInputRow>
+        <textarea
+            id="video-prompt"
+            bind:this={textareaEl}
+            value={clapperStore.prompt}
+            oninput={handleInput}
+            onkeydown={handleKeydown}
+            disabled={isPending}
+            placeholder="Describe the video you want to create…"
+            rows="1"
+            class={cn(
+                "min-w-0 grow resize-none self-stretch bg-transparent px-1 pt-2 text-base",
+                "leading-relaxed placeholder:text-muted-foreground rounded-md focus-visible:outline-hidden",
+                "disabled:cursor-wait disabled:opacity-60",
+            )}
+        ></textarea>
+        <PromptSubmitButton
+            loading={isSubmitPending || isGenerating}
+            disabled={!canSubmit}
+            label="Generate video"
+            onclick={submit}
+        />
+    </PromptInputRow>
+    <ClapperSettings {enhance} {isPending} {isEnhancePending} />
 </PromptComposer>
 
 <style>
 textarea {
     max-height: 240px;
     overflow-y: auto;
-
 }
 </style>

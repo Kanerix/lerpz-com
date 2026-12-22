@@ -7,5 +7,5 @@ const accountKey = $derived(msalStore.accountKey);
 </script>
 
 {#key accountKey}
-  {@render children?.()}
+    {@render children?.()}
 {/key}

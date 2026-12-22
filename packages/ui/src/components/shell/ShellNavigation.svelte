@@ -12,8 +12,12 @@ let {
 }: ShellNavigationProps = $props();
 </script>
 
-<nav data-slot="shell-navigation" aria-label={label} class={cn(shellNavigationVariants({ vertical }))}>
-  {#each links as item}
-    <ShellNavLink {item} {currentPath} />
-  {/each}
+<nav
+    data-slot="shell-navigation"
+    aria-label={label}
+    class={cn(shellNavigationVariants({ vertical }))}
+>
+    {#each links as item}
+        <ShellNavLink {item} {currentPath} />
+    {/each}
 </nav>

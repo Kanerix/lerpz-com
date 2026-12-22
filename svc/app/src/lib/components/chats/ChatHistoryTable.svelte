@@ -115,79 +115,113 @@ function formatDate(value: string | null | undefined): string {
 </script>
 
 <div class="overflow-x-auto rounded-xl border border-border">
-  <table class="w-full border-collapse text-sm">
-    <thead>
-      {#each table.getHeaderGroups() as headerGroup (headerGroup.id)}
-        <tr class="border-b border-border bg-muted/40">
-          {#each headerGroup.headers as header (header.id)}
-            <th class="px-3 py-2.5 text-left font-medium text-muted-foreground {header.column.id === 'actions' ? 'text-right' : ''} {header.column.id === 'title' ? 'w-1/4' : ''}">
-              {#if header.column.getCanSort()}
-                <button
-                  type="button"
-                  onclick={header.column.getToggleSortingHandler()}
-                  class="inline-flex cursor-pointer items-center gap-1.5 transition-colors hover:text-foreground"
+    <table class="w-full border-collapse text-sm">
+        <thead>
+            {#each table.getHeaderGroups() as headerGroup (headerGroup.id)}
+                <tr class="border-b border-border bg-muted/40">
+                    {#each headerGroup.headers as header (header.id)}
+                        <th
+                            class="px-3 py-2.5 text-left font-medium text-muted-foreground {header
+                                .column.id === "actions"
+                                ? "text-right"
+                                : ""} {header.column.id === "title"
+                                ? "w-1/4"
+                                : ""}"
+                        >
+                            {#if header.column.getCanSort()}
+                                <button
+                                    type="button"
+                                    onclick={header.column.getToggleSortingHandler()}
+                                    class="inline-flex cursor-pointer items-center gap-1.5 transition-colors hover:text-foreground"
+                                >
+                                    {headerText(header)}
+                                    {#if header.column.getIsSorted() === "asc"}
+                                        <Icon
+                                            icon="fa6-solid:arrow-up-short-wide"
+                                            class="size-3"
+                                        />
+                                    {:else if header.column.getIsSorted() ===
+                                        "desc"}
+                                        <Icon
+                                            icon="fa6-solid:arrow-down-wide-short"
+                                            class="size-3"
+                                        />
+                                    {:else}
+                                        <Icon
+                                            icon="fa6-solid:sort"
+                                            class="size-3 opacity-30"
+                                        />
+                                    {/if}
+                                </button>
+                            {:else}
+                                <span
+                                    class:sr-only={header.column.id ===
+                                        "actions"}
+                                    >{headerText(header)}</span
+                                >
+                            {/if}
+                        </th>
+                    {/each}
+                </tr>
+            {/each}
+        </thead>
+        <tbody>
+            {#each table.getRowModel().rows as row (row.id)}
+                {@const isPending = pendingIds.includes(row.original.id)}
+                <tr
+                    class="border-b border-border/60 transition-colors last:border-0 hover:bg-muted/40"
                 >
-                  {headerText(header)}
-                  {#if header.column.getIsSorted() === "asc"}
-                    <Icon icon="fa6-solid:arrow-up-short-wide" class="size-3" />
-                  {:else if header.column.getIsSorted() === "desc"}
-                    <Icon icon="fa6-solid:arrow-down-wide-short" class="size-3" />
-                  {:else}
-                    <Icon icon="fa6-solid:sort" class="size-3 opacity-30" />
-                  {/if}
-                </button>
-              {:else}
-                <span class:sr-only={header.column.id === "actions"}>{headerText(header)}</span>
-              {/if}
-            </th>
-          {/each}
-        </tr>
-      {/each}
-    </thead>
-    <tbody>
-      {#each table.getRowModel().rows as row (row.id)}
-        {@const isPending = pendingIds.includes(row.original.id)}
-        <tr class="border-b border-border/60 transition-colors last:border-0 hover:bg-muted/40">
-          <td class="w-1/4 max-w-0 px-3 py-2.5">
-            <a
-              href={`/ai/chats/${row.original.id}`}
-              class="block truncate font-medium hover:underline"
-              title={row.original.title ?? "Untitled"}
-            >
-              {row.original.title ?? "Untitled"}
-            </a>
-          </td>
-          <td class="px-3 py-2.5 text-muted-foreground">
-            <Badge variant="secondary">
-              {row.original.model}
-            </Badge>
-          </td>
-          <td class="whitespace-nowrap px-3 py-2.5 text-muted-foreground">
-            {formatDate(row.original.updated_at ?? row.original.created_at)}
-          </td>
-          <td class="whitespace-nowrap px-3 py-2.5 text-muted-foreground">
-            {formatDate(row.original.created_at)}
-          </td>
-          <td class="px-3 py-2.5 text-right">
-            <Button
-              variant="ghost"
-              size="sm"
-              disabled={isPending}
-              onclick={() => toggleArchive(row.original)}
-            >
-              {#if isPending}
-                <Icon icon="fa6-solid:spinner" class="size-3.5 animate-spin" />
-              {:else}
-                <Icon
-                  icon={row.original.archived ? "fa6-solid:box-open" : "fa6-solid:box-archive"}
-                  class="size-3.5"
-                />
-              {/if}
-              {row.original.archived ? "Unarchive" : "Archive"}
-            </Button>
-          </td>
-        </tr>
-      {/each}
-    </tbody>
-  </table>
+                    <td class="w-1/4 max-w-0 px-3 py-2.5">
+                        <a
+                            href={`/ai/chats/${row.original.id}`}
+                            class="block truncate font-medium hover:underline"
+                            title={row.original.title ?? "Untitled"}
+                        >
+                            {row.original.title ?? "Untitled"}
+                        </a>
+                    </td>
+                    <td class="px-3 py-2.5 text-muted-foreground">
+                        <Badge variant="secondary">
+                            {row.original.model}
+                        </Badge>
+                    </td>
+                    <td
+                        class="whitespace-nowrap px-3 py-2.5 text-muted-foreground"
+                    >
+                        {formatDate(
+                            row.original.updated_at ?? row.original.created_at,
+                        )}
+                    </td>
+                    <td
+                        class="whitespace-nowrap px-3 py-2.5 text-muted-foreground"
+                    >
+                        {formatDate(row.original.created_at)}
+                    </td>
+                    <td class="px-3 py-2.5 text-right">
+                        <Button
+                            variant="ghost"
+                            size="sm"
+                            disabled={isPending}
+                            onclick={() => toggleArchive(row.original)}
+                        >
+                            {#if isPending}
+                                <Icon
+                                    icon="fa6-solid:spinner"
+                                    class="size-3.5 animate-spin"
+                                />
+                            {:else}
+                                <Icon
+                                    icon={row.original.archived
+                                        ? "fa6-solid:box-open"
+                                        : "fa6-solid:box-archive"}
+                                    class="size-3.5"
+                                />
+                            {/if}
+                            {row.original.archived ? "Unarchive" : "Archive"}
+                        </Button>
+                    </td>
+                </tr>
+            {/each}
+        </tbody>
+    </table>
 </div>

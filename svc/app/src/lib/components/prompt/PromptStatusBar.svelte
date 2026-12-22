@@ -68,57 +68,66 @@ const status = $derived<Status>(
 </script>
 
 <div
-  role="status"
-  aria-live="polite"
-  class={cn(
-    "pointer-events-none mb-2 flex min-h-6 items-center justify-center px-4",
-    className,
-  )}
+    role="status"
+    aria-live="polite"
+    class={cn(
+        "pointer-events-none mb-2 flex min-h-6 items-center justify-center px-4",
+        className,
+    )}
 >
-  {#if status === "error"}
-    {#if onShowError}
-      <button
-        type="button"
-        onclick={() => onShowError?.()}
-        in:fade={{ duration: 120 }}
-        out:fade={{ duration: 120 }}
-        class="pointer-events-auto flex max-w-full cursor-pointer items-center gap-1.5 rounded-full border border-destructive/30 bg-destructive/10 px-3 py-1 text-xs font-medium text-destructive shadow-sm transition-colors hover:bg-destructive/20"
-      >
-        <Icon icon="fa6-solid:circle-exclamation" class="size-3.5 shrink-0" />
-        <span>Show error</span>
-      </button>
-    {:else}
-      <div
-        in:fade={{ duration: 120 }}
-        out:fade={{ duration: 120 }}
-        role="alert"
-        class="pointer-events-auto flex max-w-full items-center gap-1.5 rounded-full border border-destructive/30 bg-destructive/10 px-3 py-1 text-xs font-medium text-destructive shadow-sm"
-      >
-        <Icon icon="fa6-solid:circle-exclamation" class="size-3.5 shrink-0" />
-        <span class="truncate">{error}</span>
-      </div>
+    {#if status === "error"}
+        {#if onShowError}
+            <button
+                type="button"
+                onclick={() => onShowError?.()}
+                in:fade={{ duration: 120 }}
+                out:fade={{ duration: 120 }}
+                class="pointer-events-auto flex max-w-full cursor-pointer items-center gap-1.5 rounded-full border border-destructive/30 bg-destructive/10 px-3 py-1 text-xs font-medium text-destructive shadow-sm transition-colors hover:bg-destructive/20"
+            >
+                <Icon
+                    icon="fa6-solid:circle-exclamation"
+                    class="size-3.5 shrink-0"
+                />
+                <span>Show error</span>
+            </button>
+        {:else}
+            <div
+                in:fade={{ duration: 120 }}
+                out:fade={{ duration: 120 }}
+                role="alert"
+                class="pointer-events-auto flex max-w-full items-center gap-1.5 rounded-full border border-destructive/30 bg-destructive/10 px-3 py-1 text-xs font-medium text-destructive shadow-sm"
+            >
+                <Icon
+                    icon="fa6-solid:circle-exclamation"
+                    class="size-3.5 shrink-0"
+                />
+                <span class="truncate">{error}</span>
+            </div>
+        {/if}
+    {:else if status === "busy"}
+        <span class="sr-only">Working. Please wait.</span>
+        <div
+            aria-hidden="true"
+            in:fade={{ duration: 150 }}
+            out:fade={{ duration: 150 }}
+            class="flex items-center gap-1.5 text-xs text-muted-foreground"
+        >
+            <Icon
+                icon="fa6-solid:spinner"
+                class="size-3 shrink-0 animate-spin"
+            />
+            {#key quoteIndex}
+                <span in:fade={{ duration: 250 }}>{quotes[quoteIndex]}</span>
+            {/key}
+        </div>
+    {:else if status === "saved"}
+        <div
+            in:fade={{ duration: 150 }}
+            out:fade={{ duration: 300 }}
+            class="flex items-center gap-1.5 text-xs text-muted-foreground"
+        >
+            <Icon icon="fa6-regular:circle-check" class="size-3 shrink-0" />
+            <span>Saved</span>
+        </div>
     {/if}
-  {:else if status === "busy"}
-    <span class="sr-only">Working. Please wait.</span>
-    <div
-      aria-hidden="true"
-      in:fade={{ duration: 150 }}
-      out:fade={{ duration: 150 }}
-      class="flex items-center gap-1.5 text-xs text-muted-foreground"
-    >
-      <Icon icon="fa6-solid:spinner" class="size-3 shrink-0 animate-spin" />
-      {#key quoteIndex}
-        <span in:fade={{ duration: 250 }}>{quotes[quoteIndex]}</span>
-      {/key}
-    </div>
-  {:else if status === "saved"}
-    <div
-      in:fade={{ duration: 150 }}
-      out:fade={{ duration: 300 }}
-      class="flex items-center gap-1.5 text-xs text-muted-foreground"
-    >
-      <Icon icon="fa6-regular:circle-check" class="size-3 shrink-0" />
-      <span>Saved</span>
-    </div>
-  {/if}
 </div>

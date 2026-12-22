@@ -90,60 +90,91 @@ const sections: AdminSection[] = [
 </script>
 
 {#if isAdmin}
-  <ScrollArea class="h-full" orientation="vertical">
-  <div class="mx-auto w-full max-w-5xl space-y-6 p-6">
-    <header class="flex items-center gap-3">
-      <Icon icon="fa6-solid:shield-halved" class="size-6 text-primary" />
-      <div class="flex flex-1 items-center gap-2">
-        <h1 class="text-2xl font-semibold tracking-tight">Admin</h1>
-        <Badge variant="secondary">Lerpz.Admin</Badge>
-      </div>
-    </header>
+    <ScrollArea class="h-full" orientation="vertical">
+        <div class="mx-auto w-full max-w-5xl space-y-6 p-6">
+            <header class="flex items-center gap-3">
+                <Icon
+                    icon="fa6-solid:shield-halved"
+                    class="size-6 text-primary"
+                />
+                <div class="flex flex-1 items-center gap-2">
+                    <h1 class="text-2xl font-semibold tracking-tight">Admin</h1>
+                    <Badge variant="secondary">Lerpz.Admin</Badge>
+                </div>
+            </header>
 
-    <p class="text-sm text-muted-foreground">
-      Signed in as <span class="font-medium text-foreground">{msalStore.activeAccount?.name}</span>.
-      These tools are only visible to accounts with the Lerpz.Admin role.
-    </p>
+            <p class="text-sm text-muted-foreground">
+                Signed in as
+                <span class="font-medium text-foreground"
+                    >{msalStore.activeAccount?.name}</span
+                >. These tools are only visible to accounts with the Lerpz.Admin
+                role.
+            </p>
 
-    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      <Card class="flex h-full flex-col">
-        <CardHeader>
-          <div class="flex items-center gap-2">
-            <Icon icon="fa6-solid:database" class="size-4 text-muted-foreground" />
-            <CardTitle>Models</CardTitle>
-          </div>
-          <CardDescription>Import models from LiteLLM and refresh their metadata.</CardDescription>
-        </CardHeader>
-        <CardContent class="mt-auto flex flex-col gap-3">
-          <p class="text-sm text-muted-foreground">Database-only models are kept.</p>
-          <Button
-            variant="outline"
-            disabled={provisioning || !accountKey}
-            aria-busy={provisioning}
-            onclick={provision}
-          >
-            {#if provisioning}
-              <Icon icon="fa6-solid:spinner" class="animate-spin" aria-hidden="true" />
-            {:else}
-              <Icon icon="fa6-solid:arrows-rotate" aria-hidden="true" />
-            {/if}
-            {provisioning ? "Provisioning…" : "Provision models"}
-          </Button>
-        </CardContent>
-      </Card>
-      {#each sections as section (section.title)}
-        <Card class="flex h-full flex-col">
-          <CardHeader>
-            <div class="flex items-center gap-2">
-              <Icon icon={section.icon} class="size-4 text-muted-foreground" />
-              <CardTitle>{section.title}</CardTitle>
+            <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <Card class="flex h-full flex-col">
+                    <CardHeader>
+                        <div class="flex items-center gap-2">
+                            <Icon
+                                icon="fa6-solid:database"
+                                class="size-4 text-muted-foreground"
+                            />
+                            <CardTitle>Models</CardTitle>
+                        </div>
+                        <CardDescription
+                            >Import models from LiteLLM and refresh their
+                            metadata.</CardDescription
+                        >
+                    </CardHeader>
+                    <CardContent class="mt-auto flex flex-col gap-3">
+                        <p class="text-sm text-muted-foreground">
+                            Database-only models are kept.
+                        </p>
+                        <Button
+                            variant="outline"
+                            disabled={provisioning || !accountKey}
+                            aria-busy={provisioning}
+                            onclick={provision}
+                        >
+                            {#if provisioning}
+                                <Icon
+                                    icon="fa6-solid:spinner"
+                                    class="animate-spin"
+                                    aria-hidden="true"
+                                />
+                            {:else}
+                                <Icon
+                                    icon="fa6-solid:arrows-rotate"
+                                    aria-hidden="true"
+                                />
+                            {/if}
+                            {provisioning
+                                ? "Provisioning…"
+                                : "Provision models"}
+                        </Button>
+                    </CardContent>
+                </Card>
+                {#each sections as section (section.title)}
+                    <Card class="flex h-full flex-col">
+                        <CardHeader>
+                            <div class="flex items-center gap-2">
+                                <Icon
+                                    icon={section.icon}
+                                    class="size-4 text-muted-foreground"
+                                />
+                                <CardTitle>{section.title}</CardTitle>
+                            </div>
+                            <CardDescription
+                                >{section.description}</CardDescription
+                            >
+                        </CardHeader>
+                        <CardContent
+                            class="mt-auto text-sm text-muted-foreground"
+                            >Not built yet.</CardContent
+                        >
+                    </Card>
+                {/each}
             </div>
-            <CardDescription>{section.description}</CardDescription>
-          </CardHeader>
-          <CardContent class="mt-auto text-sm text-muted-foreground">Not built yet.</CardContent>
-        </Card>
-      {/each}
-    </div>
-  </div>
-  </ScrollArea>
+        </div>
+    </ScrollArea>
 {/if}

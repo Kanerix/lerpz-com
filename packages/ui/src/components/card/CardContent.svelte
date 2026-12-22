@@ -9,10 +9,6 @@ let {
 }: { class?: string; children?: Snippet; [key: string]: unknown } = $props();
 </script>
 
-<div
-  data-slot="card-content"
-  class={cn("p-6 pt-0", className)}
-  {...rest}
->
+<div data-slot="card-content" class={cn("p-6 pt-0", className)} {...rest}>
     {@render children?.()}
 </div>

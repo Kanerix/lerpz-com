@@ -24,24 +24,24 @@ const sidebar = useSidebar();
 </script>
 
 {#if rest.href}
-<a
-  data-slot="sidebar-menu-button"
-  data-sidebar="menu-button"
-  data-active={isActive}
-  class={cn(sidebarMenuButtonVariants({ size }), className)}
-  {...rest}
->
-  {@render children?.()}
-</a>
+    <a
+        data-slot="sidebar-menu-button"
+        data-sidebar="menu-button"
+        data-active={isActive}
+        class={cn(sidebarMenuButtonVariants({ size }), className)}
+        {...rest}
+    >
+        {@render children?.()}
+    </a>
 {:else}
-<button
-  data-slot="sidebar-menu-button"
-  data-sidebar="menu-button"
-  data-active={isActive}
-  type="button"
-  class={cn(sidebarMenuButtonVariants({ size }), className)}
-  {...rest}
->
-  {@render children?.()}
-</button>
+    <button
+        data-slot="sidebar-menu-button"
+        data-sidebar="menu-button"
+        data-active={isActive}
+        type="button"
+        class={cn(sidebarMenuButtonVariants({ size }), className)}
+        {...rest}
+    >
+        {@render children?.()}
+    </button>
 {/if}

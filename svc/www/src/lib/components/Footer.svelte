@@ -36,11 +36,11 @@ const groups: SiteFooterGroup[] = [
 </script>
 
 <SiteFooter
-  name="Lerpz"
-  homeHref={resolve("/")}
-  logoSrc={asset("/lerpz.svg")}
-  description="Independent software. Built in the open, from the interface to the infrastructure."
-  {groups}
-  copyright={`© 2026 ${site.name}. All rights reserved.`}
-  note="A little room for what comes next."
+    name="Lerpz"
+    homeHref={resolve("/")}
+    logoSrc={asset("/lerpz.svg")}
+    description="Independent software. Built in the open, from the interface to the infrastructure."
+    {groups}
+    copyright={`© 2026 ${site.name}. All rights reserved.`}
+    note="A little room for what comes next."
 />

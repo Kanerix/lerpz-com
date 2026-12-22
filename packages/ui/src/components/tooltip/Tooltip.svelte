@@ -27,5 +27,5 @@ const positioning = $derived({
 </script>
 
 <Tooltip.Root {openDelay} {closeDelay} {positioning}>
-  {@render children?.()}
+    {@render children?.()}
 </Tooltip.Root>

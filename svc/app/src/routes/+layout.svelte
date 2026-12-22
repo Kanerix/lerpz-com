@@ -48,12 +48,12 @@ $effect(() => {
 </script>
 
 <svelte:head>
-  <title>Lerpz AI</title>
+    <title>Lerpz AI</title>
 </svelte:head>
 
 <ModeWatcher />
 <QueryClientProvider client={queryClient}>
-  {@render children()}
+    {@render children()}
 </QueryClientProvider>
 <ErrorDialog bind:open={errorDialog.open} error={errorDialog.error} />
 <Toaster />

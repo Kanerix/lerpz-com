@@ -6,8 +6,8 @@ Shared [Biome](https://biomejs.dev) configuration for the Lerpz monorepo.
 
 - `@lerpz/biome-config/svelte`, settings for Svelte projects that use
   Tailwind CSS (CSS Tailwind directives, the Svelte linter domain, and Svelte
-  file overrides). Tailwind class sorting (`useSortedClasses`) is off on
-  purpose, so classes are left in the order they are written.
+  file overrides). Tailwind class sorting (`useTailwindSortedClasses`) is
+  enabled.
 
 ## Usage
 
@@ -15,7 +15,7 @@ In a package's `biome.json`:
 
 ```json
 {
-    "$schema": "https://biomejs.dev/schemas/2.5.0/schema.json",
+    "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
     "root": false,
     "extends": ["@lerpz/biome-config/svelte"],
     "files": {

@@ -11,12 +11,18 @@ let { children }: { children: Snippet } = $props();
 </script>
 
 <svelte:head>
-  <title>Lerpz</title>
+    <title>Lerpz</title>
 </svelte:head>
 
 <ModeWatcher />
 <SiteShell {children}>
-  {#snippet header()}<Header />{/snippet}
-  {#snippet notice()}<StatusNotice />{/snippet}
-  {#snippet footer()}<Footer />{/snippet}
+    {#snippet header()}
+        <Header />
+    {/snippet}
+    {#snippet notice()}
+        <StatusNotice />
+    {/snippet}
+    {#snippet footer()}
+        <Footer />
+    {/snippet}
 </SiteShell>

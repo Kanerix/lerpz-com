@@ -21,26 +21,26 @@ let {
 </script>
 
 <div
-  data-slot="workspace-shell"
-  class={cn(
-    "h-svh min-h-svh w-full overflow-hidden",
-    "[&>[data-slot=sidebar-provider]]:h-svh [&>[data-slot=sidebar-provider]]:min-h-svh",
-    "[&_[data-slot=sidebar-inset]]:h-svh [&_[data-slot=sidebar-inset]]:min-h-0 [&_[data-slot=sidebar-inset]]:min-w-0 [&_[data-slot=sidebar-inset]]:overflow-hidden",
-    className,
-  )}
+    data-slot="workspace-shell"
+    class={cn(
+        "h-svh min-h-svh w-full overflow-hidden",
+        "[&>[data-slot=sidebar-provider]]:h-svh [&>[data-slot=sidebar-provider]]:min-h-svh",
+        "[&_[data-slot=sidebar-inset]]:h-svh [&_[data-slot=sidebar-inset]]:min-h-0 [&_[data-slot=sidebar-inset]]:min-w-0 [&_[data-slot=sidebar-inset]]:overflow-hidden",
+        className,
+    )}
 >
-  <SkipLink targetId={contentId} />
-  <SidebarProvider>
-    {@render sidebar()}
-    <SidebarInset>
-      {@render header()}
-      <main
-        id={contentId}
-        tabindex="-1"
-        class="relative min-h-0 w-full min-w-0 flex-1 overflow-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
-      >
-        {@render children()}
-      </main>
-    </SidebarInset>
-  </SidebarProvider>
+    <SkipLink targetId={contentId} />
+    <SidebarProvider>
+        {@render sidebar()}
+        <SidebarInset>
+            {@render header()}
+            <main
+                id={contentId}
+                tabindex="-1"
+                class="relative min-h-0 w-full min-w-0 flex-1 overflow-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+            >
+                {@render children()}
+            </main>
+        </SidebarInset>
+    </SidebarProvider>
 </div>

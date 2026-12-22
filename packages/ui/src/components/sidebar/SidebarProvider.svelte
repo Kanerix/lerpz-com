@@ -32,12 +32,16 @@ $effect(() => {
 </script>
 
 <div
-  bind:this={provider}
-  data-slot="sidebar-provider"
-  data-state={ctx.state}
-  style="--sidebar-width: 18rem; --sidebar-width-icon: 3rem;"
-  class="group/sidebar-wrapper relative flex min-h-screen w-full min-w-0"
+    bind:this={provider}
+    data-slot="sidebar-provider"
+    data-state={ctx.state}
+    style="--sidebar-width: 18rem; --sidebar-width-icon: 3rem;"
+    class="group/sidebar-wrapper relative flex min-h-screen w-full min-w-0"
 >
-  <span bind:this={fontProbe} aria-hidden="true" class="pointer-events-none invisible absolute h-px w-[1em]"></span>
-  {@render children?.()}
+    <span
+        bind:this={fontProbe}
+        aria-hidden="true"
+        class="pointer-events-none invisible absolute h-px w-[1em]"
+    ></span>
+    {@render children?.()}
 </div>

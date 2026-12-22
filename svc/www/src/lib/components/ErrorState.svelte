@@ -14,4 +14,14 @@ let {
 } = $props();
 </script>
 
-<ErrorPage {status} {title} {description} siteName="Lerpz" retryHref={page.url.href} homeHref={resolve("/")} homeLabel="Back to Lerpz" supportHref={resolve("/contact")} supportLabel="Contact Lerpz" />
+<ErrorPage
+    {status}
+    {title}
+    {description}
+    siteName="Lerpz"
+    retryHref={page.url.href}
+    homeHref={resolve("/")}
+    homeLabel="Back to Lerpz"
+    supportHref={resolve("/contact")}
+    supportLabel="Contact Lerpz"
+/>

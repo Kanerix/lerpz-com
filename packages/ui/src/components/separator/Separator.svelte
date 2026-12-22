@@ -12,12 +12,12 @@ let {
 } = $props();
 </script>
 <div
-  data-slot="separator"
-  data-orientation={orientation}
-  class={cn(
-    "shrink-0 bg-border",
-    orientation === "horizontal" ? "h-px w-full" : "h-full w-px",
-    className
-  )}
-  {...rest}
+    data-slot="separator"
+    data-orientation={orientation}
+    class={cn(
+        "shrink-0 bg-border",
+        orientation === "horizontal" ? "h-px w-full" : "h-full w-px",
+        className,
+    )}
+    {...rest}
 ></div>

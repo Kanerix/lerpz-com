@@ -139,12 +139,11 @@ $effect(() => {
     font-size: 1rem;
     line-height: 1.6;
     word-break: break-word;
-
 }
 
-
 /* Placeholder shown on the first empty block. */
-.markdown-editor-root :global(.markdown-editor p.is-editor-empty:first-child::before) {
+.markdown-editor-root
+    :global(.markdown-editor p.is-editor-empty:first-child::before) {
     content: attr(data-placeholder);
     color: var(--muted-foreground);
     float: left;

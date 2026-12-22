@@ -12,5 +12,5 @@ let {
 </script>
 
 <div class={cn("flex items-end gap-3", className)}>
-  {@render children?.()}
+    {@render children?.()}
 </div>

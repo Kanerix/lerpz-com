@@ -55,42 +55,42 @@ onDestroy(() => ai.backgroundVideo());
 </script>
 
 <div class="mx-auto flex h-full min-h-0 w-full max-w-5xl flex-col">
-  <div class="flex min-h-0 flex-1 flex-col items-center overflow-y-auto px-4">
-    {#if !ai.generatedVideo && !ai.isVideoLoading && !ai.videoError}
-      <PromptStarter
-        class="my-auto shrink-0"
-        provider={selectedProvider}
-        scene="video-keyframes"
-        label="An idea in motion"
-        title="Make the next scene."
-        description="Describe a moment, the movement, and the mood. Turn your starting point into a short video."
-        examples={EXAMPLE_PROMPTS}
-        onSelect={(prompt) => clapperStore.setPrompt(prompt)}
-      />
-    {:else}
-      <VideoStage
-        class="h-auto min-h-64 w-full grow py-4"
-        video={ai.generatedVideo}
-        isLoading={ai.isVideoLoading}
-        isBackgrounded={ai.isVideoBackgrounded}
-        startedAt={ai.videoStartedAt}
-        error={ai.videoError}
-        aspectRatio={clapperStore.aspectRatio}
-        onRetry={lastArgs ? () => generate(lastArgs!) : undefined}
-        onDismiss={ai.resetVideo}
-        onBackground={ai.backgroundVideo}
-        onForeground={ai.foregroundVideo}
-      />
-    {/if}
-  </div>
+    <div class="flex min-h-0 flex-1 flex-col items-center overflow-y-auto px-4">
+        {#if !ai.generatedVideo && !ai.isVideoLoading && !ai.videoError}
+            <PromptStarter
+                class="my-auto shrink-0"
+                provider={selectedProvider}
+                scene="video-keyframes"
+                label="An idea in motion"
+                title="Make the next scene."
+                description="Describe a moment, the movement, and the mood. Turn your starting point into a short video."
+                examples={EXAMPLE_PROMPTS}
+                onSelect={(prompt) => clapperStore.setPrompt(prompt)}
+            />
+        {:else}
+            <VideoStage
+                class="h-auto min-h-64 w-full grow py-4"
+                video={ai.generatedVideo}
+                isLoading={ai.isVideoLoading}
+                isBackgrounded={ai.isVideoBackgrounded}
+                startedAt={ai.videoStartedAt}
+                error={ai.videoError}
+                aspectRatio={clapperStore.aspectRatio}
+                onRetry={lastArgs ? () => generate(lastArgs!) : undefined}
+                onDismiss={ai.resetVideo}
+                onBackground={ai.backgroundVideo}
+                onForeground={ai.foregroundVideo}
+            />
+        {/if}
+    </div>
 
-  <Clapper
-    class="shrink-0"
-    onSubmit={async (args) => generate(args)}
-    onEnhance={ai.enhanceVideo}
-    isGenerating={ai.isVideoLoading}
-    error={ai.videoError}
-    models={ai.models}
-    isModelsLoading={ai.isModelsLoading}
-  />
+    <Clapper
+        class="shrink-0"
+        onSubmit={async (args) => generate(args)}
+        onEnhance={ai.enhanceVideo}
+        isGenerating={ai.isVideoLoading}
+        error={ai.videoError}
+        models={ai.models}
+        isModelsLoading={ai.isModelsLoading}
+    />
 </div>

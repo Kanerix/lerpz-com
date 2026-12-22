@@ -16,13 +16,15 @@ let html = $derived.by(() => {
 </script>
 
 {#if html !== null}
-  <div class={cn("markdown-body", className)}>{@html html}</div>
+    <div class={cn("markdown-body", className)}>{@html html}</div>
 {:else}
-  <div class={cn("markdown-body whitespace-pre-wrap", className)}>{content}</div>
+    <div class={cn("markdown-body whitespace-pre-wrap", className)}>
+        {content}
+    </div>
 {/if}
 
 <style>
-.markdown-body :global(> * + *) {
+.markdown-body > :global(* + *) {
     margin-top: 0.875rem;
 }
 
@@ -66,7 +68,6 @@ let html = $derived.by(() => {
     border-radius: 0.875rem;
     padding: 1rem 1.25rem;
     overflow-x: auto;
-
 }
 
 .markdown-body :global(pre code) {
@@ -100,7 +101,6 @@ let html = $derived.by(() => {
     border: none;
     border-top: 1px solid var(--border);
 }
-
 
 .markdown-body :global(.hljs) {
     color: var(--foreground);

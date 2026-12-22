@@ -10,12 +10,12 @@ let {
 </script>
 
 <div
-  data-slot="card"
-  class={cn(
-    "bg-card text-card-foreground rounded-lg border shadow-sm",
-    className
-  )}
-  {...rest}
+    data-slot="card"
+    class={cn(
+        "bg-card text-card-foreground rounded-lg border shadow-sm",
+        className,
+    )}
+    {...rest}
 >
-  {@render children?.()}
+    {@render children?.()}
 </div>

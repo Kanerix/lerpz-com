@@ -335,12 +335,12 @@
 
     @media (pointer: coarse) {
         :where(
-                button,
-                [data-slot="button"],
-                select,
-                input:not([type="checkbox"]):not([type="radio"]),
-                textarea
-            ) {
+            button,
+            [data-slot="button"],
+            select,
+            input:not([type="checkbox"]):not([type="radio"]),
+            textarea
+        ) {
             min-block-size: 2.75rem;
         }
 

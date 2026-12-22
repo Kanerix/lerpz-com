@@ -40,21 +40,24 @@ async function copy() {
 </script>
 
 <Tooltip side="bottom" align={tooltipAlign}>
-  <TooltipTrigger>
-    {#snippet asChild(getProps)}
-      <Button
-        {...getProps()}
-        variant="ghost"
-        size="icon-xs"
-        onclick={copy}
-        aria-label={copied ? "Copied to clipboard" : "Copy message"}
-        class={cn("text-muted-foreground", className)}
-      >
-        <Icon icon={copied ? "fa6-solid:check" : "fa6-regular:copy"} class="size-3.5 shrink-0" />
-      </Button>
-    {/snippet}
-  </TooltipTrigger>
-  <TooltipContent>
-    <p>{copied ? "Copied!" : "Copy message"}</p>
-  </TooltipContent>
+    <TooltipTrigger>
+        {#snippet asChild(getProps)}
+            <Button
+                {...getProps()}
+                variant="ghost"
+                size="icon-xs"
+                onclick={copy}
+                aria-label={copied ? "Copied to clipboard" : "Copy message"}
+                class={cn("text-muted-foreground", className)}
+            >
+                <Icon
+                    icon={copied ? "fa6-solid:check" : "fa6-regular:copy"}
+                    class="size-3.5 shrink-0"
+                />
+            </Button>
+        {/snippet}
+    </TooltipTrigger>
+    <TooltipContent>
+        <p>{copied ? "Copied!" : "Copy message"}</p>
+    </TooltipContent>
 </Tooltip>

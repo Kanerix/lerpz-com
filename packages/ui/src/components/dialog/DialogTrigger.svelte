@@ -11,9 +11,9 @@ let {
 </script>
 
 <Dialog.Trigger
-  data-slot="dialog-trigger"
-  class={cn("cursor-pointer", className)}
-  {...rest}
+    data-slot="dialog-trigger"
+    class={cn("cursor-pointer", className)}
+    {...rest}
 >
-  {@render children?.()}
+    {@render children?.()}
 </Dialog.Trigger>

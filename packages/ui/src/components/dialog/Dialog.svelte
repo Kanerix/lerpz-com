@@ -13,6 +13,4 @@ let {
 } = $props();
 </script>
 
-<Dialog.Root bind:open {...rest}>
-  {@render children?.()}
-</Dialog.Root>
+<Dialog.Root bind:open {...rest}> {@render children?.()} </Dialog.Root>

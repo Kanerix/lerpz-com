@@ -8,5 +8,5 @@ const accountKey = $derived(msalStore.accountKey);
 </script>
 
 {#key `${accountKey}:${params.agent}`}
-  <RuntimeDetails agent={params.agent} />
+    <RuntimeDetails agent={params.agent} />
 {/key}

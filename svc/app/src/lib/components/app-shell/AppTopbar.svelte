@@ -82,21 +82,21 @@ const title = $derived.by(() => {
 </script>
 
 <svelte:head>
-  <title>{title} | Lerpz AI</title>
+    <title>{title} | Lerpz AI</title>
 </svelte:head>
 
 <WorkspaceTopbar
-  {title}
-  breadcrumbs={[
-    { label: "Workspace", href: "/ai/chats" },
-    ...(section ? [{ label: section.label, href: section.href }] : []),
-  ]}
+    {title}
+    breadcrumbs={[
+        { label: "Workspace", href: "/ai/chats" },
+        ...(section ? [{ label: section.label, href: section.href }] : []),
+    ]}
 >
-  {#snippet actions()}
-    <ShellAction href="/ai/chats">
-      <Icon icon="fa6-solid:plus" />
-      New chat
-    </ShellAction>
-    <NotificationBell />
-  {/snippet}
+    {#snippet actions()}
+        <ShellAction href="/ai/chats">
+            <Icon icon="fa6-solid:plus" />
+            New chat
+        </ShellAction>
+        <NotificationBell />
+    {/snippet}
 </WorkspaceTopbar>

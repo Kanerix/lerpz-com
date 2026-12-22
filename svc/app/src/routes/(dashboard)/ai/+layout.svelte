@@ -230,38 +230,50 @@ const showChatbox = $derived(
 </script>
 
 {#if showChatbox}
-  <div class="relative flex h-full min-h-0 min-w-0 flex-col">
-    <h1 class="sr-only">{page.url.pathname === "/ai/chats" ? "New chat" : "Conversation"}</h1>
-    <div class="min-h-0 min-w-0 flex-1">
-      {@render children()}
-    </div>
-  <Chatbox
-    onSubmit={async (args) => {
-      const model = modelsHook.models.find((m) => m.value === args.model);
-      const reasoning = model?.reasoning
-        ? (args.modelSettings.reasoning ?? DEFAULT_REASONING_LEVEL)
-        : null;
+    <div class="relative flex h-full min-h-0 min-w-0 flex-col">
+        <h1 class="sr-only">
+            {page.url.pathname === "/ai/chats" ? "New chat" : "Conversation"}
+        </h1>
+        <div class="min-h-0 min-w-0 flex-1">
+            {@render children()}
+        </div>
+        <Chatbox
+            onSubmit={async (args) => {
+                const model = modelsHook.models.find(
+                    (m) => m.value === args.model,
+                );
+                const reasoning = model?.reasoning
+                    ? (args.modelSettings.reasoning ?? DEFAULT_REASONING_LEVEL)
+                    : null;
 
-      const provider = model?.provider ?? null;
-      if (chatboxStore.editingMessageId) {
-        editChat(args.prompt, { model: args.model, reasoning, provider });
-        chatboxStore.stopEditing();
-      } else {
-        sendChat(args.prompt, { model: args.model, reasoning, provider });
-      }
-    }}
-    onEnhance={enhanceChat}
-    onStop={chat.stop}
-    isStreaming={isPending}
-    isThinking={isPending}
-    isSaved={chat.isSaved}
-    error={chat.error}
-    errorValue={chat.errorValue}
-    models={modelsHook.models}
-    isModelsLoading={modelsHook.isLoading}
-    loadModels={modelsHook.loadModels}
-  />
-  </div>
+                const provider = model?.provider ?? null;
+                if (chatboxStore.editingMessageId) {
+                    editChat(args.prompt, {
+                        model: args.model,
+                        reasoning,
+                        provider,
+                    });
+                    chatboxStore.stopEditing();
+                } else {
+                    sendChat(args.prompt, {
+                        model: args.model,
+                        reasoning,
+                        provider,
+                    });
+                }
+            }}
+            onEnhance={enhanceChat}
+            onStop={chat.stop}
+            isStreaming={isPending}
+            isThinking={isPending}
+            isSaved={chat.isSaved}
+            error={chat.error}
+            errorValue={chat.errorValue}
+            models={modelsHook.models}
+            isModelsLoading={modelsHook.isLoading}
+            loadModels={modelsHook.loadModels}
+        />
+    </div>
 {:else}
-  {@render children()}
+    {@render children()}
 {/if}

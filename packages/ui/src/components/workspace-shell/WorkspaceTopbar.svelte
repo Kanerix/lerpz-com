@@ -19,40 +19,59 @@ let {
 </script>
 
 <ShellHeader variant="workspace" class="shrink-0">
-  {#snippet leading()}
-    <div class="flex min-w-0 max-w-full flex-wrap items-center gap-3 sm:gap-4">
-      <SidebarTrigger class="size-11 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring" />
-      <div class="flex min-w-0 max-w-full flex-col sm:flex-row sm:items-center sm:gap-3">
-        {#if breadcrumbs.length}
-          <nav aria-label="Breadcrumb" class="workspace-breadcrumbs hidden min-w-0 flex-wrap items-center">
-            {#each breadcrumbs as item, index}
-              {#if index > 0}
-                <Icon icon="fa6-solid:angle-right" class="size-3 shrink-0 text-muted-foreground" aria-hidden="true" />
-              {/if}
-              <ShellNavLink {item} />
-            {/each}
-          </nav>
-        {/if}
-        <p class="break-words text-sm font-semibold tracking-tight sm:text-base">{title}</p>
-      </div>
-    </div>
-  {/snippet}
-  {#snippet actions()}
-    <div class="workspace-actions flex min-w-0 max-w-full flex-wrap items-center gap-2 [&>[data-slot=shell-action]]:hidden">
-      {@render headerActions?.()}
-      <ThemeButton />
-    </div>
-  {/snippet}
+    {#snippet leading()}
+        <div
+            class="flex min-w-0 max-w-full flex-wrap items-center gap-3 sm:gap-4"
+        >
+            <SidebarTrigger
+                class="size-11 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            />
+            <div
+                class="flex min-w-0 max-w-full flex-col sm:flex-row sm:items-center sm:gap-3"
+            >
+                {#if breadcrumbs.length}
+                    <nav
+                        aria-label="Breadcrumb"
+                        class="workspace-breadcrumbs hidden min-w-0 flex-wrap items-center"
+                    >
+                        {#each breadcrumbs as item, index}
+                            {#if index > 0}
+                                <Icon
+                                    icon="fa6-solid:angle-right"
+                                    class="size-3 shrink-0 text-muted-foreground"
+                                    aria-hidden="true"
+                                />
+                            {/if}
+                            <ShellNavLink {item} />
+                        {/each}
+                    </nav>
+                {/if}
+                <p
+                    class="break-words text-sm font-semibold tracking-tight sm:text-base"
+                >
+                    {title}
+                </p>
+            </div>
+        </div>
+    {/snippet}
+    {#snippet actions()}
+        <div
+            class="workspace-actions flex min-w-0 max-w-full flex-wrap items-center gap-2 [&>[data-slot=shell-action]]:hidden"
+        >
+            {@render headerActions?.()}
+            <ThemeButton />
+        </div>
+    {/snippet}
 </ShellHeader>
 
 <style>
-  @container shell-header (min-width: 50rem) {
+@container shell-header (min-width: 50rem) {
     .workspace-breadcrumbs {
-      display: flex;
+        display: flex;
     }
 
     .workspace-actions :global([data-slot="shell-action"]) {
-      display: inline-flex;
+        display: inline-flex;
     }
-  }
+}
 </style>
