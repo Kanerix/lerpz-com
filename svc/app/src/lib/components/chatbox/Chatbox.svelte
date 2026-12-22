@@ -78,16 +78,6 @@ const canSubmit = $derived(
 let cardEl = $state<HTMLDivElement | null>(null);
 
 $effect(() => {
-    const el = cardEl;
-    if (!el) return;
-    const observer = new ResizeObserver(() => {
-        chatboxStore.setChatboxHeight(el.offsetHeight);
-    });
-    observer.observe(el);
-    return () => observer.disconnect();
-});
-
-$effect(() => {
     chatboxStore.setChatboxAnchor(cardEl);
 });
 
@@ -173,59 +163,58 @@ function handleEnter() {
 }
 </script>
 
-<PromptComposer
-  bind:cardEl
-  class="shrink-0"
->
-  {#snippet statusBar()}
-    <ChatStatusBar
-      {isThinking}
-      {isSaved}
-      {error}
-      onShowError={() => (errorDialogOpen = true)}
-    />
-  {/snippet}
-  {#snippet overlay()}
-    {#if chatboxStore.followButtonVisible}
-      <div
-        transition:fly={{ y: 12, duration: 200, easing: cubicOut }}
-        class="flex justify-center pb-3"
+<div class="pointer-events-none absolute inset-x-0 bottom-0 z-10">
+  {#if chatboxStore.followButtonVisible}
+    <div
+      transition:fly={{ y: 12, duration: 200, easing: cubicOut }}
+      class="flex justify-center"
+    >
+      <Button
+        variant="outline"
+        size="sm"
+        onclick={() => chatboxStore.followAgentHandler?.()}
+        class="pointer-events-auto rounded-full bg-background/90 shadow-lg backdrop-blur"
       >
-        <Button
-          variant="outline"
-          size="sm"
-          onclick={() => chatboxStore.followAgentHandler?.()}
-          class="rounded-full bg-background/90 shadow-lg backdrop-blur"
-        >
-          <Icon icon="fa6-solid:arrow-down" class="size-3.5" />
-          Follow agent
-        </Button>
-      </div>
-    {/if}
-  {/snippet}
-  <PromptInputRow>
-    <MarkdownEditor
-      value={chatboxStore.prompt}
-      onChange={(md) => chatboxStore.setPrompt(md)}
-      onEnter={handleEnter}
-      disabled={isPending}
-      {placeholder}
-      autofocus
-      class="min-w-0 grow self-stretch px-1 py-2"
-    />
-    <PromptSubmitButton
-      loading={isSubmitPending}
-      streaming={isStreaming}
-      disabled={!canSubmit}
-      label="Send prompt"
-      onclick={submit}
-      onStop={onStop}
-    />
-  </PromptInputRow>
-  <!-- Settings row -->
-  {#if showSettings}
-    <ChatboxSettings {enhance} {isPending} {isEnhancePending} />
+        <Icon icon="fa6-solid:arrow-down" class="size-3.5" />
+        Follow agent
+      </Button>
+    </div>
   {/if}
-</PromptComposer>
+  <div bind:clientHeight={chatboxStore.chatboxHeight}>
+    <PromptComposer bind:cardEl class="[&_.composer-card]:pointer-events-auto">
+      {#snippet statusBar()}
+        <ChatStatusBar
+          {isThinking}
+          {isSaved}
+          {error}
+          onShowError={() => (errorDialogOpen = true)}
+        />
+      {/snippet}
+      <PromptInputRow>
+        <MarkdownEditor
+          value={chatboxStore.prompt}
+          onChange={(md) => chatboxStore.setPrompt(md)}
+          onEnter={handleEnter}
+          disabled={isPending}
+          {placeholder}
+          autofocus
+          class="min-w-0 grow self-stretch px-1 pt-2"
+        />
+        <PromptSubmitButton
+          loading={isSubmitPending}
+          streaming={isStreaming}
+          disabled={!canSubmit}
+          label="Send prompt"
+          onclick={submit}
+          onStop={onStop}
+        />
+      </PromptInputRow>
+      <!-- Settings row -->
+      {#if showSettings}
+        <ChatboxSettings {enhance} {isPending} {isEnhancePending} />
+      {/if}
+    </PromptComposer>
+  </div>
+</div>
 
 <ErrorDialog bind:open={errorDialogOpen} error={errorValue} />

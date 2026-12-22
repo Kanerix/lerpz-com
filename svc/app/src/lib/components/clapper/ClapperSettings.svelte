@@ -29,7 +29,7 @@ async function handleEnhance() {
 }
 </script>
 
-<div class="flex flex-wrap items-center gap-2 border-t border-border/60 pt-3">
+<div class="flex flex-wrap items-center gap-2">
   <ModelSelector
     disabled={isPending}
     models={clapper.models}

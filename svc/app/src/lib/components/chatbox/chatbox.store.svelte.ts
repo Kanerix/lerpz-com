@@ -40,9 +40,6 @@ class ChatboxStore {
     setChatboxAnchor(el: HTMLElement | null) {
         this.chatboxAnchor = el;
     }
-    setChatboxHeight(height: number) {
-        this.chatboxHeight = height;
-    }
     setFollowButtonVisible(visible: boolean) {
         this.followButtonVisible = visible;
     }

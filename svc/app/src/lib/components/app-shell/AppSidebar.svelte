@@ -1,5 +1,7 @@
 <script lang="ts">
+import Icon from "@iconify/svelte";
 import {
+    Button,
     type ShellLink,
     type SidebarCategory,
     WorkspaceSidebar,
@@ -96,6 +98,7 @@ const pages: (ShellLink & { role?: string })[] = [
     },
 ];
 
+let resourcesOpen = $state(false);
 const visiblePages = $derived(
     pages.filter((item) => !item.role || msalStore.hasRole(item.role)),
 );
@@ -106,13 +109,23 @@ const visiblePages = $derived(
   homeHref="/ai/chats"
   currentPath={page.url.pathname}
   navigation={categories}
-  secondary={visiblePages}
+  secondary={resourcesOpen ? visiblePages : []}
   action={{ label: "New chat", href: "/ai/chats", icon: "fa6-solid:plus" }}
 >
   {#snippet recent()}
     <SidebarChats />
   {/snippet}
   {#snippet account()}
+    <Button
+      variant="ghost"
+      size="xs"
+      class="h-5 min-h-0 -mx-3 -mt-3 max-w-none self-stretch rounded-none border-0 p-0 text-muted-foreground group-data-[state=collapsed]:m-0 pointer-coarse:h-6"
+      aria-label={resourcesOpen ? "Hide resources" : "Show resources"}
+      aria-expanded={resourcesOpen}
+      onclick={() => (resourcesOpen = !resourcesOpen)}
+    >
+      <Icon icon={resourcesOpen ? "fa6-solid:caret-down" : "fa6-solid:caret-up"} class="size-4" aria-hidden="true" />
+    </Button>
     <UserInfo />
   {/snippet}
 </WorkspaceSidebar>

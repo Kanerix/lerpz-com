@@ -257,7 +257,7 @@ $effect(() => {
     const observer = new ResizeObserver(() => {
         if (autoScroll) scrollToBottom();
     });
-    observer.observe(contentRef);
+    observer.observe(contentRef, { box: "border-box" });
     return () => observer.disconnect();
 });
 
@@ -309,19 +309,25 @@ const EXAMPLE_PROMPTS: PromptExample[] = [
 </script>
 
 {#if messages.length === 0}
-  <PromptStarter
-    scene="chat-thinking"
-    class="h-full overflow-y-auto"
-    provider={selectedProvider}
-    title="Where shall we start?"
-    description="Think through a question, write something new, or work out your next step. Your conversation is saved automatically."
-    examples={EXAMPLE_PROMPTS}
-    onSelect={(prompt) => chatboxStore.setPrompt(prompt)}
-  />
+  <div class="h-full" style:padding-bottom={chatboxStore.chatboxHeight + "px"}>
+    <PromptStarter
+      scene="chat-thinking"
+      class="h-full overflow-y-auto"
+      provider={selectedProvider}
+      title="Where shall we start?"
+      description="Think through a question, write something new, or work out your next step. Your conversation is saved automatically."
+      examples={EXAMPLE_PROMPTS}
+      onSelect={(prompt) => chatboxStore.setPrompt(prompt)}
+    />
+  </div>
 {:else}
   <div class="relative h-full w-full p-2">
     <ScrollArea bind:viewportRef orientation="vertical" class="h-full w-full">
-      <div bind:this={contentRef} class="mx-auto flex min-w-0 max-w-4xl flex-col gap-6 px-2 py-6 sm:px-6">
+      <div
+        bind:this={contentRef}
+        class="mx-auto flex min-w-0 max-w-4xl flex-col gap-6 px-2 pt-6 sm:px-6"
+        style:padding-bottom={chatboxStore.chatboxHeight + "px"}
+      >
       {#each messages as message, index (message.id)}
         {@const isEditing = chatboxStore.editingMessageId === message.id}
         {@const isFailed = message.id === failedMessageId}

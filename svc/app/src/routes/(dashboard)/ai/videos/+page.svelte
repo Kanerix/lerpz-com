@@ -1,6 +1,4 @@
 <script lang="ts">
-import Icon from "@iconify/svelte";
-import { Button } from "@lerpz/ui";
 import { onDestroy } from "svelte";
 import { getAiContext } from "$lib/ai/context.svelte.js";
 import Clapper from "$lib/components/clapper/Clapper.svelte";
@@ -56,43 +54,33 @@ function generate(args: ClapperSubmitArgs) {
 onDestroy(() => ai.backgroundVideo());
 </script>
 
-
-<div class="mx-auto flex h-full min-h-0 w-full max-w-5xl flex-col overflow-y-auto">
-  <div class="flex min-h-48 w-full grow shrink-0 flex-col px-4 pt-4">
-    <div class="flex shrink-0 items-center justify-between gap-3 flex-wrap border-b border-border/60 pb-3">
-      <h1 class="text-2xl font-semibold tracking-tight">Video studio</h1>
-      <Button variant="ghost" size="sm" href="/ai/videos/gallery">
-        <Icon icon="fa6-solid:film" class="size-3.5" />
-        Your gallery
-      </Button>
-    </div>
+<div class="mx-auto flex h-full min-h-0 w-full max-w-5xl flex-col">
+  <div class="flex min-h-0 flex-1 flex-col items-center overflow-y-auto px-4">
     {#if !ai.generatedVideo && !ai.isVideoLoading && !ai.videoError}
-      <div class="flex flex-1 flex-col">
-        <PromptStarter
-          class="my-auto shrink-0"
-          provider={selectedProvider}
-          scene="video-keyframes"
-          label="An idea in motion"
-          title="Make the next scene."
-          description="Describe a moment, the movement, and the mood. Turn your starting point into a short video."
-          examples={EXAMPLE_PROMPTS}
-          onSelect={(prompt) => clapperStore.setPrompt(prompt)}
-        />
-      </div>
+      <PromptStarter
+        class="my-auto shrink-0"
+        provider={selectedProvider}
+        scene="video-keyframes"
+        label="An idea in motion"
+        title="Make the next scene."
+        description="Describe a moment, the movement, and the mood. Turn your starting point into a short video."
+        examples={EXAMPLE_PROMPTS}
+        onSelect={(prompt) => clapperStore.setPrompt(prompt)}
+      />
     {:else}
-    <VideoStage
-      class="h-auto min-h-64 grow py-4"
-      video={ai.generatedVideo}
-      isLoading={ai.isVideoLoading}
-      isBackgrounded={ai.isVideoBackgrounded}
-      startedAt={ai.videoStartedAt}
-      error={ai.videoError}
-      aspectRatio={clapperStore.aspectRatio}
-      onRetry={lastArgs ? () => generate(lastArgs!) : undefined}
-      onDismiss={ai.resetVideo}
-      onBackground={ai.backgroundVideo}
-      onForeground={ai.foregroundVideo}
-    />
+      <VideoStage
+        class="h-auto min-h-64 w-full grow py-4"
+        video={ai.generatedVideo}
+        isLoading={ai.isVideoLoading}
+        isBackgrounded={ai.isVideoBackgrounded}
+        startedAt={ai.videoStartedAt}
+        error={ai.videoError}
+        aspectRatio={clapperStore.aspectRatio}
+        onRetry={lastArgs ? () => generate(lastArgs!) : undefined}
+        onDismiss={ai.resetVideo}
+        onBackground={ai.backgroundVideo}
+        onForeground={ai.foregroundVideo}
+      />
     {/if}
   </div>
 

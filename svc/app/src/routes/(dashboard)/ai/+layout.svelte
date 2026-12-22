@@ -230,9 +230,9 @@ const showChatbox = $derived(
 </script>
 
 {#if showChatbox}
-  <div class="flex h-full min-w-0 flex-col overflow-y-auto">
-    <h1 class="mx-auto w-full max-w-4xl shrink-0 px-4 pt-4 text-2xl font-semibold tracking-tight sm:px-6">{page.url.pathname === "/ai/chats" ? "New chat" : "Conversation"}</h1>
-    <div class="min-h-48 min-w-0 flex-1 shrink-0">
+  <div class="relative flex h-full min-h-0 min-w-0 flex-col">
+    <h1 class="sr-only">{page.url.pathname === "/ai/chats" ? "New chat" : "Conversation"}</h1>
+    <div class="min-h-0 min-w-0 flex-1">
       {@render children()}
     </div>
   <Chatbox

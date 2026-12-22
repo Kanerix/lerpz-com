@@ -76,7 +76,7 @@ $effect(() => {
         ],
         editorProps: {
             attributes: {
-                class: "markdown-editor rounded-md focus-visible:outline-2 focus-visible:outline-ring",
+                class: "markdown-editor rounded-md focus-visible:outline-hidden",
                 role: "textbox",
                 "aria-label": "Message",
                 "aria-multiline": "true",

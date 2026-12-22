@@ -155,7 +155,7 @@ function handleInput(e: Event) {
   {#snippet statusBar()}
     <EaselStatusBar {isGenerating} {error} />
   {/snippet}
-  <label for="image-prompt" class="text-sm font-medium">Image prompt</label>
+  <label for="image-prompt" class="sr-only">Image prompt</label>
   <PromptInputRow>
     <textarea
       id="image-prompt"
@@ -168,8 +168,8 @@ function handleInput(e: Event) {
       placeholder="Describe the image you want to create…"
       rows="1"
       class={cn(
-        "min-w-0 grow resize-none self-stretch bg-transparent px-1 py-2 text-base",
-        "leading-relaxed placeholder:text-muted-foreground rounded-md focus-visible:outline-2 focus-visible:outline-ring",
+        "min-w-0 grow resize-none self-stretch bg-transparent px-1 pt-2 text-base",
+        "leading-relaxed placeholder:text-muted-foreground rounded-md focus-visible:outline-hidden",
         "disabled:cursor-wait disabled:opacity-60",
       )}
     ></textarea>
