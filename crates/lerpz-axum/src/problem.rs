@@ -441,7 +441,7 @@ where
                 location = self.location.map(|location| location.to_string()),
                 title = %self.title,
                 detail = %self.detail,
-                server_error = source,
+                server_error = source.as_deref().map(tracing::field::display),
                 "responding with a server error"
             );
         } else {
