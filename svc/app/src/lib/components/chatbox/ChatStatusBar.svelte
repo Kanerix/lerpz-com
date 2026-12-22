@@ -31,7 +31,7 @@ const quotes = [
 </script>
 
 <PromptStatusBar
-    class="mx-auto w-fit rounded-full bg-background/95 empty:hidden"
+    class="mx-auto h-8 w-fit max-w-full rounded-full bg-background/95 empty:invisible"
     busy={isThinking}
     saved={isSaved}
     {quotes}
