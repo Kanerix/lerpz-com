@@ -9,6 +9,7 @@ use utoipa::{
 pub(crate) const CHATS_TAG: &str = "chats";
 pub(crate) const IMAGES_TAG: &str = "images";
 pub(crate) const VIDEOS_TAG: &str = "videos";
+pub(crate) const JOBS_TAG: &str = "jobs";
 pub(crate) const ENHANCE_TAG: &str = "enhance";
 pub(crate) const MODELS_TAG: &str = "models";
 pub(crate) const GROUPS_TAG: &str = "groups";
@@ -35,6 +36,7 @@ pub(crate) const HEALTH_TAG: &str = "health";
     tags(
         (name = CHATS_TAG, description = "Manage AI conversations and stream responses via Server-Sent Events."),
         (name = IMAGES_TAG, description = "Generate and edit images using AI models, with completed images delivered via Server-Sent Events."),
+        (name = JOBS_TAG, description = "List background jobs."),
         (name = VIDEOS_TAG, description = "Generate videos using AI models and analyse them for titles and tags."),
         (name = ENHANCE_TAG, description = "Refine raw prompts into richer, model-ready prompts for chat, image, and video generation."),
         (name = MODELS_TAG, description = "Discover and manage the AI models available to your organization."),

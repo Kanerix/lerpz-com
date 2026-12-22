@@ -19,7 +19,6 @@ import type {
   CreateVideoResponse,
   ListVideosParams,
   ProblemSchema,
-  VideoJobResponse,
   VideoListResponse,
   VideoRequest
 } from '../models';
@@ -183,7 +182,7 @@ export const getCreateVideoUrl = () => {
 }
 
 /**
- * Starts a video generation job and returns immediately with a job id. The render runs in the background; poll `GET /videos/jobs/{id}` until the job reaches a terminal state (`completed` or `failed`).
+ * Starts a video generation job and returns immediately with a job id. The render runs in the background; poll `GET /jobs/{id}` until the job completes, fails or expires. A completed job returns a VideoItem in `result`.
  * @summary Create a new video
  */
 export const createVideo = async (videoRequest: VideoRequest, options?: RequestInit): Promise<createVideoResponse> => {
@@ -244,109 +243,3 @@ export const createCreateVideo = <TError = ErrorType<ProblemSchema>,
       > => {
       return createMutation(() => ({ ...getCreateVideoMutationOptions(options?.()) }), queryClient);
     }
-    export type getVideoJobResponse200 = {
-  data: VideoJobResponse
-  status: 200
-}
-
-export type getVideoJobResponse401 = {
-  data: ProblemSchema
-  status: 401
-}
-
-export type getVideoJobResponse404 = {
-  data: ProblemSchema
-  status: 404
-}
-
-export type getVideoJobResponse500 = {
-  data: ProblemSchema
-  status: 500
-}
-
-export type getVideoJobResponseSuccess = (getVideoJobResponse200) & {
-  headers: Headers;
-};
-export type getVideoJobResponseError = (getVideoJobResponse401 | getVideoJobResponse404 | getVideoJobResponse500) & {
-  headers: Headers;
-};
-
-export type getVideoJobResponse = (getVideoJobResponseSuccess | getVideoJobResponseError)
-
-export const getGetVideoJobUrl = (id: string,) => {
-
-
-
-
-  return `/api/v1/videos/jobs/${id}`
-}
-
-/**
- * Returns the current status of a video generation job. Poll this endpoint after creating a video until `status` is `completed` (the `video` field carries the result) or `failed` (the `error` field carries the reason).
- * @summary Get video job status
- */
-export const getVideoJob = async (id: string, options?: RequestInit): Promise<getVideoJobResponse> => {
-
-  return customFetch<getVideoJobResponse>(getGetVideoJobUrl(id),
-  {
-    ...options,
-    method: 'GET'
-
-
-  }
-);}
-
-
-
-
-
-export const getGetVideoJobQueryKey = (id: string,) => {
-    return [
-    `/api/v1/videos/jobs/${id}`
-    ] as const;
-    }
-
-
-export const getGetVideoJobQueryOptions = <TData = Awaited<ReturnType<typeof getVideoJob>>, TError = ErrorType<ProblemSchema>>(id: string, options?: { query?:Partial<CreateQueryOptions<Awaited<ReturnType<typeof getVideoJob>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
-) => {
-
-const {query: queryOptions, request: requestOptions} = options ?? {};
-
-  const queryKey =  queryOptions?.queryKey ?? getGetVideoJobQueryKey(id);
-
-
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getVideoJob>>> = ({ signal }) => getVideoJob(id, { signal, ...requestOptions });
-
-
-
-
-
-   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as CreateQueryOptions<Awaited<ReturnType<typeof getVideoJob>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
-}
-
-export type GetVideoJobQueryResult = NonNullable<Awaited<ReturnType<typeof getVideoJob>>>
-export type GetVideoJobQueryError = ErrorType<ProblemSchema>
-
-
-/**
- * @summary Get video job status
- */
-
-export function createGetVideoJob<TData = Awaited<ReturnType<typeof getVideoJob>>, TError = ErrorType<ProblemSchema>>(
- id: () =>  string, options?: () => { query?:Partial<CreateQueryOptions<Awaited<ReturnType<typeof getVideoJob>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: () => QueryClient
- ): CreateQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
-
-
-
-  const query = createQuery(() => getGetVideoJobQueryOptions(id(),options?.()), queryClient) as CreateQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
-
-  return query
-}
-
-
-
-
-
-

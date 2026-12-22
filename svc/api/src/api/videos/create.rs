@@ -22,9 +22,10 @@ use tokio_stream::StreamExt as _;
 use utoipa::ToSchema;
 use uuid::Uuid;
 
-use super::job_store::{self, JobRecord};
+use super::VideoItem;
 use crate::{
     config::CONFIG,
+    jobs::{self, JobKind},
     oapi::VIDEOS_TAG,
     state::{AppState, DatabasePool, OpenAI, RedisConnection, S3Client},
 };
@@ -48,8 +49,7 @@ pub struct VideoRequest {
 
 #[derive(Debug, Serialize, ToSchema)]
 pub struct CreateVideoResponse {
-    /// Identifier of the created job. Poll `GET /videos/jobs/{id}` with this to
-    /// track progress.
+    /// Identifier of the created job. Poll `GET /jobs/{id}` to track progress.
     id: Uuid,
     /// Current lifecycle status. Always `in_progress` for a freshly created job.
     status: String,
@@ -67,10 +67,10 @@ impl IntoResponse for CreateVideoResponse {
     operation_id = "create_video",
     tag = VIDEOS_TAG,
     summary = "Create a new video",
-    description = "Starts a video generation job and returns immediately with a \
-        job id. The render runs in the background; poll \
-        `GET /videos/jobs/{id}` until the job reaches a terminal state \
-        (`completed` or `failed`).",
+    description = "Starts a video generation job and returns immediately with \
+        a job id. The render runs in the background; poll `GET /jobs/{id}` until \
+        the job completes, fails or expires. A completed job returns a VideoItem \
+        in `result`.",
     request_body(
         content = VideoRequest,
         description = "Video generation parameters",
@@ -163,21 +163,12 @@ pub async fn handler(
         )
     })?;
 
-    let operation_name = job.operation_name.clone();
-
-    // Record the job as in-progress so the client has something to poll while
-    // the background task drives the render to completion.
-    let job_id = Uuid::now_v7();
-    job_store::write(
-        &redis,
-        job_id,
-        &JobRecord {
-            oid: oid.clone(),
-            status: "in_progress".to_string(),
-            error: None,
-            video_id: None,
-        },
+    let job_id = jobs::spawn(
+        JobKind::VideoGeneration,
+        oid.clone(),
+        generate_video(oid, body.prompt, model_name, job, database, s3),
     )
+    .execute(&redis)
     .await
     .map_err(|err| {
         Problem::new(
@@ -188,80 +179,60 @@ pub async fn handler(
         .with_error(err)
     })?;
 
-    tracing::debug!(%job_id, %operation_name, model = %model_name, "tracking video generation job");
-
-    let prompt = body.prompt;
-    tokio::spawn(run_job(
-        job_id,
-        oid,
-        prompt,
-        model_name,
-        operation_name,
-        job,
-        database,
-        redis,
-        s3,
-    ));
-
     Ok(CreateVideoResponse {
         id: job_id,
         status: "in_progress".to_string(),
     })
 }
 
-/// Runs a video generation job to completion in the background.
-///
-/// Polls the provider operation, and on success saves the video to storage,
-/// persists its metadata, and links it to the job record. Any failure
-/// transitions the job to `failed` with a message the client can display.
-#[allow(clippy::too_many_arguments)]
-async fn run_job(
-    job_id: Uuid,
+/// Returns a snapshot of the video once its file and metadata are stored.
+async fn generate_video(
     oid: String,
     prompt: String,
     model_name: String,
-    operation_name: String,
     job: lerpz_ai::gateway::VideoJob,
     database: DatabasePool,
-    redis: RedisConnection,
     s3: S3Client,
-) {
+) -> jobs::Result<VideoItem> {
+    let operation_name = job.operation_name.clone();
     let mut stream = job.poll();
 
     let Some(event) = stream.next().await else {
-        tracing::error!(%job_id, %operation_name, "video generation poll ends without an event");
-        job_store::fail(
-            &redis,
-            job_id,
-            &oid,
-            "The video generation ended unexpectedly.",
-        )
-        .await;
-        return;
+        tracing::error!(%operation_name, "video generation poll ends without an event");
+        return Err(jobs::Error::Failed(
+            "The video generation ended unexpectedly.".to_string(),
+        ));
     };
 
     let (video_bytes, format, width, height, duration) = match event {
         Err(upstream) => {
             let reason = if upstream.is_user() {
-                tracing::warn!(%operation_name, reason = %upstream.message, "provider rejects video generation");
+                tracing::warn!(
+                    %operation_name,
+                    reason = %upstream.message,
+                    "provider rejects video generation"
+                );
                 upstream.message.as_str()
             } else {
-                tracing::error!(%operation_name, reason = %upstream.message, "video generation failed");
+                tracing::error!(
+                    %operation_name,
+                    reason = %upstream.message,
+                    "video generation failed"
+                );
                 "The video could not be generated."
             };
-            job_store::fail(&redis, job_id, &oid, reason).await;
-            return;
+            return Err(jobs::Error::Failed(reason.to_string()));
         }
         Ok(VideoEvent::Link { url }) => {
-            tracing::error!(%operation_name, %url, "video provider only returned a link; cannot persist");
-            job_store::fail(
-                &redis,
-                job_id,
-                &oid,
-                "The video could not be downloaded for storage.",
-            )
-            .await;
-            return;
+            // TODO: Implement download and store.
+            tracing::error!(
+                %operation_name,
+                %url,
+                "video provider only returned a link; cannot persist"
+            );
+            return Err(jobs::Error::Failed(
+                "The video could not be downloaded for storage.".to_string(),
+            ));
         }
         Ok(VideoEvent::Completed {
             bytes,
@@ -289,55 +260,53 @@ async fn run_job(
             updated_at: now,
         },
         generation: GenerationMetadata {
-            prompt,
-            model: model_name,
+            prompt: prompt.clone(),
+            model: model_name.clone(),
         },
         storage: StorageMetadata::S3 {
             bucket: CONFIG.AWS_S3_BUCKET.to_string(),
             key,
         },
         analysis: None,
-        format,
+        format: format.clone(),
         width,
         height,
         duration,
     };
 
+    let url = lerpz_metadata::public_url(&metadata, &CONFIG.AWS_S3_ENDPOINT).map_err(|err| {
+        tracing::error!(%operation_name, %err, "failed to build video URL");
+        jobs::Error::Failed("The video URL could not be created.".to_string())
+    })?;
+
     if let Err(err) = lerpz_metadata::save_to_s3(&s3, &metadata, &video_bytes).await {
         tracing::error!(%operation_name, %err, "failed to save video to storage");
-        job_store::fail(&redis, job_id, &oid, "The video could not be stored.").await;
-        return;
+        return Err(jobs::Error::Failed(
+            "The video could not be stored.".to_string(),
+        ));
     }
 
     tracing::trace!(%operation_name, "persisting metadata to database");
     let meta_client = lerpz_metadata::Client::from_pool(database);
     if let Err(err) = meta_client.insert(metadata).await {
         tracing::error!(%operation_name, %err, "failed to persist video metadata");
-        job_store::fail(
-            &redis,
-            job_id,
-            &oid,
-            "The video was stored but its details could not be saved.",
-        )
-        .await;
-        return;
+        return Err(jobs::Error::Failed(
+            "The video was stored but its details could not be saved.".to_string(),
+        ));
     }
 
-    if let Err(err) = job_store::write(
-        &redis,
-        job_id,
-        &JobRecord {
-            oid,
-            status: "completed".to_string(),
-            error: None,
-            video_id: Some(id),
-        },
-    )
-    .await
-    {
-        tracing::error!(%job_id, ?err, "failed to mark job completed");
-        return;
-    }
-
-    tracing::trace!(%operation_name, %job_id, %id, "video generation complete");
+    tracing::trace!(%operation_name, %id, "video generation complete");
+    Ok(VideoItem {
+        id,
+        url,
+        prompt,
+        model: model_name,
+        title: None,
+        tags: Vec::new(),
+        format,
+        width: width as i32,
+        height: height as i32,
+        duration: duration as i32,
+        created_at: now,
+    })
 }

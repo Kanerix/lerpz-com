@@ -30,6 +30,7 @@ use crate::state::AppState;
 mod api;
 mod config;
 mod forge;
+mod jobs;
 mod oapi;
 mod state;
 mod version;

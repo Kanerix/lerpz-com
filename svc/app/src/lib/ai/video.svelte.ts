@@ -1,8 +1,6 @@
+import { getJob } from "$lib/api/jobs/jobs.js";
 import type { VideoRequest } from "$lib/api/models";
-import {
-    createVideo as createVideoJob,
-    getVideoJob,
-} from "$lib/api/videos/videos.js";
+import { createVideo as createVideoJob } from "$lib/api/videos/videos.js";
 
 export type UseVideoOptions = {
     model?: string;
@@ -75,7 +73,7 @@ export function createVideo(options: UseVideoOptions = {}) {
     async function poll(jobId: string, id: number) {
         if (id !== runId) return;
         try {
-            const res = await getVideoJob(jobId);
+            const res = await getJob(jobId);
             if (id !== runId) return;
 
             if (res.status !== 200) {
@@ -86,14 +84,21 @@ export function createVideo(options: UseVideoOptions = {}) {
             const job = res.data;
             switch (job.status) {
                 case "completed": {
-                    const url = job.video?.url ?? null;
-                    if (url !== null) {
-                        succeed(url);
+                    const { result } = job;
+                    if (
+                        job.kind === "video_generation" &&
+                        result !== null &&
+                        typeof result === "object" &&
+                        "url" in result &&
+                        typeof result.url === "string"
+                    ) {
+                        succeed(result.url);
                     } else {
                         fail("The video finished but no URL was returned.");
                     }
                     break;
                 }
+                case "expired":
                 case "failed":
                     fail(
                         job.error ??

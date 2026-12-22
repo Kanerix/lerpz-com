@@ -11,11 +11,11 @@ use axum::{
     Json,
     extract::{Query, State},
 };
-use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use utoipa::{IntoParams, ToSchema};
 use uuid::Uuid;
 
+use super::VideoItem;
 use crate::{
     config::CONFIG,
     oapi::VIDEOS_TAG,
@@ -37,33 +37,6 @@ pub struct ListQuery {
     cursor: Option<Uuid>,
     /// Maximum number of videos to return. Defaults to 24, capped at 100.
     limit: Option<i64>,
-}
-
-#[derive(Debug, Serialize, ToSchema)]
-pub struct VideoItem {
-    /// Unique video ID.
-    id: Uuid,
-    /// Publicly accessible URL served directly from the storage bucket, which
-    /// acts as a CDN.
-    url: String,
-    /// Prompt the video was generated from.
-    prompt: String,
-    /// Model that generated the video.
-    model: String,
-    /// Optional AI-generated title.
-    title: Option<String>,
-    /// Optional AI-generated tags.
-    tags: Vec<String>,
-    /// Container format (e.g. `mp4`, `webm`).
-    format: String,
-    /// Video width in pixels.
-    width: i32,
-    /// Video height in pixels.
-    height: i32,
-    /// Video duration in seconds.
-    duration: i32,
-    /// When the video was created.
-    created_at: DateTime<Utc>,
 }
 
 #[derive(Debug, Serialize, ToSchema)]

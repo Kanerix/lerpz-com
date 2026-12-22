@@ -8,6 +8,7 @@ mod enhance;
 mod groups;
 mod health;
 mod images;
+mod jobs;
 mod models;
 mod sessions;
 mod settings;
@@ -21,6 +22,7 @@ pub fn router() -> OpenApiRouter<AppState> {
         .nest("/groups", groups::router())
         .nest("/chats", chats::router())
         .nest("/images", images::router())
+        .nest("/jobs", jobs::router())
         .nest("/videos", videos::router())
         .nest("/enhance", enhance::router())
         .nest("/models", models::router())
