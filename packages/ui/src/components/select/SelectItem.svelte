@@ -35,6 +35,7 @@ const item = $derived({ value, label: "" });
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 24 24"
             fill="currentColor"
+            aria-hidden="true"
             class="size-3.5"
         >
             <path
