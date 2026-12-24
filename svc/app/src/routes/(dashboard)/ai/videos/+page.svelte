@@ -23,6 +23,11 @@ function generate(args: ClapperSubmitArgs) {
     });
 }
 
+const retry = $derived.by(() => {
+    const args = lastArgs;
+    return args ? () => generate(args) : undefined;
+});
+
 onDestroy(() => ai.backgroundVideo());
 </script>
 
@@ -40,7 +45,7 @@ onDestroy(() => ai.backgroundVideo());
                 startedAt={ai.videoStartedAt}
                 error={ai.videoError}
                 aspectRatio={clapperStore.aspectRatio}
-                onRetry={lastArgs ? () => generate(lastArgs!) : undefined}
+                onRetry={retry}
                 onDismiss={ai.resetVideo}
                 onBackground={ai.backgroundVideo}
                 onForeground={ai.foregroundVideo}
