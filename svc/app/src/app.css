@@ -1,1 +1,7 @@
 @import "@lerpz/ui/marketing.css";
+
+@layer base {
+    html {
+        scrollbar-gutter: auto;
+    }
+}

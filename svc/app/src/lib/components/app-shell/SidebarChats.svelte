@@ -141,7 +141,7 @@ const groups = $derived.by(() => {
 
 {#if query.isLoading}
     <div out:fade={{ duration: 150 }}>
-        <SidebarGroup class="group-data-[state=collapsed]:hidden">
+        <SidebarGroup>
             <SidebarGroupLabel><Skeleton class="h-3 w-12" /></SidebarGroupLabel>
             <SidebarGroupContent class="px-2">
                 <div class="space-y-1">
@@ -156,7 +156,7 @@ const groups = $derived.by(() => {
         </SidebarGroup>
     </div>
 {:else if query.isError && !query.data}
-    <SidebarGroup class="group-data-[state=collapsed]:hidden">
+    <SidebarGroup>
         <SidebarGroupLabel
             class="text-xs font-medium tracking-[0.12em] text-sidebar-foreground uppercase"
             >Recent chats</SidebarGroupLabel
@@ -173,7 +173,7 @@ const groups = $derived.by(() => {
         </SidebarGroupContent>
     </SidebarGroup>
 {:else if (query.data?.length ?? 0) === 0}
-    <SidebarGroup class="group-data-[state=collapsed]:hidden">
+    <SidebarGroup>
         <SidebarGroupLabel
             class="text-xs font-medium tracking-[0.12em] text-sidebar-foreground uppercase"
             >Recent chats</SidebarGroupLabel
@@ -195,9 +195,9 @@ const groups = $derived.by(() => {
     </SidebarGroup>
 {:else}
     {#each groups as [label, items], gi}
-        <SidebarGroup class="group-data-[state=collapsed]:hidden">
+        <SidebarGroup>
             <SidebarGroupLabel
-                class="px-2.5 text-xs font-medium tracking-[0.1em] text-sidebar-foreground uppercase"
+                class="px-3 text-xs font-medium tracking-wide text-muted-foreground uppercase"
                 >{label}</SidebarGroupLabel
             >
             <SidebarGroupContent>
@@ -221,11 +221,11 @@ const groups = $derived.by(() => {
                                         ? "page"
                                         : undefined}
                                     title={conv.title ?? "Untitled"}
-                                    class="h-9 gap-2.5 rounded-lg pr-8 text-xs text-sidebar-foreground data-[active=true]:bg-sidebar-accent data-[active=true]:text-sidebar-accent-foreground data-[active=true]:shadow-[inset_2px_0_0_var(--sidebar-primary)]"
+                                    class="h-10 gap-3 rounded-lg px-3 py-2 pr-9 text-xs text-sidebar-foreground data-[active=true]:bg-sidebar-accent data-[active=true]:text-sidebar-accent-foreground group-data-[state=collapsed]:justify-start"
                                 >
                                     <Icon
                                         icon="fa6-regular:message"
-                                        class="size-3 shrink-0 text-sidebar-foreground/40"
+                                        class="size-3 shrink-0 text-muted-foreground"
                                     />
                                     <span class="min-w-0 truncate"
                                         >{conv.title ?? "Untitled"}</span
@@ -240,7 +240,7 @@ const groups = $derived.by(() => {
                                 <DropdownMenuTrigger
                                     data-sidebar="menu-action"
                                     aria-label={`Options for ${conv.title ?? "Untitled chat"}`}
-                                    class="chat-options absolute right-1 top-1/2 flex size-7 -translate-y-1/2 items-center justify-center rounded-md text-sidebar-foreground/60 opacity-0 outline-none transition-opacity hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-sidebar-ring group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 data-[state=open]:opacity-100"
+                                    class="chat-options absolute right-1.5 top-1/2 flex size-7 -translate-y-1/2 items-center justify-center rounded-md text-sidebar-foreground/60 opacity-0 outline-none transition-opacity hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-sidebar-ring group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 data-[state=open]:opacity-100"
                                 >
                                     {#if isPending}
                                         <Icon

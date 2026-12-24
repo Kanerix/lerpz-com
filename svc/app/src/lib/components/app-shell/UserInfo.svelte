@@ -44,7 +44,7 @@ const avatarFallback = $derived(
 );
 </script>
 
-<SidebarMenu class="w-full">
+<SidebarMenu class="min-h-14 w-full justify-center">
     <SidebarMenuItem>
         <DropdownMenu
             side={sidebar.isMobile ? "bottom" : "right"}
@@ -52,9 +52,9 @@ const avatarFallback = $derived(
             sideOffset={4}
         >
             <DropdownMenuTrigger
-                class="flex min-h-14 w-full items-center gap-3 py-2 rounded-xl border border-sidebar-border bg-sidebar-accent/40 px-2.5 text-sidebar-foreground outline-none transition-colors hover:bg-sidebar-accent focus-visible:ring-2 focus-visible:ring-sidebar-ring data-[state=open]:bg-sidebar-accent group-data-[state=collapsed]:size-8 group-data-[state=collapsed]:min-h-8 pointer-coarse:group-data-[state=collapsed]:min-h-11 pointer-coarse:group-data-[state=collapsed]:min-w-11 group-data-[state=collapsed]:rounded-lg group-data-[state=collapsed]:border-0 group-data-[state=collapsed]:p-0"
+                class="flex h-14 min-h-14 w-full items-center gap-3 overflow-hidden rounded-none border-0 bg-transparent px-3 py-2.5 text-sidebar-foreground outline-none transition-[background-color,padding] duration-200 hover:bg-sidebar-accent focus-visible:ring-2 focus-visible:ring-sidebar-ring data-[state=open]:bg-sidebar-accent motion-reduce:transition-none group-data-[state=collapsed]:px-3.5"
             >
-                <Avatar class="h-8 w-8 shrink-0">
+                <Avatar class="size-6 shrink-0 pointer-coarse:size-9">
                     <AvatarImage
                         src={avatarSrc ?? ""}
                         alt={account?.name ?? ""}
@@ -62,18 +62,23 @@ const avatarFallback = $derived(
                     <AvatarFallback>{avatarFallback}</AvatarFallback>
                 </Avatar>
                 <div
-                    class="grid min-w-0 flex-1 gap-1 text-left text-sm leading-tight group-data-[state=collapsed]:sr-only"
+                    data-sidebar-details
+                    aria-hidden={sidebar.state === "collapsed"}
+                    class="grid w-[calc(var(--sidebar-width)-5.25rem)] shrink-0 gap-0.5 text-left text-xs leading-tight pointer-coarse:w-[calc(var(--sidebar-width)-6rem)]"
                 >
                     <span class="truncate font-medium">{account?.name}</span>
-                    <span class="truncate text-xs text-sidebar-foreground"
+                    <span class="truncate text-xs text-muted-foreground"
                         >{account?.username}</span
                     >
                 </div>
                 <span class="sr-only">Account menu</span>
-                <Icon
-                    icon="fa6-solid:angles-up-down"
-                    class="ml-auto size-3 shrink-0 text-sidebar-foreground/50 group-data-[state=collapsed]:hidden"
-                />
+                <span data-sidebar-details class="shrink-0">
+                    <Icon
+                        icon="fa6-solid:angles-up-down"
+                        class="size-3 text-sidebar-foreground/50"
+                        aria-hidden="true"
+                    />
+                </span>
             </DropdownMenuTrigger>
             <DropdownMenuContent
                 class="w-72 max-w-[calc(100vw-2rem)] rounded-xl p-1.5"

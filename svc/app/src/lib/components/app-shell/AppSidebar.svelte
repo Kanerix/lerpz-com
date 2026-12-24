@@ -1,11 +1,19 @@
 <script lang="ts">
 import Icon from "@iconify/svelte";
 import {
+    BrandMark,
     Button,
     type ShellLink,
+    Sidebar,
     type SidebarCategory,
-    WorkspaceSidebar,
+    SidebarContent,
+    SidebarFooter,
+    SidebarHeader,
+    SidebarNavigation,
+    SidebarRail,
+    useSidebar,
 } from "@lerpz/ui";
+import { cn } from "@lerpz/ui/lib/utils";
 import { page } from "$app/state";
 import { msalStore } from "$lib/auth/msal.svelte.js";
 import SidebarChats from "./SidebarChats.svelte";
@@ -98,40 +106,151 @@ const pages: (ShellLink & { role?: string })[] = [
     },
 ];
 
+const sidebar = useSidebar();
+const resourcesId = $props.id();
 let resourcesOpen = $state(false);
 const visiblePages = $derived(
     pages.filter((item) => !item.role || msalStore.hasRole(item.role)),
 );
 </script>
 
-<WorkspaceSidebar
-    name="Lerpz AI"
-    homeHref="/ai/chats"
-    currentPath={page.url.pathname}
-    navigation={categories}
-    secondary={resourcesOpen ? visiblePages : []}
-    action={{ label: "New chat", href: "/ai/chats", icon: "fa6-solid:plus" }}
+<Sidebar
+    collapsible="icon"
+    aria-label="Workspace sidebar"
+    class="app-sidebar [--sidebar-width-icon:3.25rem] pointer-coarse:[--sidebar-width-icon:4rem]"
+    onmouseenter={() => sidebar.setHovered(false)}
+    onmouseleave={() => sidebar.setHovered(false)}
 >
-    {#snippet recent()}
-        <SidebarChats />
-    {/snippet}
-    {#snippet account()}
+    <SidebarHeader
+        class="min-h-14 shrink-0 justify-center overflow-hidden border-b border-sidebar-border px-2.5 py-2"
+    >
+        <a
+            href="/ai/chats"
+            aria-label="Lerpz AI home"
+            class="inline-flex h-8 w-[calc(var(--sidebar-width)-1.25rem)] shrink-0 items-center rounded-lg px-1 hover:opacity-80 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+        >
+            <BrandMark
+                name="Lerpz AI"
+                class="shrink-0 whitespace-nowrap [&>img]:size-6 [&_[data-slot=brand-name]]:shrink-0"
+            />
+        </a>
+    </SidebarHeader>
+
+    <SidebarContent class="gap-0 overflow-x-hidden overscroll-contain">
+        <SidebarNavigation {categories} currentPath={page.url.pathname} />
+        <div
+            inert={sidebar.state === "collapsed"}
+            aria-hidden={sidebar.state === "collapsed"}
+            class="grid transition-[grid-template-rows,opacity] duration-200 motion-reduce:transition-none group-data-[state=collapsed]:grid-rows-[0fr] group-data-[state=collapsed]:opacity-0 grid-rows-[1fr] opacity-100"
+        >
+            <div class="min-h-0 overflow-hidden">
+                <div
+                    class="w-[var(--sidebar-width)] border-t border-sidebar-border px-2 py-4"
+                >
+                    <SidebarChats />
+                </div>
+            </div>
+        </div>
+    </SidebarContent>
+    <div class="flex shrink-0 border-t border-sidebar-border">
         <Button
             variant="ghost"
             size="xs"
-            class="h-5 min-h-0 -mx-3 -mt-3 max-w-none self-stretch rounded-none border-0 p-0 text-muted-foreground group-data-[state=collapsed]:m-0 pointer-coarse:h-6"
+            class="h-6 min-h-6 w-full max-w-none self-stretch rounded-none border-0 p-0 text-muted-foreground"
             aria-label={resourcesOpen ? "Hide resources" : "Show resources"}
             aria-expanded={resourcesOpen}
+            aria-controls={resourcesId}
             onclick={() => (resourcesOpen = !resourcesOpen)}
         >
             <Icon
-                icon={resourcesOpen
-                    ? "fa6-solid:caret-down"
-                    : "fa6-solid:caret-up"}
-                class="size-4"
+                icon="fa6-solid:caret-up"
+                class={cn(
+                    "size-3 transition-transform duration-200 motion-reduce:transition-none",
+                    resourcesOpen && "rotate-180",
+                )}
                 aria-hidden="true"
             />
         </Button>
+    </div>
+    <div
+        inert={!resourcesOpen}
+        aria-hidden={!resourcesOpen}
+        class={cn(
+            "grid shrink-0 transition-[grid-template-rows,opacity] duration-200 motion-reduce:transition-none",
+            resourcesOpen
+                ? "grid-rows-[1fr] opacity-100"
+                : "grid-rows-[0fr] opacity-0",
+        )}
+    >
+        <div class="min-h-0 overflow-hidden">
+            <nav
+                id={resourcesId}
+                aria-label="Resources"
+                class="px-2.5 pt-1 pb-3"
+            >
+                <ul class="flex flex-col gap-1">
+                    {#each visiblePages as item (item.href)}
+                        <li>
+                            <a
+                                href={item.href}
+                                aria-label={item.external
+                                    ? `${item.label} (opens in a new tab)`
+                                    : item.label}
+                                title={item.label}
+                                target={item.external ? "_blank" : undefined}
+                                rel={item.external
+                                    ? "noopener noreferrer"
+                                    : undefined}
+                                aria-current={page.url.pathname === item.href
+                                    ? "page"
+                                    : undefined}
+                                class="flex h-8 w-full items-center overflow-hidden rounded-lg text-xs text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground aria-[current=page]:bg-sidebar-accent aria-[current=page]:text-sidebar-accent-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring group-data-[state=collapsed]:w-8 pointer-coarse:h-11 pointer-coarse:group-data-[state=collapsed]:w-11"
+                            >
+                                <span
+                                    class="flex h-full w-8 shrink-0 items-center justify-center pointer-coarse:w-11"
+                                >
+                                    <Icon
+                                        icon={item.icon ?? "fa6-regular:file"}
+                                        class="size-3"
+                                        aria-hidden="true"
+                                    />
+                                </span>
+                                <span
+                                    data-sidebar-details
+                                    class="w-[calc(var(--sidebar-width)-3.25rem)] shrink-0 whitespace-nowrap pr-4 pointer-coarse:w-[calc(var(--sidebar-width)-4rem)]"
+                                >
+                                    {item.label}
+                                </span>
+                            </a>
+                        </li>
+                    {/each}
+                </ul>
+            </nav>
+        </div>
+    </div>
+    <SidebarFooter class="shrink-0 gap-0 border-t border-sidebar-border p-0">
         <UserInfo />
-    {/snippet}
-</WorkspaceSidebar>
+    </SidebarFooter>
+    <SidebarRail />
+</Sidebar>
+
+<style>
+:global(.app-sidebar [data-sidebar-details]),
+:global(.app-sidebar [data-slot="brand-name"]) {
+    opacity: 0;
+    transition: opacity 100ms;
+}
+
+:global(.app-sidebar[data-state="expanded"] [data-sidebar-details]),
+:global(.app-sidebar[data-state="expanded"] [data-slot="brand-name"]) {
+    opacity: 1;
+    transition-delay: 100ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :global(.app-sidebar [data-sidebar-details]),
+    :global(.app-sidebar [data-slot="brand-name"]) {
+        transition: none;
+    }
+}
+</style>

@@ -1,6 +1,6 @@
 <script lang="ts">
 import Icon from "@iconify/svelte";
-import { ShellAction, WorkspaceTopbar } from "@lerpz/ui";
+import { ShellHeader, SidebarTrigger, ThemeButton } from "@lerpz/ui";
 import { page } from "$app/state";
 
 import NotificationBell from "./NotificationBell.svelte";
@@ -85,18 +85,44 @@ const title = $derived.by(() => {
     <title>{title} | Lerpz AI</title>
 </svelte:head>
 
-<WorkspaceTopbar
-    {title}
-    breadcrumbs={[
-        { label: "Workspace", href: "/ai/chats" },
-        ...(section ? [{ label: section.label, href: section.href }] : []),
-    ]}
->
-    {#snippet actions()}
-        <ShellAction href="/ai/chats">
-            <Icon icon="fa6-solid:plus" />
-            New chat
-        </ShellAction>
-        <NotificationBell />
+<ShellHeader variant="workspace" class="shrink-0">
+    {#snippet leading()}
+        <div class="flex min-w-0 items-center gap-3">
+            <SidebarTrigger class="size-8 shrink-0" />
+            <nav
+                aria-label="Breadcrumb"
+                class="flex min-w-0 items-center gap-2 text-xs"
+            >
+                <a
+                    href="/ai/chats"
+                    class="hidden text-muted-foreground underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:inline"
+                    >Workspace</a
+                >
+                {#if section}
+                    <Icon
+                        icon="fa6-solid:angle-right"
+                        class="hidden size-2.5 shrink-0 text-muted-foreground sm:block"
+                        aria-hidden="true"
+                    />
+                    <a
+                        href={section.href}
+                        class="hidden text-muted-foreground underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:inline"
+                        >{section.label}</a
+                    >
+                    <Icon
+                        icon="fa6-solid:angle-right"
+                        class="hidden size-2.5 shrink-0 text-muted-foreground sm:block"
+                        aria-hidden="true"
+                    />
+                {/if}
+                <span aria-current="page" class="truncate font-medium"
+                    >{title}</span
+                >
+            </nav>
+        </div>
     {/snippet}
-</WorkspaceTopbar>
+    {#snippet actions()}
+        <NotificationBell />
+        <ThemeButton />
+    {/snippet}
+</ShellHeader>

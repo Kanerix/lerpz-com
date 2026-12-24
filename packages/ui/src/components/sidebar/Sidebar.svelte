@@ -98,7 +98,7 @@ function handleDrawerClick(event: MouseEvent) {
         class={cn(
             "sidebar-drawer group fixed inset-y-0 left-0 z-50 m-0 h-svh max-h-none max-w-none flex-col p-0",
             "bg-sidebar text-sidebar-foreground",
-            "border-0 border-r border-sidebar-border shadow-xl",
+            "border-sidebar-border border-0 border-r shadow-xl",
             className,
         )}
         {...rest}
@@ -106,7 +106,7 @@ function handleDrawerClick(event: MouseEvent) {
         <Button
             variant="ghost"
             size="icon"
-            class="absolute right-5 top-4.5 z-[60] size-11"
+            class="absolute top-4.5 right-5 z-[60] size-11"
             aria-label="Close sidebar"
             onclick={() => sidebar.setOpenMobile(false)}
         >
@@ -123,7 +123,7 @@ function handleDrawerClick(event: MouseEvent) {
         class={cn(
             "group peer relative block shrink-0 grow-0",
             "sticky top-0 h-svh",
-            "text-sidebar-foreground transition-[width] duration-200",
+            "text-sidebar-foreground transition-[width] duration-200 motion-reduce:transition-none",
             isHoverExpanded ? "z-40" : "z-20",
             className,
         )}
@@ -134,9 +134,9 @@ function handleDrawerClick(event: MouseEvent) {
         <div
             style="width: {visualWidth};"
             class={cn(
-                "absolute inset-y-0 left-0 flex h-full flex-col bg-sidebar",
-                "border-r border-sidebar-border",
-                "transition-[width,box-shadow] duration-200",
+                "bg-sidebar absolute inset-y-0 left-0 flex h-full flex-col overflow-hidden",
+                "border-sidebar-border border-r",
+                "transition-[width,box-shadow] duration-200 motion-reduce:transition-none",
                 isHoverExpanded
                     ? "shadow-[4px_0_24px_-2px_rgba(0,0,0,0.18)]"
                     : "shadow-[1px_0_8px_0_rgba(0,0,0,0.06)]",
