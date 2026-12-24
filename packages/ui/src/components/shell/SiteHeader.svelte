@@ -121,6 +121,7 @@ $effect(() => {
 </ShellHeader>
 
 {#if hasMenu}
+    <!-- biome-ignore lint/a11y/useKeyWithClickEvents: delegates link clicks; Escape closes the dialog. -->
     <dialog
         bind:this={dialog}
         id={`${id}-navigation`}

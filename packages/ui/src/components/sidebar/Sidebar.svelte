@@ -68,6 +68,7 @@ function handleDrawerClick(event: MouseEvent) {
 </script>
 
 {#if sidebar.isMobile}
+    <!-- biome-ignore lint/a11y/useKeyWithClickEvents: delegates link and backdrop clicks; Escape closes the drawer. -->
     <dialog
         bind:this={sidebar.drawer}
         aria-label="Workspace navigation"
