@@ -263,7 +263,6 @@ function handleEnter() {
                     disabled={isPending}
                     {placeholder}
                     class="min-w-0 flex-1"
-                    autofocus
                 />
                 <div class="ml-auto flex shrink-0 items-center gap-1">
                     {#if showSettings}

@@ -12,7 +12,6 @@ let {
     onEnter,
     disabled = false,
     placeholder = "",
-    autofocus = false,
     class: className = "",
 }: {
     value?: string;
@@ -20,7 +19,6 @@ let {
     onEnter?: () => void;
     disabled?: boolean;
     placeholder?: string;
-    autofocus?: boolean;
     class?: string;
 } = $props();
 
@@ -61,7 +59,6 @@ $effect(() => {
     const instance = new Editor({
         element: el,
         editable: !untrack(() => disabled),
-        autofocus: untrack(() => autofocus) ? "end" : false,
         content: untrack(() => value),
         contentType: "markdown",
         extensions: [
