@@ -48,6 +48,7 @@ onMount(() => {
 {#if mounted}
     <div class={cn("enter mx-auto w-full max-w-5xl p-3 sm:p-4", className)}>
         {@render statusBar?.()}
+        <!-- biome-ignore lint/a11y/useSemanticElements: card container binds HTMLDivElement across callers. -->
         <div
             bind:this={cardEl}
             class="relative"

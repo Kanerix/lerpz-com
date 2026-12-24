@@ -70,8 +70,7 @@ function resetAxes() {
         class="grid min-w-0 grid-cols-1 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]"
     >
         <div class="flex min-w-0 flex-col justify-between gap-6 p-4 sm:p-8">
-            <div
-                role="group"
+            <fieldset
                 aria-label="Typeface presets"
                 class="flex max-w-full min-w-0 flex-wrap gap-2"
             >
@@ -95,7 +94,7 @@ function resetAxes() {
                         >{preset.label}</Button
                     >
                 {/each}
-            </div>
+            </fieldset>
             <p
                 id="recursive-preview"
                 class="specimen-preview min-h-40 text-3xl leading-[1.2] tracking-tight sm:text-4xl lg:text-5xl"

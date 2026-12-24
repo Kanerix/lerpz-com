@@ -19,8 +19,7 @@ const backgrounds = [
     <div
         class="border-border flex max-w-full min-w-0 flex-wrap items-center justify-between gap-4 border-b p-4 sm:px-6"
     >
-        <div
-            role="group"
+        <fieldset
             aria-label="Logo specimen background"
             class="flex max-w-full min-w-0 flex-wrap gap-1"
         >
@@ -44,7 +43,7 @@ const backgrounds = [
                     {option.label}
                 </Button>
             {/each}
-        </div>
+        </fieldset>
         <Button
             variant="ghost"
             size="sm"

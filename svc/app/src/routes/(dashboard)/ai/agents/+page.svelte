@@ -257,8 +257,7 @@ async function create(event: SubmitEvent) {
                         </p>
                     </div>
 
-                    <div
-                        role="group"
+                    <fieldset
                         aria-labelledby="memory-heading"
                         class="grid gap-2 sm:grid-cols-3"
                     >
@@ -330,7 +329,7 @@ async function create(event: SubmitEvent) {
                                 >
                             </span>
                         </Button>
-                    </div>
+                    </fieldset>
 
                     {#if memoryMode === "none"}
                         <p class="text-muted-foreground text-xs">

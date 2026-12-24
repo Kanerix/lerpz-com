@@ -80,9 +80,8 @@ const mode = $derived(modes.find((item) => item.id === selected) ?? modes[0]);
                     >Interactive concept / sample content</span
                 >
             </div>
-            <div
+            <fieldset
                 class="flex max-w-full min-w-0 flex-wrap gap-1"
-                role="group"
                 aria-label="Choose a workspace example"
             >
                 {#each modes as item (item.id)}
@@ -105,7 +104,7 @@ const mode = $derived(modes.find((item) => item.id === selected) ?? modes[0]);
                         />{item.label}
                     </button>
                 {/each}
-            </div>
+            </fieldset>
         </div>
         <div
             id="workspace-example"

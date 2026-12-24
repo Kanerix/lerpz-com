@@ -513,9 +513,8 @@ function handleListKeydown(e: KeyboardEvent) {
                                             step by step.
                                         </span>
                                     </div>
-                                    <div
+                                    <fieldset
                                         class="inline-flex gap-0.5 rounded-md border p-0.5"
-                                        role="group"
                                         aria-label="Reasoning level"
                                     >
                                         {#each REASONING_LEVELS as level (level.value)}
@@ -536,7 +535,7 @@ function handleListKeydown(e: KeyboardEvent) {
                                                 {level.label}
                                             </Button>
                                         {/each}
-                                    </div>
+                                    </fieldset>
                                 </div>
                             {:else}
                                 <p class="text-muted-foreground text-xs">
