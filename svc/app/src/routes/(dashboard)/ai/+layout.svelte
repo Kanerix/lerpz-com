@@ -230,14 +230,16 @@ const showChatbox = $derived(
 </script>
 
 {#if showChatbox}
-    <div class="relative flex h-full min-h-0 min-w-0 flex-col">
+    <div class="relative flex h-full min-h-0 min-w-0 flex-col overflow-hidden">
         <h1 class="sr-only">
             {page.url.pathname === "/ai/chats" ? "New chat" : "Conversation"}
         </h1>
-        <div class="min-h-0 min-w-0 flex-1">
+        <div class="min-h-0 min-w-0 flex-1 overflow-hidden">
             {@render children()}
         </div>
         <Chatbox
+            hasMessages={chat.messages.length > 0 ||
+                page.url.pathname !== "/ai/chats"}
             onSubmit={async (args) => {
                 const model = modelsHook.models.find(
                     (m) => m.value === args.model,

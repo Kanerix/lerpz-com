@@ -12,6 +12,7 @@ class ChatboxStore {
     /** Id of the message currently being edited, or `null` when not editing. */
     editingMessageId = $state<string | null>(null);
     model = $state<string | null>(loadStoredModel(MODEL_STORAGE_KEYS.chat));
+    modelSelectionCleared = $state(false);
     chatboxAnchor = $state<HTMLElement | null>(null);
     chatboxHeight = $state(0);
     followButtonVisible = $state(false);
@@ -34,8 +35,15 @@ class ChatboxStore {
         this.editingMessageId = null;
     }
     setModel(model: string | null) {
+        if (model !== null) this.modelSelectionCleared = false;
         this.model = model;
         storeModel(MODEL_STORAGE_KEYS.chat, model);
+    }
+    resetInput() {
+        this.modelSelectionCleared = true;
+        this.setModel(null);
+        this.modelSettings = {};
+        this.stopEditing();
     }
     setChatboxAnchor(el: HTMLElement | null) {
         this.chatboxAnchor = el;

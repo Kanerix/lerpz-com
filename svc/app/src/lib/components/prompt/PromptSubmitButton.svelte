@@ -1,6 +1,7 @@
 <script lang="ts">
 import Icon from "@iconify/svelte";
 import { Button } from "@lerpz/ui";
+import { cn } from "@lerpz/ui/lib/utils";
 
 // The submit/send button shared by prompt composers. While a reply is
 // streaming it turns into a clickable stop square so the user can cancel;
@@ -13,6 +14,7 @@ let {
     stopLabel = "Stop generating",
     onclick,
     onStop,
+    class: className,
 }: {
     loading?: boolean;
     /** When true, show a clickable stop square that calls `onStop`. */
@@ -25,6 +27,7 @@ let {
     onclick?: () => void;
     /** Called when the user clicks the stop square while streaming. */
     onStop?: () => void;
+    class?: string;
 } = $props();
 </script>
 
@@ -32,7 +35,10 @@ let {
     <Button
         variant="secondary"
         size="icon"
-        class="size-10 shrink-0 rounded-full border border-border"
+        class={cn(
+            "size-10 shrink-0 rounded-full border border-border",
+            className,
+        )}
         onclick={onStop}
         aria-label={stopLabel}
     >
@@ -41,7 +47,7 @@ let {
 {:else}
     <Button
         size="icon"
-        class="size-10 shrink-0 rounded-full shadow-sm"
+        class={cn("size-10 shrink-0 rounded-full shadow-sm", className)}
         {disabled}
         {onclick}
         aria-label={label}

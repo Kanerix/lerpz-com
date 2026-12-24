@@ -1,53 +1,32 @@
 <script lang="ts">
-import { notifyPromptEnhanced } from "$lib/ai/enhance.js";
-import ModelSelector from "$lib/components/model-selector/ModelSelector.svelte";
-import { EnhanceButton } from "$lib/components/prompt/index.js";
+import PromptSettingsMenu from "$lib/components/prompt/PromptSettingsMenu.svelte";
 import ClapperAspectRatio from "./ClapperAspectRatio.svelte";
 import ClapperDuration from "./ClapperDuration.svelte";
 import { clapperStore } from "./clapper.store.svelte.js";
 import { getClapperContext } from "./clapper-context.svelte.js";
 
-let {
-    enhance,
-    isPending,
-    isEnhancePending,
-}: {
-    enhance?: (prompt: string) => Promise<string>;
-    isPending: boolean;
-    isEnhancePending: boolean;
-} = $props();
+let { isPending }: { isPending: boolean } = $props();
 
 const clapper = getClapperContext();
-
-async function handleEnhance() {
-    const original = clapperStore.prompt;
-    if (!original.trim() || !enhance) return;
-    const newPrompt = await enhance(original);
-    if (newPrompt === original) return;
-    clapperStore.setPrompt(newPrompt);
-    notifyPromptEnhanced(() => clapperStore.setPrompt(original));
-}
 </script>
 
-<div class="flex flex-wrap items-center gap-2">
-    <ModelSelector
-        disabled={isPending}
-        models={clapper.models}
-        isModelsLoading={clapper.isModelsLoading}
-        value={clapperStore.model}
-        onSelect={(value) => clapperStore.setModel(value)}
-        getAnchorRect={() =>
-            clapperStore.clapperAnchor?.getBoundingClientRect() ?? null}
-    />
-    <ClapperAspectRatio disabled={isPending} />
-    <ClapperDuration disabled={isPending} />
-
-    <!-- Enhance -->
-    <div class="ml-auto">
-        <EnhanceButton
-            loading={isEnhancePending}
-            disabled={isPending || !clapperStore.prompt.trim() || !enhance}
-            onclick={handleEnhance}
-        />
+<PromptSettingsMenu
+    label="Video settings"
+    models={clapper.models}
+    model={clapperStore.model}
+    isModelsLoading={clapper.isModelsLoading}
+    disabled={isPending}
+    onModelChange={(model) => clapperStore.setModel(model)}
+    onReset={() => clapperStore.resetInput()}
+>
+    <div class="flex flex-col gap-1">
+        <div class="flex items-center justify-between gap-2 px-3">
+            <span class="text-sm">Aspect ratio</span>
+            <ClapperAspectRatio disabled={isPending} />
+        </div>
+        <div class="flex items-center justify-between gap-2 px-3">
+            <span class="text-sm">Clip duration</span>
+            <ClapperDuration disabled={isPending} />
+        </div>
     </div>
-</div>
+</PromptSettingsMenu>

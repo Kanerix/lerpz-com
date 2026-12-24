@@ -1,15 +1,18 @@
 <script lang="ts">
 import Icon from "@iconify/svelte";
 import { Button, Tooltip, TooltipContent, TooltipTrigger } from "@lerpz/ui";
+import { cn } from "@lerpz/ui/lib/utils";
 
 let {
     loading = false,
     disabled = false,
     onclick,
+    class: className,
 }: {
     loading?: boolean;
     disabled?: boolean;
     onclick?: () => void;
+    class?: string;
 } = $props();
 </script>
 
@@ -18,6 +21,7 @@ let {
         <Button
             variant="ghost"
             size="icon"
+            class={cn(className)}
             aria-label={loading ? "Enhancing prompt" : "Enhance prompt"}
             aria-busy={loading}
             disabled={disabled || loading}

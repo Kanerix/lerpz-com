@@ -24,8 +24,7 @@ import ModelAvatar from "$lib/components/avatar/ModelAvatar.svelte";
 import UserAvatar from "$lib/components/avatar/UserAvatar.svelte";
 import { chatboxStore } from "$lib/components/chatbox/chatbox.store.svelte.js";
 import { showError } from "$lib/components/error-dialog/index.js";
-import type { PromptExample } from "$lib/components/prompt-starter/index.js";
-import { PromptStarter } from "$lib/components/prompt-starter/index.js";
+
 import { queryKeys } from "$lib/query/keys.js";
 import { fade } from "$lib/utils/transitions.js";
 import CopyButton from "./CopyButton.svelte";
@@ -283,47 +282,9 @@ function bubbleIn(node: Element, { role }: { role: string }) {
              transform: translateY(${u * 10}px) translateX(${u * x}px) scale(${0.95 + t * 0.05});`,
     };
 }
-
-const EXAMPLE_PROMPTS: PromptExample[] = [
-    {
-        icon: "fa6-solid:lightbulb",
-        title: "Explain a concept",
-        prompt: "Explain how JSON Web Tokens work, and when I should use them.",
-    },
-    {
-        icon: "fa6-solid:code",
-        title: "Write some code",
-        prompt: "Write a TypeScript function that debounces an async function.",
-    },
-    {
-        icon: "fa6-solid:feather",
-        title: "Draft a message",
-        prompt: "Draft a friendly release announcement for a new feature in our app.",
-    },
-    {
-        icon: "fa6-solid:list-check",
-        title: "Plan a task",
-        prompt: "Help me break down migrating a REST API to gRPC into actionable steps.",
-    },
-];
 </script>
 
-{#if messages.length === 0}
-    <div
-        class="h-full"
-        style:padding-bottom={chatboxStore.chatboxHeight + "px"}
-    >
-        <PromptStarter
-            scene="chat-thinking"
-            class="h-full overflow-y-auto"
-            provider={selectedProvider}
-            title="Where shall we start?"
-            description="Think through a question, write something new, or work out your next step. Your conversation is saved automatically."
-            examples={EXAMPLE_PROMPTS}
-            onSelect={(prompt) => chatboxStore.setPrompt(prompt)}
-        />
-    </div>
-{:else}
+{#if messages.length > 0}
     <div class="relative h-full w-full p-2">
         <ScrollArea
             bind:viewportRef
@@ -348,24 +309,25 @@ const EXAMPLE_PROMPTS: PromptExample[] = [
                                 : "items-start",
                         )}
                     >
-                        {#if message.role === "assistant" && message.reasoning}
-                            <div class="w-full pl-11">
-                                <ThinkingBlock
-                                    reasoning={message.reasoning}
-                                    streaming={isStreaming &&
-                                        index === messages.length - 1 &&
-                                        !message.content}
-                                />
-                            </div>
-                        {/if}
                         <div
                             class={cn(
-                                "flex min-w-0 items-start gap-3",
+                                "min-w-0 items-start",
                                 message.role === "user"
-                                    ? "max-w-[90%] justify-end sm:max-w-[80%]"
-                                    : "w-full justify-start",
+                                    ? "flex max-w-[90%] justify-end gap-3 sm:max-w-[80%]"
+                                    : "grid w-full grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1",
                             )}
                         >
+                            {#if message.role === "assistant" &&
+                                message.reasoning}
+                                <div class="col-span-2 min-w-0">
+                                    <ThinkingBlock
+                                        reasoning={message.reasoning}
+                                        streaming={isStreaming &&
+                                            index === messages.length - 1 &&
+                                            !message.content}
+                                    />
+                                </div>
+                            {/if}
                             {#if message.role === "assistant"}
                                 <ModelAvatar
                                     provider={message.provider ??
@@ -417,7 +379,7 @@ const EXAMPLE_PROMPTS: PromptExample[] = [
                                     : "opacity-60 sm:opacity-0 sm:group-hover:opacity-80 focus-within:opacity-100",
                                 message.role === "user"
                                     ? "justify-end pr-11"
-                                    : "justify-start pl-11",
+                                    : "justify-start pl-9",
                             )}
                         >
                             {#if isFailed}

@@ -39,6 +39,7 @@ export const MAX_IMAGE_COUNT = 4;
 class EaselStore {
     prompt = $state("");
     model = $state<string | null>(loadStoredModel(MODEL_STORAGE_KEYS.image));
+    modelSelectionCleared = $state(false);
     easelAnchor = $state<HTMLElement | null>(null);
     aspectRatio = $state<string>(DEFAULT_ASPECT_RATIO);
     count = $state<number>(1);
@@ -48,6 +49,7 @@ class EaselStore {
     }
     setModel(model: string | null) {
         this.model = model;
+        if (model !== null) this.modelSelectionCleared = false;
         storeModel(MODEL_STORAGE_KEYS.image, model);
     }
     setEaselAnchor(el: HTMLElement | null) {
@@ -61,6 +63,13 @@ class EaselStore {
             MAX_IMAGE_COUNT,
             Math.max(MIN_IMAGE_COUNT, Math.round(count)),
         );
+    }
+
+    resetInput() {
+        this.modelSelectionCleared = true;
+        this.setModel(null);
+        this.aspectRatio = DEFAULT_ASPECT_RATIO;
+        this.count = 1;
     }
 
     reset() {

@@ -23,4 +23,9 @@ const quotes = [
 ];
 </script>
 
-<PromptStatusBar busy={isGenerating} {quotes} {error} />
+<PromptStatusBar
+    busy={isGenerating}
+    {quotes}
+    {error}
+    class="bg-background/95 mx-auto h-8 w-fit max-w-full rounded-full empty:invisible"
+/>

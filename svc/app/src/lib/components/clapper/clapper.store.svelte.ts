@@ -62,6 +62,7 @@ export function resolveDuration(value: number): DurationOption {
 class ClapperStore {
     prompt = $state("");
     model = $state<string | null>(loadStoredModel(MODEL_STORAGE_KEYS.video));
+    modelSelectionCleared = $state(false);
     clapperAnchor = $state<HTMLElement | null>(null);
     aspectRatio = $state<string>(DEFAULT_ASPECT_RATIO);
     duration = $state<number>(DEFAULT_DURATION);
@@ -70,6 +71,7 @@ class ClapperStore {
         this.prompt = prompt;
     }
     setModel(model: string | null) {
+        if (model !== null) this.modelSelectionCleared = false;
         this.model = model;
         storeModel(MODEL_STORAGE_KEYS.video, model);
     }
@@ -81,6 +83,13 @@ class ClapperStore {
     }
     setDuration(duration: number) {
         this.duration = duration;
+    }
+
+    resetInput() {
+        this.modelSelectionCleared = true;
+        this.setModel(null);
+        this.aspectRatio = DEFAULT_ASPECT_RATIO;
+        this.duration = DEFAULT_DURATION;
     }
 
     reset() {

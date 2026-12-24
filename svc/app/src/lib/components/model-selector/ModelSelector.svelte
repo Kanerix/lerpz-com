@@ -7,7 +7,6 @@ import {
     PopoverContent,
     PopoverPositioner,
     PopoverTrigger,
-    ScrollArea,
     Separator,
 } from "@lerpz/ui";
 import { cn } from "@lerpz/ui/lib/utils";
@@ -29,6 +28,9 @@ let {
     getReasoningLevel,
     onReasoningChange,
     getAnchorRect,
+    class: className,
+    triggerLabel,
+    placement = "top",
 }: {
     models?: Model[];
     isModelsLoading?: boolean;
@@ -38,6 +40,9 @@ let {
     getReasoningLevel?: (model: Model) => string | null;
     onReasoningChange?: (model: Model, level: string) => void;
     getAnchorRect?: () => DOMRect | null;
+    class?: string;
+    triggerLabel?: string;
+    placement?: "top" | "right-start";
 } = $props();
 
 const providers = $derived(groupModelsByProvider(models));
@@ -75,7 +80,7 @@ const detailModel = $derived<Model | null>(
 );
 
 const positioning = $derived({
-    placement: "top" as const,
+    placement,
     gutter: 8,
     ...(getAnchorRect ? { getAnchorRect } : {}),
 });
@@ -247,6 +252,7 @@ function handleListKeydown(e: KeyboardEvent) {
             "border border-transparent bg-transparent transition-colors",
             "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
             "data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground",
+            className,
         )}
         aria-label={selectedModel
             ? `Select model: ${selectedModel.label}`
@@ -263,14 +269,14 @@ function handleListKeydown(e: KeyboardEvent) {
             <Icon icon="fa6-solid:robot" />
         {/if}
         <span class="max-w-40 truncate">
-            {selectedModel?.label ?? "Select model"}
+            {triggerLabel ?? selectedModel?.label ?? "Select model"}
         </span>
         <Icon icon="fa6-solid:angle-up" class="size-4 opacity-60" />
     </PopoverTrigger>
 
     <PopoverPositioner>
         <PopoverContent
-            class="model-picker flex h-96 max-h-(--available-height) w-[min(32rem,calc(100vw-2rem))] min-w-0 flex-col overflow-y-auto rounded-xl p-0 text-left"
+            class="model-picker flex max-h-(--available-height) w-[min(20rem,calc(100vw-2rem))] min-w-0 flex-col overflow-hidden rounded-xl p-0 text-left"
         >
             {#if view === "providers"}
                 <div
@@ -278,7 +284,7 @@ function handleListKeydown(e: KeyboardEvent) {
                 >
                     Providers
                 </div>
-                <ScrollArea orientation="vertical" class="min-h-0 flex-1">
+                <div class="min-h-0 overflow-y-auto">
                     <ul
                         bind:this={listRef}
                         class="flex flex-col gap-0.5 p-1.5"
@@ -336,7 +342,7 @@ function handleListKeydown(e: KeyboardEvent) {
                             {/each}
                         {/if}
                     </ul>
-                </ScrollArea>
+                </div>
             {:else if view === "models"}
                 <div class="flex shrink-0 items-center gap-2 border-b p-2">
                     <button
@@ -353,7 +359,7 @@ function handleListKeydown(e: KeyboardEvent) {
                         >
                     {/if}
                 </div>
-                <ScrollArea orientation="vertical" class="min-h-0 flex-1">
+                <div class="min-h-0 overflow-y-auto">
                     <ul
                         bind:this={listRef}
                         class="flex flex-col gap-0.5 p-1.5"
@@ -394,7 +400,7 @@ function handleListKeydown(e: KeyboardEvent) {
                             {/each}
                         {/if}
                     </ul>
-                </ScrollArea>
+                </div>
             {:else if detailModel}
                 {@const isDetailFavorite = modelFavoritesStore.isFavorite(
                     detailModel.value,
@@ -434,7 +440,7 @@ function handleListKeydown(e: KeyboardEvent) {
                     </button>
                 </div>
 
-                <ScrollArea orientation="vertical" class="min-h-0 flex-1">
+                <div class="min-h-0 overflow-y-auto">
                     <div class="flex flex-col gap-4 p-4">
                         <div class="flex items-start gap-3">
                             <Icon
@@ -539,7 +545,7 @@ function handleListKeydown(e: KeyboardEvent) {
                             {/if}
                         </div>
                     </div>
-                </ScrollArea>
+                </div>
 
                 <div class="shrink-0 border-t p-3">
                     <Button

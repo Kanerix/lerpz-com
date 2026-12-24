@@ -1,9 +1,13 @@
 <script lang="ts">
-import { PromptComposer, PromptInputRow } from "@lerpz/ui";
+import Icon from "@iconify/svelte";
+import { Button, PromptInputRow } from "@lerpz/ui";
 import { cn } from "@lerpz/ui/lib/utils";
+import { tick } from "svelte";
 import { resolveModelSelection } from "$lib/ai/model-provider.js";
 import { filterModelsByModality, type Model } from "$lib/ai/models.svelte.js";
+import GenerationComposer from "$lib/components/prompt/GenerationComposer.svelte";
 import { PromptSubmitButton } from "$lib/components/prompt/index.js";
+import PromptEnhanceAction from "$lib/components/prompt/PromptEnhanceAction.svelte";
 import ClapperSettings from "./ClapperSettings.svelte";
 import ClapperStatusBar from "./ClapperStatusBar.svelte";
 import { clapperStore } from "./clapper.store.svelte.js";
@@ -16,6 +20,8 @@ let {
     models = [],
     isModelsLoading = false,
     isGenerating = false,
+    docked = false,
+    height = $bindable(0),
     error = null,
     class: className = "",
 }: {
@@ -24,6 +30,8 @@ let {
     models?: Model[];
     isModelsLoading?: boolean;
     isGenerating?: boolean;
+    docked?: boolean;
+    height?: number;
     error?: string | null;
     class?: string;
 } = $props();
@@ -32,6 +40,25 @@ let isSubmitPending = $state(false);
 let isEnhancePending = $state(false);
 
 const isPending = $derived(isSubmitPending || isEnhancePending || isGenerating);
+const isDocked = $derived(docked || isSubmitPending || isGenerating);
+
+const starterPrompts = [
+    {
+        label: "Follow a cinematic landscape",
+        icon: "fa6-solid:mountain-sun",
+        prompt: "A slow aerial tracking shot over misty mountains at sunrise, with warm golden light and clouds drifting between the peaks. Cinematic and photorealistic.",
+    },
+    {
+        label: "Bring a product into focus",
+        icon: "fa6-solid:camera",
+        prompt: "A smooth camera orbit around a ceramic coffee cup on a wooden table, with steam rising in soft morning window light. Shallow depth of field and a gentle push-in.",
+    },
+    {
+        label: "Animate a playful character",
+        icon: "fa6-solid:wand-magic-sparkles",
+        prompt: "A small paper fox trots through a colourful handmade forest, pauses to look at a butterfly, then follows it. Stop-motion style with a gentle side-tracking camera.",
+    },
+];
 
 // Only video-generation models make sense in the clapper.
 const availableModels = $derived(filterModelsByModality(models, "video"));
@@ -71,6 +98,7 @@ $effect(() => {
 });
 
 $effect(() => {
+    if (clapperStore.modelSelectionCleared) return;
     const next = resolveModelSelection(
         availableModels,
         clapperStore.model,
@@ -137,6 +165,12 @@ async function enhance(prompt: string): Promise<string> {
     }
 }
 
+async function selectStarter(prompt: string) {
+    clapperStore.setPrompt(prompt);
+    await tick();
+    textareaEl?.focus();
+}
+
 function handleKeydown(e: KeyboardEvent) {
     // Enter submits; Shift+Enter (or Ctrl/Cmd+Enter) inserts a newline.
     if (e.key === "Enter" && !e.shiftKey) {
@@ -151,12 +185,32 @@ function handleInput(e: Event) {
 }
 </script>
 
-<PromptComposer bind:cardEl class={className}>
+<GenerationComposer
+    title="What scene do you have in mind?"
+    docked={isDocked}
+    showSuggestions={clapperStore.prompt.length === 0}
+    bind:cardEl
+    bind:height
+    class={className}
+>
     {#snippet statusBar()}
         <ClapperStatusBar {isGenerating} {error} />
     {/snippet}
-    <label for="video-prompt" class="text-sm font-medium">Video prompt</label>
-    <PromptInputRow>
+    {#snippet suggestions()}
+        {#each starterPrompts as starter (starter.label)}
+            <Button
+                variant="ghost"
+                onclick={() => selectStarter(starter.prompt)}
+                class="min-h-9 w-full justify-start gap-3 px-2 py-2 text-left text-sm font-normal text-muted-foreground"
+            >
+                <Icon icon={starter.icon} class="size-3.5" aria-hidden="true" />
+                {starter.label}
+            </Button>
+        {/each}
+    {/snippet}
+    <label for="video-prompt" class="sr-only">Video prompt</label>
+    <PromptInputRow class="items-center gap-2">
+        <ClapperSettings {isPending} />
         <textarea
             id="video-prompt"
             bind:this={textareaEl}
@@ -167,20 +221,29 @@ function handleInput(e: Event) {
             placeholder="Describe the video you want to create…"
             rows="1"
             class={cn(
-                "min-w-0 grow resize-none self-stretch bg-transparent px-1 pt-2 text-base",
-                "leading-relaxed placeholder:text-muted-foreground rounded-md focus-visible:outline-hidden",
+                "min-w-0 flex-1 resize-none rounded-none bg-transparent p-0 text-base",
+                "leading-relaxed placeholder:text-muted-foreground focus-visible:outline-hidden",
                 "disabled:cursor-wait disabled:opacity-60",
             )}
         ></textarea>
-        <PromptSubmitButton
-            loading={isSubmitPending || isGenerating}
-            disabled={!canSubmit}
-            label="Generate video"
-            onclick={submit}
-        />
+        <div class="ml-auto flex shrink-0 items-center gap-1">
+            <PromptEnhanceAction
+                prompt={clapperStore.prompt}
+                onChange={(prompt) => clapperStore.setPrompt(prompt)}
+                enhance={onEnhance ? enhance : undefined}
+                {isPending}
+                {isEnhancePending}
+            />
+            <PromptSubmitButton
+                loading={isSubmitPending || isGenerating}
+                disabled={!canSubmit}
+                label="Generate video"
+                onclick={submit}
+                class="size-9 rounded-xl shadow-none pointer-coarse:size-11"
+            />
+        </div>
     </PromptInputRow>
-    <ClapperSettings {enhance} {isPending} {isEnhancePending} />
-</PromptComposer>
+</GenerationComposer>
 
 <style>
 textarea {

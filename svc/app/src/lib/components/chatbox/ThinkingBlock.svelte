@@ -25,13 +25,13 @@ const contentId = `thinking-${Math.random().toString(36).slice(2)}`;
         onclick={() => (userToggled = !open)}
         aria-expanded={open}
         aria-controls={contentId}
-        class="w-fit gap-2 rounded-md font-medium text-muted-foreground"
+        class="grid w-fit grid-cols-[1.5rem_auto_1.5rem] gap-3 rounded-md px-0 font-medium text-muted-foreground"
     >
-        <Icon icon="fa6-solid:lightbulb" class="size-3.5" />
+        <Icon icon="fa6-solid:lightbulb" class="size-3.5 justify-self-center" />
         <span>{streaming ? "Thinking…" : "View reasoning"}</span>
         <Icon
             icon="fa6-solid:chevron-down"
-            class="size-3 transition-transform duration-200 {open
+            class="size-3 justify-self-center transition-transform duration-200 {open
                 ? "rotate-180"
                 : ""}"
         />
@@ -41,13 +41,20 @@ const contentId = `thinking-${Math.random().toString(36).slice(2)}`;
         <div
             id={contentId}
             transition:slide={{ duration: 200 }}
-            class="border-l-2 border-border ml-4 pl-4 py-2 text-sm leading-relaxed"
+            class="grid grid-cols-[1.5rem_minmax(0,1fr)] gap-3 py-2 text-sm leading-relaxed"
         >
-            <Typewriter text={reasoning} animate={streaming}>
-                {#snippet children(revealed)}
-                    <Markdown content={revealed} />
-                {/snippet}
-            </Typewriter>
+            <div aria-hidden="true" class="flex justify-center">
+                <span
+                    class="w-0.5 translate-x-px self-stretch bg-border"
+                ></span>
+            </div>
+            <div class="min-w-0">
+                <Typewriter text={reasoning} animate={streaming}>
+                    {#snippet children(revealed)}
+                        <Markdown content={revealed} />
+                    {/snippet}
+                </Typewriter>
+            </div>
         </div>
     {/if}
 </div>

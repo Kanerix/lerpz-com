@@ -76,7 +76,7 @@ $effect(() => {
         ],
         editorProps: {
             attributes: {
-                class: "markdown-editor rounded-md focus-visible:outline-hidden",
+                class: "markdown-editor focus-visible:outline-hidden",
                 role: "textbox",
                 "aria-label": "Message",
                 "aria-multiline": "true",
@@ -133,7 +133,7 @@ $effect(() => {
 
 <style>
 .markdown-editor-root :global(.markdown-editor) {
-    min-height: 2.5rem;
+    min-height: 1lh;
     max-height: 40vh;
     overflow-y: auto;
     font-size: 1rem;

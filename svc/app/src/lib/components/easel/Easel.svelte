@@ -1,9 +1,13 @@
 <script lang="ts">
-import { PromptComposer, PromptInputRow } from "@lerpz/ui";
+import Icon from "@iconify/svelte";
+import { Button, PromptInputRow } from "@lerpz/ui";
 import { cn } from "@lerpz/ui/lib/utils";
+import { tick } from "svelte";
 import { resolveModelSelection } from "$lib/ai/model-provider.js";
 import { filterModelsByModality, type Model } from "$lib/ai/models.svelte.js";
+import GenerationComposer from "$lib/components/prompt/GenerationComposer.svelte";
 import { PromptSubmitButton } from "$lib/components/prompt/index.js";
+import PromptEnhanceAction from "$lib/components/prompt/PromptEnhanceAction.svelte";
 import EaselSettings from "./EaselSettings.svelte";
 import EaselStatusBar from "./EaselStatusBar.svelte";
 import { easelStore } from "./easel.store.svelte.js";
@@ -17,6 +21,8 @@ let {
     isModelsLoading = false,
     isGenerating = false,
     error = null,
+    docked = false,
+    height = $bindable(0),
     class: className = "",
 }: {
     onSubmit?: (args: EaselSubmitArgs) => void | Promise<void>;
@@ -25,6 +31,8 @@ let {
     isModelsLoading?: boolean;
     isGenerating?: boolean;
     error?: string | null;
+    docked?: boolean;
+    height?: number;
     class?: string;
 } = $props();
 
@@ -32,6 +40,25 @@ let isSubmitPending = $state(false);
 let isEnhancePending = $state(false);
 
 const isPending = $derived(isSubmitPending || isEnhancePending || isGenerating);
+const isDocked = $derived(docked || isSubmitPending || isGenerating);
+
+const starterPrompts = [
+    {
+        label: "Photograph a product",
+        icon: "fa6-solid:camera",
+        prompt: "A studio photograph of a ceramic coffee cup on a warm neutral background, soft side lighting, crisp detail, minimal composition.",
+    },
+    {
+        label: "Illustrate a storybook scene",
+        icon: "fa6-solid:paintbrush",
+        prompt: "A watercolour storybook illustration of a fox exploring a woodland village, cosy cottages, autumn leaves and warm evening light.",
+    },
+    {
+        label: "Create a cinematic landscape",
+        icon: "fa6-solid:mountain-sun",
+        prompt: "A cinematic landscape of a mountain lake at sunrise, mist over still water, dramatic peaks reflected in the lake, wide composition.",
+    },
+];
 
 // Only image-generation models make sense in the easel.
 const availableModels = $derived(filterModelsByModality(models, "image"));
@@ -71,6 +98,7 @@ $effect(() => {
 });
 
 $effect(() => {
+    if (easelStore.modelSelectionCleared) return;
     const next = resolveModelSelection(
         availableModels,
         easelStore.model,
@@ -145,18 +173,45 @@ function handleKeydown(e: KeyboardEvent) {
     }
 }
 
+async function selectStarter(prompt: string) {
+    easelStore.setPrompt(prompt);
+    await tick();
+    textareaEl?.focus();
+}
+
 function handleInput(e: Event) {
     easelStore.setPrompt((e.target as HTMLTextAreaElement).value);
     autosize();
 }
 </script>
 
-<PromptComposer bind:cardEl class={className}>
+<GenerationComposer
+    title="What would you like to create?"
+    docked={isDocked}
+    showSuggestions={easelStore.prompt.length === 0}
+    bind:cardEl
+    bind:height
+    class={className}
+>
     {#snippet statusBar()}
         <EaselStatusBar {isGenerating} {error} />
     {/snippet}
+    {#snippet suggestions()}
+        {#each starterPrompts as starter (starter.label)}
+            <Button
+                variant="ghost"
+                disabled={isPending}
+                onclick={() => selectStarter(starter.prompt)}
+                class="text-muted-foreground min-h-9 w-full justify-start gap-3 px-2 py-2 text-left text-sm font-normal"
+            >
+                <Icon icon={starter.icon} class="size-3.5" aria-hidden="true" />
+                {starter.label}
+            </Button>
+        {/each}
+    {/snippet}
     <label for="image-prompt" class="sr-only">Image prompt</label>
-    <PromptInputRow>
+    <PromptInputRow class="items-center gap-2">
+        <EaselSettings {isPending} />
         <textarea
             id="image-prompt"
             bind:this={textareaEl}
@@ -167,20 +222,29 @@ function handleInput(e: Event) {
             placeholder="Describe the image you want to create…"
             rows="1"
             class={cn(
-                "min-w-0 grow resize-none self-stretch bg-transparent px-1 pt-2 text-base",
-                "leading-relaxed placeholder:text-muted-foreground rounded-md focus-visible:outline-hidden",
+                "min-w-0 flex-1 resize-none rounded-none bg-transparent p-0 text-base",
+                "leading-relaxed placeholder:text-muted-foreground focus-visible:outline-hidden",
                 "disabled:cursor-wait disabled:opacity-60",
             )}
         ></textarea>
-        <PromptSubmitButton
-            loading={isSubmitPending || isGenerating}
-            disabled={!canSubmit}
-            label="Generate image"
-            onclick={submit}
-        />
+        <div class="ml-auto flex shrink-0 items-center gap-1">
+            <PromptEnhanceAction
+                prompt={easelStore.prompt}
+                onChange={(prompt) => easelStore.setPrompt(prompt)}
+                enhance={onEnhance ? enhance : undefined}
+                {isPending}
+                {isEnhancePending}
+            />
+            <PromptSubmitButton
+                loading={isSubmitPending || isGenerating}
+                disabled={!canSubmit}
+                label="Generate image"
+                onclick={submit}
+                class="size-9 rounded-xl shadow-none pointer-coarse:size-11"
+            />
+        </div>
     </PromptInputRow>
-    <EaselSettings {enhance} {isPending} {isEnhancePending} />
-</PromptComposer>
+</GenerationComposer>
 
 <style>
 textarea {
