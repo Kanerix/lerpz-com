@@ -5,11 +5,13 @@ import { cn } from "../../lib/utils.js";
 let {
     class: className = "",
     isActive = false,
+    href,
     children,
     ...rest
 }: {
     class?: string;
     isActive?: boolean;
+    href?: string;
     children?: Snippet;
     [key: string]: unknown;
 } = $props();
@@ -32,11 +34,12 @@ const classes = $derived(
 );
 </script>
 
-{#if rest.href}
+{#if href}
     <a
         data-slot="sidebar-menu-sub-button"
         data-sidebar="menu-sub-button"
         data-active={isActive}
+        {href}
         class={classes}
         {...rest}
     >

@@ -11,11 +11,13 @@ let {
     class: className = "",
     size = "default",
     isActive = false,
+    href,
     children,
     ...rest
 }: {
     class?: string;
     isActive?: boolean;
+    href?: string;
     children?: Snippet;
     [key: string]: unknown;
 } & SidebarMenuButtonVariants = $props();
@@ -23,11 +25,12 @@ let {
 const sidebar = useSidebar();
 </script>
 
-{#if rest.href}
+{#if href}
     <a
         data-slot="sidebar-menu-button"
         data-sidebar="menu-button"
         data-active={isActive}
+        {href}
         class={cn(sidebarMenuButtonVariants({ size }), className)}
         {...rest}
     >
