@@ -41,6 +41,7 @@ let {
 {:else}
     <button
         data-slot="button"
+        type="button"
         class={cn(buttonVariants({ variant, size, className }))}
         {...rest as HTMLButtonAttributes}
     >
