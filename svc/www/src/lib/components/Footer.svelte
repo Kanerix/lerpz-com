@@ -21,11 +21,10 @@ const groups: SiteFooterGroup[] = [
     {
         label: "Resources",
         links: [
-            { label: "Portfolio", href: site.portfolioUrl },
-            { label: "GitHub", href: site.githubUrl },
+            { label: "Portfolio", href: site.portfolioUrl, external: true },
             { label: "Email me", href: `mailto:${site.contactEmail}` },
             {
-                label: "Lerpz source code on GitHub",
+                label: "GitHub",
                 href: site.githubUrl,
                 icon: "fa6-brands:github",
                 external: true,
@@ -41,6 +40,6 @@ const groups: SiteFooterGroup[] = [
     logoSrc={asset("/lerpz.svg")}
     description="Independent software. Built in the open, from the interface to the infrastructure."
     {groups}
-    copyright={`© 2026 ${site.name}. All rights reserved.`}
+    copyright={`© 2026 ${site.name}`}
     note="A little room for what comes next."
 />

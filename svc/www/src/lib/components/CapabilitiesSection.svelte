@@ -53,19 +53,14 @@ const mode = $derived(modes.find((item) => item.id === selected) ?? modes[0]);
     id="platform"
     class="page-section border-border flex scroll-mt-24 flex-col gap-8 border-t md:gap-10"
 >
-    <div
-        class="reveal grid min-w-0 grid-cols-1 gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-12"
-    >
-        <p class="section-label">01 / The possibilities</p>
-        <div class="flex max-w-2xl min-w-0 flex-col gap-5">
-            <h2 class="section-heading">
-                A thought. A picture. Something to build on.
-            </h2>
-            <p class="text-muted-foreground max-w-xl text-lg leading-relaxed">
-                Lerpz AI offers different ways to work with AI, with one place
-                to bring them together.
-            </p>
-        </div>
+    <div class="reveal flex max-w-2xl min-w-0 flex-col gap-5">
+        <h2 class="section-heading">
+            A thought. A picture. Something to build on.
+        </h2>
+        <p class="text-muted-foreground max-w-xl text-lg leading-relaxed">
+            Lerpz AI offers different ways to work with AI, with one place to
+            bring them together.
+        </p>
     </div>
 
     <div
@@ -115,7 +110,6 @@ const mode = $derived(modes.find((item) => item.id === selected) ?? modes[0]);
                     class="example-copy flex min-w-0 flex-col justify-between gap-10 p-6 sm:p-10 lg:p-12"
                 >
                     <div class="flex flex-col gap-4">
-                        <span class="section-label">{mode.label}</span>
                         <h3
                             class="max-w-sm text-2xl leading-tight font-medium tracking-tight sm:text-3xl"
                         >
@@ -154,16 +148,12 @@ const mode = $derived(modes.find((item) => item.id === selected) ?? modes[0]);
                     </div>
                 </div>
                 <figure
-                    class="example-art border-border bg-muted/30 relative isolate flex min-h-80 min-w-0 flex-col justify-between overflow-hidden border-t p-6 wrap-anywhere sm:min-h-96 sm:p-8 lg:border-t-0 lg:border-l"
+                    class="example-art border-border bg-muted/30 relative isolate flex min-h-80 min-w-0 flex-col justify-end overflow-hidden border-t p-6 wrap-anywhere sm:min-h-96 sm:p-8 lg:border-t-0 lg:border-l"
                 >
                     <CompanyArtwork
                         scene={mode.id}
                         class="absolute inset-0 h-full w-full"
                     />
-                    <span class="section-label relative"
-                        >Visual study /
-                        {String(modes.indexOf(mode) + 1).padStart(2, "0")}</span
-                    >
                     <figcaption
                         class="relative max-w-xs text-2xl leading-tight font-medium tracking-tight sm:text-3xl"
                     >
@@ -177,25 +167,6 @@ const mode = $derived(modes.find((item) => item.id === selected) ?? modes[0]);
         >
             This is an illustrated example, not a live product view. The artwork
             and sample text are not generated outputs.
-        </p>
-    </div>
-
-    <div
-        class="reveal border-border grid min-w-0 grid-cols-1 gap-6 border-y py-8 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-12"
-    >
-        <div class="flex min-w-0 items-center gap-3">
-            <Icon
-                icon="fa6-solid:sliders"
-                class="text-muted-foreground size-4"
-                aria-hidden="true"
-            />
-            <h3 class="text-base font-medium tracking-tight">
-                One set of rules.
-            </h3>
-        </div>
-        <p class="text-muted-foreground max-w-2xl leading-relaxed">
-            Decide who can use which models in one place. Give your organisation
-            a shared workspace, without separate rules for every tool.
         </p>
     </div>
 </section>

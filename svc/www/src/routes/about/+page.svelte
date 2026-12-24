@@ -2,7 +2,7 @@
 import Icon from "@iconify/svelte";
 import { Button, CompanyArtwork } from "@lerpz/ui";
 import { resolve } from "$app/paths";
-
+import ExternalLinkButton from "$lib/components/ExternalLinkButton.svelte";
 import { site } from "$lib/config.js";
 
 const principles = [
@@ -33,7 +33,6 @@ const principles = [
 </svelte:head>
 
 <section class="page-intro enter flex flex-col">
-    <p class="section-label">01 / About Lerpz</p>
     <h1 class="page-title max-w-2xl">About Lerpz</h1>
     <p class="text-muted-foreground max-w-2xl text-xl leading-relaxed">
         I build independent software at Lerpz. I got tired of paying for five
@@ -48,12 +47,9 @@ const principles = [
 </section>
 
 <figure
-    class="reveal border-border bg-card relative isolate flex min-h-80 min-w-0 flex-col justify-between overflow-hidden rounded-2xl border p-6 wrap-anywhere sm:min-h-112 sm:p-10"
+    class="reveal border-border bg-card relative isolate flex min-h-80 min-w-0 flex-col justify-end overflow-hidden rounded-2xl border p-6 wrap-anywhere sm:min-h-112 sm:p-10"
 >
     <CompanyArtwork scene="structure" class="absolute inset-0 h-full w-full" />
-    <span class="section-label relative"
-        >Separate threads. A shared direction.</span
-    >
     <figcaption class="relative flex flex-col gap-3">
         <span class="section-heading max-w-xl"
             >Bring it all into the picture.</span
@@ -67,34 +63,23 @@ const principles = [
 <section
     class="page-section reveal grid min-w-0 grid-cols-1 gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-12"
 >
-    <div class="flex min-w-0 flex-col gap-6">
-        <p class="section-label">02 / How I work</p>
-        <h2 class="section-heading">Small by choice. Hands-on by nature.</h2>
-    </div>
+    <h2 class="section-heading">How I work</h2>
 
-    <ol class="flex min-w-0 flex-col">
-        {#each principles as principle, i (principle.title)}
-            <li
-                class="border-border grid min-w-0 grid-cols-1 gap-3 border-t py-8 sm:grid-cols-[2rem_minmax(0,1fr)] sm:gap-6"
-            >
-                <span class="recursive-mono text-muted-foreground text-xs">
-                    {String(i + 1).padStart(2, "0")}
-                </span>
-                <div class="flex min-w-0 flex-col gap-2">
-                    <h3 class="text-xl font-semibold tracking-tight">
-                        {principle.title}
-                    </h3>
-                    <p class="text-muted-foreground max-w-2xl leading-relaxed">
-                        {principle.description}
-                    </p>
-                </div>
+    <ul class="flex min-w-0 flex-col">
+        {#each principles as principle (principle.title)}
+            <li class="border-border flex min-w-0 flex-col gap-2 border-t py-8">
+                <h3 class="text-xl font-semibold tracking-tight">
+                    {principle.title}
+                </h3>
+                <p class="text-muted-foreground max-w-2xl leading-relaxed">
+                    {principle.description}
+                </p>
             </li>
         {/each}
-    </ol>
+    </ul>
 </section>
 
 <section class="page-section reveal border-border flex flex-col gap-6 border-t">
-    <p class="section-label">03 / The person behind it</p>
     <h2 class="section-heading max-w-2xl">Get to know the builder, too.</h2>
     <p class="text-muted-foreground max-w-2xl leading-relaxed">
         My CV has the official version: jobs, education, where I've worked. The
@@ -102,18 +87,9 @@ const principles = [
         something.
     </p>
     <div class="flex flex-wrap items-center gap-3">
-        <Button
-            variant="outline"
-            href={site.portfolioUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-        >
+        <ExternalLinkButton variant="outline" href={site.portfolioUrl}>
             View my CV
-            <Icon
-                icon="fa6-solid:arrow-up-right-from-square"
-                class="size-3.5"
-            />
-        </Button>
+        </ExternalLinkButton>
         <Button href={resolve("/contact")}>
             Contact me
             <Icon icon="fa6-solid:arrow-right" class="size-3.5" />

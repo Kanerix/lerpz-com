@@ -1,6 +1,6 @@
 <script lang="ts">
 import Icon from "@iconify/svelte";
-import { resolve } from "$app/paths";
+import { site } from "$lib/config.js";
 </script>
 
 <aside
@@ -27,7 +27,7 @@ import { resolve } from "$app/paths";
             >
         </p>
         <a
-            href={resolve("/contact")}
+            href={site.requestSwitchOnUrl}
             class="focus-visible:outline-ring ml-6 inline-flex min-h-11 w-fit shrink-0 items-center gap-2 rounded-sm font-medium underline underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-4 sm:ml-0"
         >
             Ask me to switch it on

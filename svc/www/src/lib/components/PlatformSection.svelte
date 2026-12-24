@@ -1,6 +1,7 @@
 <script lang="ts">
 import Icon from "@iconify/svelte";
-import { Button, Disclosure } from "@lerpz/ui";
+import { Disclosure } from "@lerpz/ui";
+import ExternalLinkButton from "$lib/components/ExternalLinkButton.svelte";
 import { site } from "$lib/config.js";
 
 const services = [
@@ -31,8 +32,7 @@ const services = [
 <section
     class="page-section reveal border-border grid min-w-0 grid-cols-1 gap-8 border-t md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-12"
 >
-    <div class="flex min-w-0 flex-col gap-6">
-        <p class="section-label">02 / Under the surface</p>
+    <div class="min-w-0">
         <div
             class="architecture-mark recursive-mono border-border bg-card text-muted-foreground flex w-fit max-w-full min-w-0 flex-wrap items-center gap-3 rounded-xl border px-5 py-4 text-xs"
             aria-hidden="true"
@@ -74,15 +74,13 @@ const services = [
                 {/each}
             </ul>
         </Disclosure>
-        <Button
+        <ExternalLinkButton
             variant="outline"
             class="w-fit"
             href={site.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
         >
+            <Icon icon="fa6-brands:github" class="size-4" aria-hidden="true" />
             Read the code
-            <Icon icon="fa6-brands:github" class="size-4" />
-        </Button>
+        </ExternalLinkButton>
     </div>
 </section>
