@@ -317,6 +317,10 @@
     :where(input, textarea, select) {
         accent-color: var(--primary);
     }
+
+    :where(input, textarea, [contenteditable]) {
+        caret-color: var(--primary);
+    }
 }
 
 @layer components {
