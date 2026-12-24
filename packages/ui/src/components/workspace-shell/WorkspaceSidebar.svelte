@@ -50,14 +50,14 @@ const sidebar = useSidebar();
         class={cn(
             shellHeaderVariants(),
             shellHeaderRowVariants({ variant: "workspace" }),
-            "min-h-20 flex-row shrink-0 justify-start group-data-[state=collapsed]:justify-center group-data-[state=collapsed]:px-1.5",
+            "min-h-20 shrink-0 flex-row justify-start group-data-[state=collapsed]:justify-center group-data-[state=collapsed]:px-1.5",
             sidebar.isMobile && "pr-16",
         )}
     >
         <a
             href={homeHref}
             aria-label={`${name} home`}
-            class="inline-flex min-h-11 min-w-0 items-center rounded-lg text-foreground hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring group-data-[state=collapsed]:justify-center"
+            class="text-foreground focus-visible:outline-ring inline-flex min-h-11 min-w-0 items-center rounded-lg group-data-[state=collapsed]:justify-center hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4"
         >
             <BrandMark
                 {name}
@@ -95,7 +95,7 @@ const sidebar = useSidebar();
         <SidebarNavigation categories={navigation} {currentPath} />
         {#if recent}
             <div
-                class="border-t border-border px-1 py-3 group-data-[state=collapsed]:px-0"
+                class="border-border border-t px-1 py-3 group-data-[state=collapsed]:px-0"
             >
                 {@render recent()}
             </div>
@@ -104,7 +104,7 @@ const sidebar = useSidebar();
     {#if secondary.length}
         <nav
             aria-label="Resources"
-            class="shrink-0 border-t border-border px-3 py-3 group-data-[state=collapsed]:px-px"
+            class="border-border shrink-0 border-t px-3 py-3 group-data-[state=collapsed]:px-px"
         >
             <ul class="flex flex-col gap-1">
                 {#each secondary as item (item.href)}
@@ -161,7 +161,7 @@ const sidebar = useSidebar();
     {/if}
     {#if account}
         <SidebarFooter
-            class="shrink-0 border-t border-border p-3 group-data-[state=collapsed]:p-0"
+            class="border-border shrink-0 border-t p-3 group-data-[state=collapsed]:p-0"
         >
             {@render account()}
         </SidebarFooter>

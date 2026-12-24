@@ -22,7 +22,7 @@ let {
         data-slot="scroll-area-viewport"
         tabindex="0"
         class={cn(
-            "size-full rounded-[inherit] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+            "focus-visible:outline-ring size-full rounded-[inherit] focus-visible:outline-2 focus-visible:-outline-offset-2",
             orientation === "vertical"
                 ? "overflow-x-hidden overflow-y-auto"
                 : orientation === "horizontal"

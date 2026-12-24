@@ -12,7 +12,7 @@ let {
 
 <Menu.ItemGroupLabel
     data-slot="dropdown-menu-label"
-    class={cn("px-3 py-2 text-xs text-muted-foreground", className)}
+    class={cn("text-muted-foreground px-3 py-2 text-xs", className)}
     {...rest}
 >
     {@render children?.()}

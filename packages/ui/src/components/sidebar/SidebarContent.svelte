@@ -11,7 +11,7 @@ let {
 
 <div
     data-slot="sidebar-content"
-    class={cn("flex flex-1 flex-col gap-2 overflow-auto min-h-0", className)}
+    class={cn("flex min-h-0 flex-1 flex-col gap-2 overflow-auto", className)}
     {...rest}
 >
     {@render children?.()}

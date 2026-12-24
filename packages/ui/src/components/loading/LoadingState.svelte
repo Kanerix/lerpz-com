@@ -11,7 +11,7 @@ let {
 </script>
 
 <div
-    class="flex min-h-svh items-center justify-center bg-background px-6"
+    class="bg-background flex min-h-svh items-center justify-center px-6"
     role="status"
     aria-live="polite"
 >
@@ -21,20 +21,20 @@ let {
         >
             <div
                 aria-hidden="true"
-                class="loading-ring absolute inset-0 rounded-full border border-border border-t-primary"
+                class="loading-ring border-border border-t-primary absolute inset-0 rounded-full border"
             ></div>
             <img src="/lerpz.svg" alt={brandName} class="size-10">
         </div>
         <div class="flex flex-col gap-2">
             <p class="text-base font-semibold tracking-tight">{label}</p>
-            <p class="text-sm text-muted-foreground">{description}</p>
+            <p class="text-muted-foreground text-sm">{description}</p>
         </div>
         <div
             aria-hidden="true"
-            class="h-1 w-24 overflow-hidden rounded-full bg-muted"
+            class="bg-muted h-1 w-24 overflow-hidden rounded-full"
         >
             <div
-                class="loading-progress h-full w-1/2 rounded-full bg-primary/60"
+                class="loading-progress bg-primary/60 h-full w-1/2 rounded-full"
             ></div>
         </div>
     </div>

@@ -60,7 +60,7 @@ onMount(() => {
         >
             {@render overlay?.()}
             <PromptCard
-                class={dragActive ? "border-ring ring-[3px] ring-ring/20" : ""}
+                class={dragActive ? "border-ring ring-ring/20 ring-[3px]" : ""}
             >
                 {@render children?.()}
             </PromptCard>

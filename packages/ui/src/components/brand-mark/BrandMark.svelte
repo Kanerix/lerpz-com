@@ -24,11 +24,11 @@ let {
     >
     <span data-slot="brand-name" class="flex min-w-0 flex-col gap-0.5">
         <span
-            class="text-lg font-semibold leading-snug tracking-tight wrap-anywhere"
+            class="text-lg leading-snug font-semibold tracking-tight wrap-anywhere"
             >{name}</span
         >
         {#if description}
-            <span class="text-sm leading-snug text-muted-foreground"
+            <span class="text-muted-foreground text-sm leading-snug"
                 >{description}</span
             >
         {/if}

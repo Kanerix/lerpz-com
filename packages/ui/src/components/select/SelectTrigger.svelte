@@ -15,7 +15,7 @@ let {
         data-slot="select-trigger"
         class={cn(
             "flex w-fit items-center justify-between gap-1.5 px-3 text-sm",
-            "bg-input/30 rounded-lg border border-input transition-colors",
+            "bg-input/30 border-input rounded-lg border transition-colors",
             "cursor-pointer",
             "focus-visible:border-ring focus-visible:ring-ring/50",
             "focus-visible:ring-[3px] focus-visible:outline-none",
@@ -30,7 +30,7 @@ let {
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 24 24"
                 fill="currentColor"
-                class="size-4 text-muted-foreground"
+                class="text-muted-foreground size-4"
             >
                 <path d="M7 10l5 5 5-5H7z" />
             </svg>

@@ -11,7 +11,7 @@ let {
 
 <ul
     data-slot="sidebar-menu"
-    class={cn("flex flex-col gap-1 w-full min-w-0", className)}
+    class={cn("flex w-full min-w-0 flex-col gap-1", className)}
     {...rest}
 >
     {@render children?.()}

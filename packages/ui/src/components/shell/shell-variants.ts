@@ -1,7 +1,7 @@
 import { cva } from "class-variance-authority";
 
 export const shellHeaderVariants = cva(
-    "sticky top-0 z-50 min-h-20 border-b border-border bg-background/90 text-foreground backdrop-blur-xl",
+    "border-border bg-background/90 text-foreground sticky top-0 z-50 min-h-20 border-b backdrop-blur-xl",
 );
 
 export const shellHeaderRowVariants = cva(
@@ -18,7 +18,7 @@ export const shellHeaderRowVariants = cva(
 );
 
 export const shellNavLinkVariants = cva(
-    "inline-flex min-h-11 min-w-0 max-w-full items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium wrap-anywhere transition-colors duration-150 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+    "focus-visible:outline-ring inline-flex min-h-11 max-w-full min-w-0 items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium wrap-anywhere transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none",
     {
         variants: {
             active: {

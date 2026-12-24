@@ -17,15 +17,15 @@ let {
 const classes = $derived(
     cn(
         "flex h-7 min-w-0 items-center gap-2 overflow-hidden rounded-lg px-2 text-sm",
-        "text-sidebar-foreground outline-none ring-sidebar-ring",
-        "transition-colors focus-visible:ring-2 cursor-pointer",
+        "text-sidebar-foreground ring-sidebar-ring outline-none",
+        "cursor-pointer transition-colors focus-visible:ring-2",
         "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
         "active:bg-sidebar-accent active:text-sidebar-accent-foreground",
         "disabled:pointer-events-none disabled:opacity-50",
         "aria-disabled:pointer-events-none aria-disabled:opacity-50",
         "data-[active=true]:bg-sidebar-accent data-[active=true]:font-medium",
         "data-[active=true]:text-sidebar-accent-foreground",
-        "[&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-sidebar-foreground/70",
+        "[&>svg]:text-sidebar-foreground/70 [&>svg]:size-4 [&>svg]:shrink-0",
         "group-data-[state=collapsed]:hidden",
         className,
     ),

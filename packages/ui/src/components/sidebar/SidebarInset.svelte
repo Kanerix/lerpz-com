@@ -8,7 +8,7 @@ let { children }: { children?: Snippet } = $props();
 <div
     data-slot="sidebar-inset"
     class={cn(
-        "relative flex flex-1 flex-col overflow-hidden h-screen min-w-0",
+        "relative flex h-screen min-w-0 flex-1 flex-col overflow-hidden",
         "bg-background",
     )}
 >

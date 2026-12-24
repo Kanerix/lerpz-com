@@ -10,7 +10,7 @@ let {
 </script>
 <div
     data-slot="card-description"
-    class={cn("text-sm text-muted-foreground", className)}
+    class={cn("text-muted-foreground text-sm", className)}
     {...rest}
 >
     {@render children?.()}

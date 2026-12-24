@@ -21,20 +21,20 @@ let {
         class={cn(shellHeaderRowVariants({ variant }))}
     >
         <div
-            class="shell-header-leading flex min-w-[min(6.5rem,100%)] max-w-full flex-1 flex-wrap items-center gap-3"
+            class="shell-header-leading flex max-w-full min-w-[min(6.5rem,100%)] flex-1 flex-wrap items-center gap-3"
         >
             {@render leading()}
         </div>
         {#if navigation}
             <div
-                class="shell-header-navigation hidden min-w-0 max-w-full flex-1 justify-center"
+                class="shell-header-navigation hidden max-w-full min-w-0 flex-1 justify-center"
             >
                 {@render navigation()}
             </div>
         {/if}
         {#if actions}
             <div
-                class="flex min-w-0 max-w-full flex-wrap items-center gap-2 [&_button]:min-h-11 [&_button]:min-w-11 [&_button]:rounded-lg [&_button]:text-foreground [&_button>svg]:size-5 [&_[data-slot=button]]:min-h-11"
+                class="[&_button]:text-foreground flex max-w-full min-w-0 flex-wrap items-center gap-2 [&_[data-slot=button]]:min-h-11 [&_button]:min-h-11 [&_button]:min-w-11 [&_button]:rounded-lg [&_button>svg]:size-5"
             >
                 {@render actions()}
             </div>

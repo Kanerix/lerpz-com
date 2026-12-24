@@ -2,24 +2,24 @@ import { cva, type VariantProps } from "class-variance-authority";
 
 export const buttonVariants = cva(
     [
-        "inline-flex min-w-0 max-w-full shrink-0 flex-wrap items-center justify-center whitespace-normal text-center",
-        "rounded-lg border border-transparent bg-clip-padding transition-[background-color,border-color,box-shadow,transform] duration-150 motion-reduce:transition-none active:not-disabled:scale-[0.98] motion-reduce:active:scale-100",
-        "text-sm font-medium select-none outline-none cursor-pointer",
+        "inline-flex max-w-full min-w-0 shrink-0 flex-wrap items-center justify-center text-center whitespace-normal",
+        "rounded-lg border border-transparent bg-clip-padding transition-[background-color,border-color,box-shadow,transform] duration-150 active:not-disabled:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100",
+        "cursor-pointer text-sm font-medium outline-none select-none",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0",
         "[&_svg:not([class*='size-'])]:size-4",
         "focus-visible:border-ring focus-visible:ring-ring",
         "focus-visible:ring-[3px]",
         "disabled:pointer-events-none disabled:opacity-50",
         "aria-invalid:border-destructive aria-invalid:ring-destructive/20",
-        "aria-invalid:ring-[3px] dark:aria-invalid:ring-destructive/40",
+        "dark:aria-invalid:ring-destructive/40 aria-invalid:ring-[3px]",
     ],
     {
         variants: {
             variant: {
                 default:
-                    "bg-primary text-primary-foreground shadow-xs hover:bg-primary/90",
+                    "bg-primary text-primary-foreground hover:bg-primary/90 shadow-xs",
                 outline:
-                    "border-border bg-card text-card-foreground shadow-xs hover:border-input hover:bg-accent",
+                    "border-border bg-card text-card-foreground hover:border-input hover:bg-accent shadow-xs",
                 secondary:
                     "bg-secondary text-secondary-foreground hover:bg-secondary/80",
                 ghost: "hover:bg-muted hover:text-foreground",

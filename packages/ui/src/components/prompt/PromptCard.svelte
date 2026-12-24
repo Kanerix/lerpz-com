@@ -13,8 +13,8 @@ let {
 
 <Card
     class={cn(
-        "composer-card rounded-3xl border-border bg-card text-card-foreground shadow-lg",
-        "transition-[border-color,box-shadow] focus-within:border-ring/60 focus-within:ring-[3px] focus-within:ring-ring/20",
+        "composer-card border-border bg-card text-card-foreground rounded-3xl shadow-lg",
+        "focus-within:border-ring/60 focus-within:ring-ring/20 transition-[border-color,box-shadow] focus-within:ring-[3px]",
         className,
     )}
 >

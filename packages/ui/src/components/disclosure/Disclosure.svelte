@@ -18,10 +18,10 @@ let {
 <details
     bind:open
     data-slot="disclosure"
-    class={cn("disclosure min-w-0 rounded-xl border border-border", className)}
+    class={cn("disclosure border-border min-w-0 rounded-xl border", className)}
 >
     <summary
-        class="flex min-h-11 cursor-pointer items-center gap-3 rounded-[inherit] p-6 text-base leading-normal font-medium focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-ring"
+        class="focus-visible:outline-ring flex min-h-11 cursor-pointer items-center gap-3 rounded-[inherit] p-6 text-base leading-normal font-medium focus-visible:outline-2 focus-visible:-outline-offset-4"
     >
         <span data-slot="disclosure-label" class="min-w-0 flex-1 wrap-anywhere"
             >{label}</span

@@ -21,13 +21,13 @@ let {
 <ShellHeader variant="workspace" class="shrink-0">
     {#snippet leading()}
         <div
-            class="flex min-w-0 max-w-full flex-wrap items-center gap-3 sm:gap-4"
+            class="flex max-w-full min-w-0 flex-wrap items-center gap-3 sm:gap-4"
         >
             <SidebarTrigger
-                class="size-11 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                class="focus-visible:outline-ring size-11 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2"
             />
             <div
-                class="flex min-w-0 max-w-full flex-col sm:flex-row sm:items-center sm:gap-3"
+                class="flex max-w-full min-w-0 flex-col sm:flex-row sm:items-center sm:gap-3"
             >
                 {#if breadcrumbs.length}
                     <nav
@@ -38,7 +38,7 @@ let {
                             {#if index > 0}
                                 <Icon
                                     icon="fa6-solid:angle-right"
-                                    class="size-3 shrink-0 text-muted-foreground"
+                                    class="text-muted-foreground size-3 shrink-0"
                                     aria-hidden="true"
                                 />
                             {/if}
@@ -47,7 +47,7 @@ let {
                     </nav>
                 {/if}
                 <p
-                    class="break-words text-sm font-semibold tracking-tight sm:text-base"
+                    class="text-sm font-semibold tracking-tight break-words sm:text-base"
                 >
                     {title}
                 </p>
@@ -56,7 +56,7 @@ let {
     {/snippet}
     {#snippet actions()}
         <div
-            class="workspace-actions flex min-w-0 max-w-full flex-wrap items-center gap-2 [&>[data-slot=shell-action]]:hidden"
+            class="workspace-actions flex max-w-full min-w-0 flex-wrap items-center gap-2 [&>[data-slot=shell-action]]:hidden"
         >
             {@render headerActions?.()}
             <ThemeButton />

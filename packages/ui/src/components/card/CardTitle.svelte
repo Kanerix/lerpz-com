@@ -10,7 +10,7 @@ let {
 </script>
 <div
     data-slot="card-title"
-    class={cn("text-base font-semibold leading-none", className)}
+    class={cn("text-base leading-none font-semibold", className)}
     {...rest}
 >
     {@render children?.()}

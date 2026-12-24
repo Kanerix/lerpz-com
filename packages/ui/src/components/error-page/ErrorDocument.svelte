@@ -27,7 +27,7 @@ let {
 </svelte:head>
 
 <header>
-    <div class="container header-row">
+    <div class="header-row container">
         <a href={homeHref} class="brand">
             <span class="logo" aria-hidden="true">{@html logoMarkup}</span>
             <span>{siteName}</span>

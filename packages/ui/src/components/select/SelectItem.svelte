@@ -17,7 +17,7 @@ const item = $derived({ value, label: "" });
     {item}
     class={cn(
         "relative flex w-full items-center gap-2 py-2 pr-8 pl-3 text-sm",
-        "cursor-pointer select-none rounded-lg outline-none",
+        "cursor-pointer rounded-lg outline-none select-none",
         "focus:bg-accent focus:text-accent-foreground",
         "hover:bg-accent hover:text-accent-foreground",
         "data-disabled:pointer-events-none data-disabled:opacity-50",
@@ -27,7 +27,7 @@ const item = $derived({ value, label: "" });
     <Select.ItemText>{@render children?.()}</Select.ItemText>
     <Select.ItemIndicator
         class={cn(
-            "absolute right-2 flex items-center justify-center size-4",
+            "absolute right-2 flex size-4 items-center justify-center",
             "pointer-events-none",
         )}
     >

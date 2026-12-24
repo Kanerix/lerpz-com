@@ -94,7 +94,7 @@ $effect(() => {
             bind:this={homeLink}
             href={homeHref}
             aria-label={`${name} home`}
-            class="inline-flex min-h-11 min-w-[min(7rem,100%)] max-w-full flex-1 items-center rounded-lg text-foreground hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+            class="text-foreground focus-visible:outline-ring inline-flex min-h-11 max-w-full min-w-[min(7rem,100%)] flex-1 items-center rounded-lg hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4"
         >
             <BrandMark {name} {logoSrc} />
         </a>
@@ -128,11 +128,11 @@ $effect(() => {
         aria-label={navigationLabel}
         onclose={restoreFocus}
         onclick={closeOnLink}
-        class="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto overscroll-contain border-0 bg-background p-0 text-foreground backdrop:bg-background/80"
+        class="bg-background text-foreground backdrop:bg-background/80 fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto overscroll-contain border-0 p-0"
     >
         <div class="flex min-h-full min-w-0 flex-col">
             <div
-                class="flex min-h-20 items-center justify-between gap-3 border-b border-border px-5 py-3 sm:px-8"
+                class="border-border flex min-h-20 items-center justify-between gap-3 border-b px-5 py-3 sm:px-8"
             >
                 <span aria-hidden="true" class="min-w-0"
                     ><BrandMark {name} {logoSrc} /></span
@@ -164,7 +164,7 @@ $effect(() => {
                 {/if}
                 {#if mobileActions || headerActions}
                     <div
-                        class="flex flex-col gap-2 border-t border-border pt-6 [&_[data-slot=button]]:min-h-11"
+                        class="border-border flex flex-col gap-2 border-t pt-6 [&_[data-slot=button]]:min-h-11"
                     >
                         {#if mobileActions}
                             {@render mobileActions()}

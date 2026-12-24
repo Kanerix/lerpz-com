@@ -37,7 +37,7 @@ let {
             <main
                 id={contentId}
                 tabindex="-1"
-                class="relative min-h-0 w-full min-w-0 flex-1 overflow-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+                class="focus-visible:outline-ring relative min-h-0 w-full min-w-0 flex-1 overflow-auto focus-visible:outline-2 focus-visible:-outline-offset-2"
             >
                 {@render children()}
             </main>

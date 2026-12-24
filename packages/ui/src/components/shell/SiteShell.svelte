@@ -17,7 +17,7 @@ let {
 <div
     data-slot="site-shell"
     class={cn(
-        "relative flex min-h-svh min-w-0 flex-col bg-background text-foreground",
+        "bg-background text-foreground relative flex min-h-svh min-w-0 flex-col",
         className,
     )}
 >
@@ -27,7 +27,7 @@ let {
         id={mainId}
         tabindex="-1"
         data-slot="site-shell-main"
-        class="mx-auto w-full min-w-0 max-w-6xl flex-1 scroll-mt-24 px-5 sm:px-8"
+        class="mx-auto w-full max-w-6xl min-w-0 flex-1 scroll-mt-24 px-5 sm:px-8"
     >
         {@render children()}
     </main>

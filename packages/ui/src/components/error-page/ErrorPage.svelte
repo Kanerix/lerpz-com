@@ -46,10 +46,10 @@ const content = $derived(getErrorPageContent(status));
     )}
 >
     <div class="flex min-w-0 flex-col items-start gap-6">
-        <div class="flex min-w-0 max-w-xl flex-col gap-4">
+        <div class="flex max-w-xl min-w-0 flex-col gap-4">
             <p class="section-label">Error {status}</p>
             <h1 class="page-title">{title ?? content.title}</h1>
-            <p class="max-w-lg text-base leading-relaxed text-muted-foreground">
+            <p class="text-muted-foreground max-w-lg text-base leading-relaxed">
                 {description ?? content.description}
             </p>
         </div>
@@ -80,7 +80,7 @@ const content = $derived(getErrorPageContent(status));
         {#if supportHref}
             <a
                 href={supportHref}
-                class="inline-flex min-h-11 max-w-full items-center gap-2 rounded-sm text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                class="text-muted-foreground hover:text-foreground focus-visible:outline-ring inline-flex min-h-11 max-w-full items-center gap-2 rounded-sm text-sm underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4"
             >
                 {supportLabel}
             </a>
@@ -88,11 +88,11 @@ const content = $derived(getErrorPageContent(status));
     </div>
     <div
         aria-hidden="true"
-        class="relative isolate min-w-0 overflow-hidden rounded-2xl border border-border bg-card"
+        class="border-border bg-card relative isolate min-w-0 overflow-hidden rounded-2xl border"
     >
         <ErrorArtwork {status} />
         <span
-            class="absolute inset-x-0 bottom-4 px-6 text-center text-[clamp(4rem,12vw,8rem)] leading-none font-semibold tracking-tight text-foreground sm:bottom-6"
+            class="text-foreground absolute inset-x-0 bottom-4 px-6 text-center text-[clamp(4rem,12vw,8rem)] leading-none font-semibold tracking-tight sm:bottom-6"
             >{status}</span
         >
     </div>

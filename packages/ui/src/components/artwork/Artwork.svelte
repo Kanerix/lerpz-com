@@ -17,7 +17,7 @@ const id = $props.id();
 </script>
 
 <div
-    class={cn("relative isolate overflow-hidden aspect-[6/5]", className)}
+    class={cn("relative isolate aspect-[6/5] overflow-hidden", className)}
     data-animated={animated}
     aria-hidden="true"
     style:--art-surface={`var(--${surface})`}
