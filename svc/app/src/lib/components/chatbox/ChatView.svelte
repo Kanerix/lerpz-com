@@ -293,7 +293,7 @@ function bubbleIn(node: Element, { role }: { role: string }) {
         >
             <div
                 bind:this={contentRef}
-                class="mx-auto flex min-w-0 max-w-4xl flex-col gap-6 px-2 pt-6 sm:px-6"
+                class="mx-auto flex max-w-4xl min-w-0 flex-col gap-6 px-2 pt-6 sm:px-6"
                 style:padding-bottom={chatboxStore.chatboxHeight + "px"}
             >
                 {#each messages as message, index (message.id)}
@@ -339,12 +339,12 @@ function bubbleIn(node: Element, { role }: { role: string }) {
                                 class={cn(
                                     "min-w-0 text-base leading-relaxed wrap-break-word",
                                     message.role === "user"
-                                        ? "rounded-2xl rounded-tr-md border border-border/60 bg-secondary px-4 py-3 text-secondary-foreground sm:px-5"
-                                        : "flex-1 py-1 text-foreground",
+                                        ? "border-border/60 bg-secondary text-secondary-foreground rounded-2xl rounded-tr-md border px-4 py-3 sm:px-5"
+                                        : "text-foreground flex-1 py-1",
                                     isEditing &&
-                                        "opacity-60 outline-2 outline-dashed outline-offset-2 outline-primary/60",
+                                        "outline-primary/60 opacity-60 outline-2 outline-offset-2 outline-dashed",
                                     isFailed &&
-                                        "opacity-60 outline-2 outline-dashed outline-offset-2 outline-destructive/60",
+                                        "outline-destructive/60 opacity-60 outline-2 outline-offset-2 outline-dashed",
                                 )}
                             >
                                 <Typewriter
@@ -361,7 +361,7 @@ function bubbleIn(node: Element, { role }: { role: string }) {
                                     isStreaming &&
                                     index === messages.length - 1}
                                     <span
-                                        class="inline-block w-1.5 h-4 ml-1 bg-primary animate-pulse rounded-full align-text-bottom"
+                                        class="bg-primary ml-1 inline-block h-4 w-1.5 animate-pulse rounded-full align-text-bottom"
                                     ></span>
                                 {/if}
                             </div>
@@ -376,7 +376,7 @@ function bubbleIn(node: Element, { role }: { role: string }) {
                                 "flex items-center gap-0.5 transition-opacity",
                                 isFailed || isEditing
                                     ? "opacity-100"
-                                    : "opacity-60 sm:opacity-0 sm:group-hover:opacity-80 focus-within:opacity-100",
+                                    : "opacity-60 focus-within:opacity-100 sm:opacity-0 sm:group-hover:opacity-80",
                                 message.role === "user"
                                     ? "justify-end pr-11"
                                     : "justify-start pl-9",
@@ -387,7 +387,7 @@ function bubbleIn(node: Element, { role }: { role: string }) {
                                     variant="ghost"
                                     size="icon"
                                     onclick={() => onRetry?.()}
-                                    class="size-7 rounded-full text-destructive hover:text-destructive"
+                                    class="text-destructive hover:text-destructive size-7 rounded-full"
                                     title="Not sent. Try again"
                                     aria-label="Not sent. Try again"
                                 >
@@ -432,14 +432,14 @@ function bubbleIn(node: Element, { role }: { role: string }) {
                     messages[messages.length - 1]?.role === "user"}
                     <div
                         in:bubbleIn={{ role: "assistant" }}
-                        class="flex gap-3 justify-start"
+                        class="flex justify-start gap-3"
                     >
                         <ModelAvatar
                             provider={ai.chatProvider ?? selectedProvider}
                         />
                         <div
                             role="status"
-                            class="flex items-center gap-3 py-1 text-sm text-muted-foreground"
+                            class="text-muted-foreground flex items-center gap-3 py-1 text-sm"
                         >
                             <Icon
                                 icon="fa6-solid:spinner"
@@ -465,7 +465,7 @@ function bubbleIn(node: Element, { role }: { role: string }) {
                 <div class="flex flex-col gap-4 p-6">
                     <div class="flex items-start gap-3">
                         <span
-                            class="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-full bg-destructive/10 text-destructive"
+                            class="bg-destructive/10 text-destructive mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-full"
                         >
                             <Icon
                                 icon="fa6-solid:triangle-exclamation"

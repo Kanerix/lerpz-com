@@ -78,10 +78,10 @@ function dismissError() {
 </svelte:head>
 
 <main
-    class="login-layout min-h-svh min-w-0 bg-background wrap-anywhere p-4 sm:p-6"
+    class="login-layout bg-background min-h-svh min-w-0 p-4 wrap-anywhere sm:p-6"
 >
     <section
-        class="login-art relative hidden min-h-128 overflow-hidden rounded-[2rem] border border-border bg-card lg:flex"
+        class="login-art border-border bg-card relative hidden min-h-128 overflow-hidden rounded-[2rem] border lg:flex"
         aria-labelledby="workspace-intro"
     >
         <div class="absolute inset-0" aria-hidden="true">
@@ -92,27 +92,27 @@ function dismissError() {
         >
             <a
                 href="/ai/chats"
-                class="flex min-h-11 w-fit items-center rounded-lg focus-visible:outline-2 focus-visible:outline-ring"
+                class="focus-visible:outline-ring flex min-h-11 w-fit items-center rounded-lg focus-visible:outline-2"
                 aria-label="Lerpz AI home"
             >
                 <BrandMark name="Lerpz AI" />
             </a>
             <div class="login-story reveal flex max-w-lg flex-col gap-6">
                 <span
-                    class="text-xs font-medium tracking-[0.18em] text-muted-foreground uppercase"
+                    class="text-muted-foreground text-xs font-medium tracking-[0.18em] uppercase"
                     >Room for your next idea</span
                 >
                 <h2 id="workspace-intro" class="section-heading">
                     A clearer space.<br>A bigger possibility.
                 </h2>
                 <p
-                    class="max-w-sm text-base leading-relaxed text-muted-foreground"
+                    class="text-muted-foreground max-w-sm text-base leading-relaxed"
                 >
                     Think through a question, create something new, or put an
                     agent to work. It starts here.
                 </p>
                 <div
-                    class="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-border/70 pt-6 text-xs font-medium text-muted-foreground"
+                    class="border-border/70 text-muted-foreground flex flex-wrap items-center gap-x-6 gap-y-3 border-t pt-6 text-xs font-medium"
                 >
                     <span class="flex items-center gap-2"
                         ><Icon
@@ -138,15 +138,15 @@ function dismissError() {
     </section>
 
     <section
-        class="relative flex min-h-[calc(100svh-2rem)] min-w-0 max-w-full flex-col px-2 sm:min-h-[calc(100svh-3rem)] sm:px-6 lg:px-10"
+        class="relative flex min-h-[calc(100svh-2rem)] max-w-full min-w-0 flex-col px-2 sm:min-h-[calc(100svh-3rem)] sm:px-6 lg:px-10"
     >
         <div
-            class="flex min-w-0 max-w-full flex-wrap items-center justify-between gap-4 py-2"
+            class="flex max-w-full min-w-0 flex-wrap items-center justify-between gap-4 py-2"
         >
             <a
                 href="/ai/chats"
                 aria-label="Lerpz AI home"
-                class="flex min-h-11 min-w-0 max-w-full items-center rounded-md focus-visible:outline-2 focus-visible:outline-ring lg:invisible"
+                class="focus-visible:outline-ring flex min-h-11 max-w-full min-w-0 items-center rounded-md focus-visible:outline-2 lg:invisible"
             >
                 <BrandMark name="Lerpz AI" />
             </a>
@@ -154,15 +154,15 @@ function dismissError() {
         </div>
 
         <div
-            class="enter mx-auto flex min-w-0 w-full max-w-sm flex-1 flex-col justify-center gap-6 py-8"
+            class="enter mx-auto flex w-full max-w-sm min-w-0 flex-1 flex-col justify-center gap-6 py-8"
         >
             <div class="flex flex-col gap-3">
                 <span
-                    class="text-xs font-medium tracking-[0.16em] text-muted-foreground uppercase"
+                    class="text-muted-foreground text-xs font-medium tracking-[0.16em] uppercase"
                     >Your workspace awaits</span
                 >
-                <h1 class="page-title min-w-0 max-w-full">Sign in</h1>
-                <p class="text-sm leading-relaxed text-muted-foreground">
+                <h1 class="page-title max-w-full min-w-0">Sign in</h1>
+                <p class="text-muted-foreground text-sm leading-relaxed">
                     Sign in with your organisation account to pick up where your
                     ideas left off.
                 </p>
@@ -172,7 +172,7 @@ function dismissError() {
                 {#if error}
                     <div
                         role="alert"
-                        class="flex flex-col gap-3 rounded-lg border border-destructive/50 bg-destructive/10 px-4 py-3 text-sm text-destructive"
+                        class="border-destructive/50 bg-destructive/10 text-destructive flex flex-col gap-3 rounded-lg border px-4 py-3 text-sm"
                     >
                         <div class="flex items-start gap-2">
                             <Icon
@@ -181,12 +181,12 @@ function dismissError() {
                             />
                             <div class="min-w-0 flex-1">
                                 <p class="font-medium">Authentication failed</p>
-                                <p class="mt-1 break-all text-destructive/80">
+                                <p class="text-destructive/80 mt-1 break-all">
                                     {description ??
                                         "Something went wrong while signing you in."}
                                 </p>
                                 <p
-                                    class="mt-2 break-all font-mono text-xs text-destructive/60"
+                                    class="text-destructive/60 mt-2 font-mono text-xs break-all"
                                 >
                                     {error}
                                 </p>
@@ -196,7 +196,7 @@ function dismissError() {
                             variant="outline"
                             size="sm"
                             onclick={dismissError}
-                            class="w-full border-destructive/40 bg-transparent text-xs text-destructive hover:bg-destructive/10 hover:text-destructive"
+                            class="border-destructive/40 text-destructive hover:bg-destructive/10 hover:text-destructive w-full bg-transparent text-xs"
                         >
                             Dismiss
                         </Button>
@@ -204,7 +204,7 @@ function dismissError() {
                 {/if}
 
                 <div
-                    class="flex items-start gap-3 rounded-xl border border-border bg-card px-4 py-4 text-left text-sm text-muted-foreground transition-colors hover:border-ring/40"
+                    class="border-border bg-card text-muted-foreground hover:border-ring/40 flex items-start gap-3 rounded-xl border px-4 py-4 text-left text-sm transition-colors"
                 >
                     <input
                         id="legal-consent"
@@ -213,29 +213,29 @@ function dismissError() {
                         checked={legalAccepted}
                         onchange={(e) =>
                             toggleLegalConsent(e.currentTarget.checked)}
-                        class="mt-3 size-5 shrink-0 rounded border-input accent-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                        class="border-input accent-primary focus-visible:outline-ring mt-3 size-5 shrink-0 rounded focus-visible:outline-2 focus-visible:outline-offset-2"
                     >
                     <div class="flex min-w-0 flex-col gap-2 leading-relaxed">
                         <label
                             for="legal-consent"
-                            class="flex min-h-11 min-w-0 max-w-full cursor-pointer items-center font-medium"
+                            class="flex min-h-11 max-w-full min-w-0 cursor-pointer items-center font-medium"
                             >I agree to the legal policies.</label
                         >
                         <p id="legal-policies">
                             Read the
                             <a
                                 href="/legal/terms"
-                                class="inline-flex min-h-11 min-w-0 max-w-full items-center rounded-sm font-medium text-foreground underline underline-offset-4 hover:text-primary focus-visible:outline-2 focus-visible:outline-ring"
+                                class="text-foreground hover:text-primary focus-visible:outline-ring inline-flex min-h-11 max-w-full min-w-0 items-center rounded-sm font-medium underline underline-offset-4 focus-visible:outline-2"
                                 >Terms of Service</a
                             >,
                             <a
                                 href="/legal/privacy"
-                                class="inline-flex min-h-11 min-w-0 max-w-full items-center rounded-sm font-medium text-foreground underline underline-offset-4 hover:text-primary focus-visible:outline-2 focus-visible:outline-ring"
+                                class="text-foreground hover:text-primary focus-visible:outline-ring inline-flex min-h-11 max-w-full min-w-0 items-center rounded-sm font-medium underline underline-offset-4 focus-visible:outline-2"
                                 >Privacy Policy</a
                             >, and
                             <a
                                 href="/legal/cookies"
-                                class="inline-flex min-h-11 min-w-0 max-w-full items-center rounded-sm font-medium text-foreground underline underline-offset-4 hover:text-primary focus-visible:outline-2 focus-visible:outline-ring"
+                                class="text-foreground hover:text-primary focus-visible:outline-ring inline-flex min-h-11 max-w-full min-w-0 items-center rounded-sm font-medium underline underline-offset-4 focus-visible:outline-2"
                                 >Cookie Policy</a
                             >.
                         </p>
@@ -272,14 +272,14 @@ function dismissError() {
                     {signingIn ? "Signing in…" : "Sign in with Microsoft"}
                 </Button>
                 <p
-                    class="text-center text-xs leading-relaxed text-muted-foreground"
+                    class="text-muted-foreground text-center text-xs leading-relaxed"
                 >
                     Your organisation's policies also apply when you sign in.
                 </p>
             </div>
 
             <div
-                class="flex items-center justify-center gap-2 border-t border-border/70 pt-6 text-xs text-muted-foreground"
+                class="border-border/70 text-muted-foreground flex items-center justify-center gap-2 border-t pt-6 text-xs"
             >
                 <Icon icon="fa6-solid:shield-halved" class="size-3.5" />
                 Secured by Microsoft Entra ID

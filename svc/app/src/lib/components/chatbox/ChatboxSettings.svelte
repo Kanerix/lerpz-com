@@ -27,7 +27,7 @@ async function handleEnhance() {
 
 <div class="flex items-center gap-1">
     <EnhanceButton
-        class="size-9 rounded-lg text-muted-foreground pointer-coarse:size-11"
+        class="text-muted-foreground size-9 rounded-lg pointer-coarse:size-11"
         loading={isEnhancePending}
         disabled={isPending || !chatboxStore.prompt.trim() || !enhance}
         onclick={handleEnhance}

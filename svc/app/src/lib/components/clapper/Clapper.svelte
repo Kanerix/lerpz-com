@@ -201,7 +201,7 @@ function handleInput(e: Event) {
             <Button
                 variant="ghost"
                 onclick={() => selectStarter(starter.prompt)}
-                class="min-h-9 w-full justify-start gap-3 px-2 py-2 text-left text-sm font-normal text-muted-foreground"
+                class="text-muted-foreground min-h-9 w-full justify-start gap-3 px-2 py-2 text-left text-sm font-normal"
             >
                 <Icon icon={starter.icon} class="size-3.5" aria-hidden="true" />
                 {starter.label}
@@ -222,7 +222,7 @@ function handleInput(e: Event) {
             rows="1"
             class={cn(
                 "min-w-0 flex-1 resize-none rounded-none bg-transparent p-0 text-base",
-                "leading-relaxed placeholder:text-muted-foreground focus-visible:outline-hidden",
+                "placeholder:text-muted-foreground leading-relaxed focus-visible:outline-hidden",
                 "disabled:cursor-wait disabled:opacity-60",
             )}
         ></textarea>

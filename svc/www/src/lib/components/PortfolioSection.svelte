@@ -5,10 +5,10 @@ import { site } from "$lib/config.js";
 </script>
 
 <section
-    class="page-section reveal grid min-w-0 grid-cols-1 gap-8 border-t border-border lg:grid-cols-2 lg:items-center lg:gap-12"
+    class="page-section reveal border-border grid min-w-0 grid-cols-1 gap-8 border-t lg:grid-cols-2 lg:items-center lg:gap-12"
 >
     <figure
-        class="relative isolate flex min-h-80 min-w-0 flex-col wrap-anywhere justify-between overflow-hidden rounded-2xl border border-border bg-card p-6 sm:min-h-96 sm:p-8"
+        class="border-border bg-card relative isolate flex min-h-80 min-w-0 flex-col justify-between overflow-hidden rounded-2xl border p-6 wrap-anywhere sm:min-h-96 sm:p-8"
     >
         <CompanyArtwork
             scene="workshop"
@@ -17,7 +17,7 @@ import { site } from "$lib/config.js";
         <span class="section-label relative">Independent by design</span>
         <figcaption class="relative flex flex-col gap-2">
             <span class="section-heading">One builder.</span>
-            <span class="recursive-mono text-xs text-muted-foreground"
+            <span class="recursive-mono text-muted-foreground text-xs"
                 >From the first pixel to the infrastructure.</span
             >
         </figcaption>
@@ -28,11 +28,11 @@ import { site } from "$lib/config.js";
             <h2 class="section-heading">
                 Small by choice. Hands-on by nature.
             </h2>
-            <p class="text-lg leading-relaxed text-muted-foreground">
+            <p class="text-muted-foreground text-lg leading-relaxed">
                 I build and run Lerpz, from the interface to the infrastructure.
                 When you get in touch, you're talking to the person who made it.
             </p>
-            <p class="leading-relaxed text-muted-foreground">
+            <p class="text-muted-foreground leading-relaxed">
                 My CV has the jobs, education and places I've worked. The code
                 shows what I'm building.
             </p>

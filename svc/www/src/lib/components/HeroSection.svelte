@@ -10,12 +10,12 @@ import { site } from "$lib/config.js";
 >
     <div class="enter relative z-10 flex min-w-0 flex-col gap-8">
         <p class="section-label flex items-center gap-3">
-            <span class="h-px w-8 bg-foreground/40"></span> Lerpz / Independent
+            <span class="bg-foreground/40 h-px w-8"></span> Lerpz / Independent
             software
         </p>
         <h1 class="display-title">Less switching. More making.</h1>
         <p
-            class="max-w-md text-lg leading-relaxed text-muted-foreground sm:text-xl"
+            class="text-muted-foreground max-w-md text-lg leading-relaxed sm:text-xl"
         >
             Think it through. Give it a shape. Pick up where you left off. Lerpz
             AI brings chat, images, video and agents together in one workspace.
@@ -23,7 +23,7 @@ import { site } from "$lib/config.js";
         <div class="flex flex-wrap items-center gap-3">
             <Button
                 size="lg"
-                class="h-auto min-h-11 max-w-full whitespace-normal py-2.5"
+                class="h-auto min-h-11 max-w-full py-2.5 whitespace-normal"
                 href={site.appUrl}
             >
                 Open the app
@@ -32,7 +32,7 @@ import { site } from "$lib/config.js";
             <Button
                 variant="ghost"
                 size="lg"
-                class="h-auto min-h-11 max-w-full whitespace-normal py-2.5"
+                class="h-auto min-h-11 max-w-full py-2.5 whitespace-normal"
                 href={resolve("/#platform")}
             >
                 Take a closer look
@@ -40,7 +40,7 @@ import { site } from "$lib/config.js";
             </Button>
         </div>
         <div
-            class="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-border pt-5 text-xs text-muted-foreground"
+            class="border-border text-muted-foreground flex flex-wrap items-center gap-x-5 gap-y-2 border-t pt-5 text-xs"
         >
             <span>One login</span><span>Shared models</span
             ><span>Open source</span>
@@ -48,7 +48,7 @@ import { site } from "$lib/config.js";
     </div>
 
     <figure
-        class="enter hero-art relative isolate flex min-h-80 min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card p-6 sm:min-h-96 sm:p-8"
+        class="enter hero-art border-border bg-card relative isolate flex min-h-80 min-w-0 flex-col justify-between overflow-hidden rounded-2xl border p-6 sm:min-h-96 sm:p-8"
     >
         <CompanyArtwork
             scene="software-workbench"
@@ -58,7 +58,7 @@ import { site } from "$lib/config.js";
             class="relative flex min-w-0 flex-wrap items-center justify-between gap-4"
         >
             <span class="section-label">Software workbench</span>
-            <span class="recursive-mono text-xs text-muted-foreground"
+            <span class="recursive-mono text-muted-foreground text-xs"
                 >FIG. 01</span
             >
         </div>
@@ -69,7 +69,7 @@ import { site } from "$lib/config.js";
                 class="w-full max-w-56 text-2xl leading-tight font-medium tracking-tight sm:text-3xl"
                 >Room for the next idea.</span
             >
-            <span class="recursive-mono text-xs text-muted-foreground"
+            <span class="recursive-mono text-muted-foreground text-xs"
                 >Lerpz / Software</span
             >
         </figcaption>
@@ -77,7 +77,7 @@ import { site } from "$lib/config.js";
 </section>
 
 <div
-    class="reveal flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-border py-6"
+    class="reveal border-border flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t py-6"
 >
     <p class="section-label">From the first thought to the next step</p>
     <div

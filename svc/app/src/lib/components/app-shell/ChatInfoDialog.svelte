@@ -82,7 +82,7 @@ function handleOpenChange(details: { open: boolean }) {
                 <!-- Header -->
                 <div class="flex items-start gap-3 p-6 pb-4">
                     <span
-                        class="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary"
+                        class="bg-primary/10 text-primary mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-full"
                     >
                         <Icon icon="fa6-solid:circle-info" class="size-4.5" />
                     </span>
@@ -96,7 +96,7 @@ function handleOpenChange(details: { open: boolean }) {
                     </div>
                     <DialogClose
                         aria-label="Close"
-                        class="-mr-2 -mt-2 flex size-8 pointer-coarse:size-11 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                        class="text-muted-foreground hover:bg-muted hover:text-foreground -mt-2 -mr-2 flex size-8 items-center justify-center rounded-full transition-colors pointer-coarse:size-11"
                     >
                         <Icon icon="fa6-solid:xmark" class="size-4" />
                     </DialogClose>
@@ -136,14 +136,14 @@ function handleOpenChange(details: { open: boolean }) {
                 </dl>
 
                 <!-- Conversation ID -->
-                <div class="px-6 pb-2 pt-2">
+                <div class="px-6 pt-2 pb-2">
                     <p
-                        class="mb-1.5 px-0.5 text-xs font-medium text-muted-foreground"
+                        class="text-muted-foreground mb-1.5 px-0.5 text-xs font-medium"
                     >
                         Conversation ID
                     </p>
                     <div
-                        class="flex items-center gap-2 rounded-lg border bg-muted/40 px-3 py-2"
+                        class="bg-muted/40 flex items-center gap-2 rounded-lg border px-3 py-2"
                     >
                         <p
                             class="min-w-0 flex-1 truncate font-mono text-sm"
@@ -156,7 +156,7 @@ function handleOpenChange(details: { open: boolean }) {
                             size="xs"
                             onclick={copyId}
                             aria-label={copied ? "Copied ID" : "Copy ID"}
-                            class="shrink-0 text-muted-foreground hover:bg-background hover:text-foreground"
+                            class="text-muted-foreground hover:bg-background hover:text-foreground shrink-0"
                         >
                             <Icon
                                 icon={copied

@@ -155,9 +155,9 @@ async function copyColour(token: string, value: string) {
         <p class="section-label flex items-start gap-3">
             <span class="text-foreground">{number}</span><span>{label}</span>
         </p>
-        <div class="flex min-w-0 max-w-2xl flex-col gap-3">
+        <div class="flex max-w-2xl min-w-0 flex-col gap-3">
             <h2 id={headingId} class="section-heading">{title}</h2>
-            <p class="max-w-xl leading-relaxed text-muted-foreground">
+            <p class="text-muted-foreground max-w-xl leading-relaxed">
                 {description}
             </p>
         </div>
@@ -169,12 +169,12 @@ async function copyColour(token: string, value: string) {
     <article
         class={cn(
             "flex h-full min-w-0 flex-col gap-3",
-            featured && "rounded-2xl border border-border bg-card p-4",
+            featured && "border-border bg-card rounded-2xl border p-4",
         )}
     >
         <div
             class={cn(
-                "relative h-28 overflow-hidden rounded-xl border border-border",
+                "border-border relative h-28 overflow-hidden rounded-xl border",
                 featured &&
                     "flex min-h-64 flex-1 flex-col justify-between border-0 p-6 sm:min-h-80",
             )}
@@ -183,16 +183,16 @@ async function copyColour(token: string, value: string) {
         >
             {#if featured}
                 <span
-                    class="recursive-mono relative z-10 text-xs uppercase tracking-widest text-primary-foreground"
+                    class="recursive-mono text-primary-foreground relative z-10 text-xs tracking-widest uppercase"
                     >The signature / Electric blue</span
                 >
                 <span class="palette-orbit" aria-hidden="true"></span>
                 <span
-                    class="relative z-10 text-8xl font-semibold leading-none tracking-tight text-primary-foreground"
+                    class="text-primary-foreground relative z-10 text-8xl leading-none font-semibold tracking-tight"
                     >Aa.</span
                 >
                 <p
-                    class="relative z-10 max-w-48 text-sm text-primary-foreground"
+                    class="text-primary-foreground relative z-10 max-w-48 text-sm"
                 >
                     A little blue goes a long way.
                 </p>
@@ -201,8 +201,8 @@ async function copyColour(token: string, value: string) {
         <div class="flex min-w-0 flex-wrap items-center justify-between gap-2">
             <h3
                 class={featured
-                    ? "min-w-0 max-w-full text-xl"
-                    : "min-w-0 max-w-full text-base font-semibold"}
+                    ? "max-w-full min-w-0 text-xl"
+                    : "max-w-full min-w-0 text-base font-semibold"}
             >
                 {colour.label}
             </h3>
@@ -220,11 +220,11 @@ async function copyColour(token: string, value: string) {
                 />
             </Button>
         </div>
-        <code class="select-all break-all text-xs">{value}</code>
-        <p class="text-xs text-muted-foreground">
+        <code class="text-xs break-all select-all">{value}</code>
+        <p class="text-muted-foreground text-xs">
             <code>--{colour.token}</code>
         </p>
-        <p class="text-sm leading-relaxed text-muted-foreground">
+        <p class="text-muted-foreground text-sm leading-relaxed">
             {colour.purpose}
         </p>
     </article>
@@ -235,23 +235,23 @@ async function copyColour(token: string, value: string) {
     aria-labelledby="welcome"
 >
     <div
-        class="enter relative z-10 flex min-w-0 max-w-full flex-col items-start gap-6"
+        class="enter relative z-10 flex max-w-full min-w-0 flex-col items-start gap-6"
     >
         <p class="section-label flex items-center gap-3">
             <span
-                class="size-2 rounded-full bg-primary"
+                class="bg-primary size-2 rounded-full"
                 aria-hidden="true"
             ></span
             >Lerpz / The brand centre
         </p>
-        <h1 id="welcome" class="display-title min-w-0 max-w-full">
+        <h1 id="welcome" class="display-title max-w-full min-w-0">
             A world of<br>possibility<span class="text-primary">.</span>
         </h1>
-        <p class="max-w-md text-lg leading-relaxed text-muted-foreground">
+        <p class="text-muted-foreground max-w-md text-lg leading-relaxed">
             One identity. Plenty of room to make it your own. Meet the colours,
             forms and words behind Lerpz.
         </p>
-        <div class="flex min-w-0 max-w-full flex-wrap gap-3">
+        <div class="flex max-w-full min-w-0 flex-wrap gap-3">
             <Button href={resolve("/#resources")} size="lg"
                 >Get the assets <Icon icon="fa6-solid:arrow-down" /></Button
             >
@@ -261,7 +261,7 @@ async function copyColour(token: string, value: string) {
             >
         </div>
         <div
-            class="flex min-w-0 max-w-full items-center gap-4 border-t border-border pt-6"
+            class="border-border flex max-w-full min-w-0 items-center gap-4 border-t pt-6"
         >
             <img
                 src={asset("/lerpz.svg")}
@@ -270,7 +270,7 @@ async function copyColour(token: string, value: string) {
                 width="40"
                 height="40"
             >
-            <p class="min-w-0 text-xs leading-relaxed text-muted-foreground">
+            <p class="text-muted-foreground min-w-0 text-xs leading-relaxed">
                 The original mark.<br><span class="text-foreground"
                     >The starting point for everything.</span
                 >
@@ -279,20 +279,20 @@ async function copyColour(token: string, value: string) {
     </div>
     <div class="hero-art enter relative min-w-0">
         <figure
-            class="overflow-hidden rounded-[2rem] border border-border bg-card"
+            class="border-border bg-card overflow-hidden rounded-[2rem] border"
         >
             <BrandArtwork scene="identity" class="aspect-square w-full" />
             <figcaption
-                class="flex flex-wrap items-center justify-between gap-4 border-t border-border px-6 py-4"
+                class="border-border flex flex-wrap items-center justify-between gap-4 border-t px-6 py-4"
             >
                 <span class="section-label">01 / Identity study</span>
-                <span class="recursive-mono text-xs text-muted-foreground"
+                <span class="recursive-mono text-muted-foreground text-xs"
                     >Type. Colour. Layout.</span
                 >
             </figcaption>
         </figure>
         <span
-            class="art-note absolute -left-4 top-8 rounded-full border border-border bg-background/90 px-4 py-2 text-xs backdrop-blur-md sm:-left-6"
+            class="art-note border-border bg-background/90 absolute top-8 -left-4 rounded-full border px-4 py-2 text-xs backdrop-blur-md sm:-left-6"
             aria-hidden="true"
             >Design in practice.</span
         >
@@ -300,11 +300,11 @@ async function copyColour(token: string, value: string) {
 </section>
 
 <div
-    class="reveal grid min-w-0 grid-cols-1 gap-5 border-y border-border py-6 sm:grid-cols-3 sm:gap-8"
+    class="reveal border-border grid min-w-0 grid-cols-1 gap-5 border-y py-6 sm:grid-cols-3 sm:gap-8"
 >
     <a
         href={resolve("/#logo")}
-        class="index-link flex min-h-11 min-w-0 items-center justify-between gap-4 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+        class="index-link focus-visible:outline-ring flex min-h-11 min-w-0 items-center justify-between gap-4 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4"
     >
         <span class="flex min-w-0 flex-col gap-1"
             ><span class="section-label">01 / The foundations</span
@@ -313,12 +313,12 @@ async function copyColour(token: string, value: string) {
             ></span
         ><Icon
             icon="fa6-solid:arrow-down"
-            class="size-3 text-muted-foreground"
+            class="text-muted-foreground size-3"
         />
     </a>
     <a
         href={resolve("/#typography")}
-        class="index-link flex min-h-11 min-w-0 items-center justify-between gap-4 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+        class="index-link focus-visible:outline-ring flex min-h-11 min-w-0 items-center justify-between gap-4 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4"
     >
         <span class="flex min-w-0 flex-col gap-1"
             ><span class="section-label">03 / The expression</span
@@ -327,12 +327,12 @@ async function copyColour(token: string, value: string) {
             ></span
         ><Icon
             icon="fa6-solid:arrow-down"
-            class="size-3 text-muted-foreground"
+            class="text-muted-foreground size-3"
         />
     </a>
     <a
         href={resolve("/#resources")}
-        class="index-link flex min-h-11 min-w-0 items-center justify-between gap-4 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+        class="index-link focus-visible:outline-ring flex min-h-11 min-w-0 items-center justify-between gap-4 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4"
     >
         <span class="flex min-w-0 flex-col gap-1"
             ><span class="section-label">07 / Your next step</span
@@ -341,14 +341,14 @@ async function copyColour(token: string, value: string) {
             ></span
         ><Icon
             icon="fa6-solid:arrow-down"
-            class="size-3 text-muted-foreground"
+            class="text-muted-foreground size-3"
         />
     </a>
 </div>
 
 <section
     id="logo"
-    class="brand-section page-section flex scroll-mt-40 flex-col gap-8 border-b border-border"
+    class="brand-section page-section border-border flex scroll-mt-40 flex-col gap-8 border-b"
     aria-labelledby="logo-title"
 >
     {@render sectionIntro(
@@ -364,27 +364,27 @@ async function copyColour(token: string, value: string) {
         <LogoSpecimen />
         <div class="flex flex-col items-start gap-6">
             <h3>Room to be recognised.</h3>
-            <p class="leading-relaxed text-muted-foreground">
+            <p class="text-muted-foreground leading-relaxed">
                 Try the symbol on different surfaces. The clear-space guides
                 show how a little breathing room keeps the mark distinct.
             </p>
             <ul class="flex w-full flex-col text-sm">
-                <li class="flex gap-3 border-t border-border py-4">
+                <li class="border-border flex gap-3 border-t py-4">
                     <Icon
                         icon="fa6-solid:check"
-                        class="mt-1 size-3 shrink-0 text-chart-2"
+                        class="text-chart-2 mt-1 size-3 shrink-0"
                     />Use the supplied file and original colours.
                 </li>
-                <li class="flex gap-3 border-t border-border py-4">
+                <li class="border-border flex gap-3 border-t py-4">
                     <Icon
                         icon="fa6-solid:check"
-                        class="mt-1 size-3 shrink-0 text-chart-2"
+                        class="text-chart-2 mt-1 size-3 shrink-0"
                     />Keep the proportions and leave space around it.
                 </li>
-                <li class="flex gap-3 border-y border-border py-4">
+                <li class="border-border flex gap-3 border-y py-4">
                     <Icon
                         icon="fa6-solid:xmark"
-                        class="mt-1 size-3 shrink-0 text-muted-foreground"
+                        class="text-muted-foreground mt-1 size-3 shrink-0"
                     />No stretching, recolouring, shadows or overlays.
                 </li>
             </ul>
@@ -401,7 +401,7 @@ async function copyColour(token: string, value: string) {
 
 <section
     id="colours"
-    class="brand-section page-section flex scroll-mt-40 flex-col gap-8 border-b border-border"
+    class="brand-section page-section border-border flex scroll-mt-40 flex-col gap-8 border-b"
     aria-labelledby="colours-title"
 >
     {@render sectionIntro(
@@ -412,7 +412,7 @@ async function copyColour(token: string, value: string) {
         "colours-title",
     )}
     <div
-        class="reveal flex flex-wrap items-center justify-between gap-4 rounded-xl border border-border bg-card px-5 py-4"
+        class="reveal border-border bg-card flex flex-wrap items-center justify-between gap-4 rounded-xl border px-5 py-4"
     >
         <p class="text-sm">
             You’re viewing the
@@ -421,7 +421,7 @@ async function copyColour(token: string, value: string) {
             >
             palette.
         </p>
-        <p class="text-xs text-muted-foreground">
+        <p class="text-muted-foreground text-xs">
             Switch the theme in the header. Copy any value below.
         </p>
     </div>
@@ -446,10 +446,10 @@ async function copyColour(token: string, value: string) {
         </div>
     </div>
     <div
-        class="grid min-w-0 grid-cols-1 gap-4 border-t border-border pt-6 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-12"
+        class="border-border grid min-w-0 grid-cols-1 gap-4 border-t pt-6 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-12"
     >
         <p class="section-label">Use the role, not the colour</p>
-        <p class="text-sm leading-relaxed text-muted-foreground">
+        <p class="text-muted-foreground text-sm leading-relaxed">
             Use <code>bg-background</code>, <code>text-foreground</code> and the
             other semantic tokens. The values adapt to the theme; your intent
             stays the same. Decorative gradients belong in artwork, not behind
@@ -459,7 +459,7 @@ async function copyColour(token: string, value: string) {
     <p
         role="status"
         aria-atomic="true"
-        class="min-h-6 text-sm text-muted-foreground"
+        class="text-muted-foreground min-h-6 text-sm"
     >
         {copyStatus}
     </p>
@@ -467,7 +467,7 @@ async function copyColour(token: string, value: string) {
 
 <section
     id="typography"
-    class="brand-section page-section flex scroll-mt-40 flex-col gap-8 border-b border-border"
+    class="brand-section page-section border-border flex scroll-mt-40 flex-col gap-8 border-b"
     aria-labelledby="type-title"
 >
     {@render sectionIntro(
@@ -479,31 +479,31 @@ async function copyColour(token: string, value: string) {
     )}
     <div class="reveal"><RecursiveSpecimen /></div>
     <div class="reveal grid min-w-0 grid-cols-1 gap-8 md:grid-cols-3">
-        <div class="flex flex-col gap-4 border-t border-border pt-6">
+        <div class="border-border flex flex-col gap-4 border-t pt-6">
             <p class="section-label">Sans / The everyday voice</p>
             <p class="recursive-sans text-3xl tracking-tight">
                 Clarity comes first.
             </p>
-            <p class="text-sm text-muted-foreground">
+            <p class="text-muted-foreground text-sm">
                 Headings, body copy and controls. Linear forms keep the
                 interface easy to read.
             </p>
         </div>
-        <div class="flex flex-col gap-4 border-t border-border pt-6">
+        <div class="border-border flex flex-col gap-4 border-t pt-6">
             <p class="section-label">Mono / The precise voice</p>
-            <p class="recursive-mono break-words text-3xl tracking-tight">
+            <p class="recursive-mono text-3xl tracking-tight break-words">
                 Made to measure.
             </p>
-            <p class="text-sm text-muted-foreground">
+            <p class="text-muted-foreground text-sm">
                 Code, values and small labels. A steady rhythm for the details.
             </p>
         </div>
-        <div class="flex flex-col gap-4 border-t border-border pt-6">
+        <div class="border-border flex flex-col gap-4 border-t pt-6">
             <p class="section-label">Casual / The human voice</p>
             <p class="recursive-casual text-3xl tracking-tight">
                 A little character.
             </p>
-            <p class="text-sm text-muted-foreground">
+            <p class="text-muted-foreground text-sm">
                 Expressive specimens and occasional accents. Use true
                 <em>italic</em>, not simulated slant.
             </p>
@@ -511,14 +511,14 @@ async function copyColour(token: string, value: string) {
     </div>
     <Disclosure label="Working with Recursive">
         <div class="grid min-w-0 grid-cols-1 gap-6 sm:grid-cols-2">
-            <p class="text-sm leading-relaxed text-muted-foreground">
+            <p class="text-muted-foreground text-sm leading-relaxed">
                 Use one typeface across the experience. Keep headings short, use
                 tight tracking at display sizes, and limit long paragraphs to a
                 comfortable reading width. Mono forms are automatic on
                 <code>code</code> and <code>pre</code>.
             </p>
             <div class="flex flex-col items-start gap-4">
-                <p class="text-sm leading-relaxed text-muted-foreground">
+                <p class="text-muted-foreground text-sm leading-relaxed">
                     The shared utilities set the variable axes:
                     <code>recursive-sans</code>, <code>recursive-mono</code>,
                     <code>recursive-casual</code> and
@@ -541,7 +541,7 @@ async function copyColour(token: string, value: string) {
 
 <section
     id="spacing"
-    class="brand-section page-section flex scroll-mt-40 flex-col gap-8 border-b border-border"
+    class="brand-section page-section border-border flex scroll-mt-40 flex-col gap-8 border-b"
     aria-labelledby="spacing-title"
 >
     {@render sectionIntro(
@@ -555,23 +555,23 @@ async function copyColour(token: string, value: string) {
         class="reveal grid min-w-0 grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-10"
     >
         <div
-            class="specimen-grid flex min-w-0 flex-col justify-center gap-6 rounded-2xl border border-border p-4 sm:p-8"
+            class="specimen-grid border-border flex min-w-0 flex-col justify-center gap-6 rounded-2xl border p-4 sm:p-8"
         >
             <div
-                class="flex flex-col gap-3 rounded-xl border border-border bg-card p-4 sm:p-6"
+                class="border-border bg-card flex flex-col gap-3 rounded-xl border p-4 sm:p-6"
             >
                 <p class="section-label">A little space goes a long way</p>
                 <h3 class="text-3xl tracking-tight sm:text-4xl">
                     Less noise.<br>More meaning.
                 </h3>
                 <p
-                    class="max-w-sm text-sm leading-relaxed text-muted-foreground"
+                    class="text-muted-foreground max-w-sm text-sm leading-relaxed"
                 >
                     A short heading. One clear thought. Enough room for both to
                     breathe.
                 </p>
             </div>
-            <p class="text-xs leading-relaxed text-muted-foreground">
+            <p class="text-muted-foreground text-xs leading-relaxed">
                 This specimen uses <code>gap-3</code> within the group and
                 generous padding around it. Spacing separates ideas; line height
                 separates lines.
@@ -582,11 +582,11 @@ async function copyColour(token: string, value: string) {
             <dl class="flex flex-col">
                 {#each spacing as item}
                     <div
-                        class="grid min-w-0 grid-cols-1 gap-x-4 sm:grid-cols-[minmax(0,1fr)_auto] gap-y-2 border-t border-border py-4"
+                        class="border-border grid min-w-0 grid-cols-1 gap-x-4 gap-y-2 border-t py-4 sm:grid-cols-[minmax(0,1fr)_auto]"
                     >
                         <dt class="text-sm">{item.label}</dt>
                         <dd
-                            class="recursive-mono text-xs text-muted-foreground"
+                            class="recursive-mono text-muted-foreground text-xs"
                         >
                             {item.rem}
                         </dd>
@@ -594,17 +594,17 @@ async function copyColour(token: string, value: string) {
                             class="flex flex-wrap items-center gap-3 sm:col-span-2"
                         >
                             <span
-                                class="h-2 shrink-0 rounded-full bg-primary/60"
+                                class="bg-primary/60 h-2 shrink-0 rounded-full"
                                 style:width={item.width}
                                 aria-hidden="true"
-                            ></span><code class="text-xs text-muted-foreground"
+                            ></span><code class="text-muted-foreground text-xs"
                                 >{item.utility}</code
                             >
                         </dd>
                     </div>
                 {/each}
             </dl>
-            <p class="text-xs leading-relaxed text-muted-foreground">
+            <p class="text-muted-foreground text-xs leading-relaxed">
                 Use rem-based spacing so the layout follows the reader’s text
                 size. Keep prose to <code>max-w-xl</code> or
                 <code>max-w-2xl</code>.
@@ -614,7 +614,7 @@ async function copyColour(token: string, value: string) {
     <Disclosure label="Type scale and line height reference">
         <div class="grid min-w-0 grid-cols-1 gap-8 md:grid-cols-2">
             <div class="flex flex-col gap-4">
-                <p class="text-sm text-muted-foreground">
+                <p class="text-muted-foreground text-sm">
                     Plain headings inherit these base line heights. Responsive
                     display headings use a tighter rhythm.
                 </p>
@@ -623,7 +623,7 @@ async function copyColour(token: string, value: string) {
                         Base typography line heights
                     </caption>
                     <thead>
-                        <tr class="border-b border-border">
+                        <tr class="border-border border-b">
                             <th scope="col" class="py-3 font-medium">
                                 Element
                             </th>
@@ -642,7 +642,7 @@ async function copyColour(token: string, value: string) {
                             ["Body", "1.65"],
                             ["leading-relaxed", "1.625"],
                         ] as row}
-                            <tr class="border-b border-border">
+                            <tr class="border-border border-b">
                                 <th scope="row" class="py-3 font-normal">
                                     {row[0]}
                                 </th>
@@ -656,12 +656,12 @@ async function copyColour(token: string, value: string) {
             </div>
             <div class="flex flex-col gap-4">
                 <h3>Two different kinds of space.</h3>
-                <p class="text-sm leading-relaxed text-muted-foreground">
+                <p class="text-muted-foreground text-sm leading-relaxed">
                     Line height controls the space inside a text block. A gap
                     controls the space between blocks. At a 16px text size, a
                     body line height of 1.65 gives a 26.4px line box.
                 </p>
-                <p class="text-sm leading-relaxed text-muted-foreground">
+                <p class="text-muted-foreground text-sm leading-relaxed">
                     Keep headlines tighter than body copy. Use the shared
                     <code>display-title</code> and
                     <code>section-heading</code> classes for editorial sizes,
@@ -674,7 +674,7 @@ async function copyColour(token: string, value: string) {
 
 <section
     id="writing"
-    class="brand-section page-section flex scroll-mt-40 flex-col gap-8 border-b border-border"
+    class="brand-section page-section border-border flex scroll-mt-40 flex-col gap-8 border-b"
     aria-labelledby="writing-title"
 >
     {@render sectionIntro(
@@ -687,11 +687,11 @@ async function copyColour(token: string, value: string) {
     <div class="reveal flex flex-col">
         {#each writingExamples as example}
             <article
-                class="grid min-w-0 grid-cols-1 gap-5 border-t border-border py-7 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-12"
+                class="border-border grid min-w-0 grid-cols-1 gap-5 border-t py-7 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-12"
             >
                 <div class="flex flex-col gap-2">
                     <h3 class="text-sm font-semibold">{example.context}</h3>
-                    <p class="text-sm text-muted-foreground">
+                    <p class="text-muted-foreground text-sm">
                         {example.reason}
                     </p>
                 </div>
@@ -699,16 +699,16 @@ async function copyColour(token: string, value: string) {
                     <div class="flex flex-col gap-2">
                         <p class="section-label">Instead of</p>
                         <p
-                            class="text-sm leading-relaxed text-muted-foreground"
+                            class="text-muted-foreground text-sm leading-relaxed"
                         >
                             {example.avoid}
                         </p>
                     </div>
                     <div
-                        class="flex flex-col gap-2 border-l-2 border-chart-2 pl-5"
+                        class="border-chart-2 flex flex-col gap-2 border-l-2 pl-5"
                     >
                         <p class="section-label">Say</p>
-                        <p class="text-base font-medium leading-relaxed">
+                        <p class="text-base leading-relaxed font-medium">
                             {example.use}
                         </p>
                     </div>
@@ -716,7 +716,7 @@ async function copyColour(token: string, value: string) {
             </article>
         {/each}
     </div>
-    <p class="text-sm leading-relaxed text-muted-foreground">
+    <p class="text-muted-foreground text-sm leading-relaxed">
         Write short sentences. Use British spelling. Choose a full stop or a
         comma over a dash. No jargon when an ordinary word will do.
     </p>
@@ -724,7 +724,7 @@ async function copyColour(token: string, value: string) {
 
 <section
     id="artwork"
-    class="brand-section page-section flex scroll-mt-40 flex-col gap-8 border-b border-border"
+    class="brand-section page-section border-border flex scroll-mt-40 flex-col gap-8 border-b"
     aria-labelledby="artwork-title"
 >
     {@render sectionIntro(
@@ -737,9 +737,9 @@ async function copyColour(token: string, value: string) {
     <div class="grid min-w-0 grid-cols-1 gap-6 md:grid-cols-3">
         {#each artworks as artwork, index}
             <article
-                class="surface-interactive reveal flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card"
+                class="surface-interactive reveal border-border bg-card flex min-w-0 flex-col overflow-hidden rounded-2xl border"
             >
-                <div class="overflow-hidden border-b border-border">
+                <div class="border-border overflow-hidden border-b">
                     <Artwork
                         variant={artwork.variant}
                         class="aspect-[4/3] w-full"
@@ -749,7 +749,7 @@ async function copyColour(token: string, value: string) {
                     <p class="section-label">Study 0{index + 1} / SVG</p>
                     <h3 class="max-w-full wrap-anywhere">{artwork.title}</h3>
                     <p
-                        class="flex-1 text-sm leading-relaxed text-muted-foreground"
+                        class="text-muted-foreground flex-1 text-sm leading-relaxed"
                     >
                         {artwork.description}
                     </p>
@@ -770,7 +770,7 @@ async function copyColour(token: string, value: string) {
         class="grid min-w-0 grid-cols-1 gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-12"
     >
         <p class="section-label">Expression, with restraint</p>
-        <p class="text-sm leading-relaxed text-muted-foreground">
+        <p class="text-muted-foreground text-sm leading-relaxed">
             Use artwork for covers, hero moments and supporting compositions.
             Keep text on a quiet surface. Never turn decorative forms into a
             replacement logo. Motion should help the composition, and stop when
@@ -794,11 +794,11 @@ async function copyColour(token: string, value: string) {
     <div class="reveal grid min-w-0 grid-cols-1 gap-x-10 sm:grid-cols-2">
         {#each resources as resource}
             <article
-                class="flex flex-col items-start gap-5 border-t border-border py-7"
+                class="border-border flex flex-col items-start gap-5 border-t py-7"
             >
-                <div class="flex min-w-0 w-full flex-wrap items-center gap-5">
+                <div class="flex w-full min-w-0 flex-wrap items-center gap-5">
                     <div
-                        class="flex size-16 shrink-0 items-center justify-center rounded-xl border border-border bg-card"
+                        class="border-border bg-card flex size-16 shrink-0 items-center justify-center rounded-xl border"
                     >
                         {#if resource.preview}
                             <img
@@ -812,18 +812,18 @@ async function copyColour(token: string, value: string) {
                         {:else}
                             <Icon
                                 icon="fa6-regular:file-lines"
-                                class="size-6 text-muted-foreground"
+                                class="text-muted-foreground size-6"
                             />
                         {/if}
                     </div>
-                    <div class="flex min-w-0 max-w-full flex-col gap-1">
+                    <div class="flex max-w-full min-w-0 flex-col gap-1">
                         <h3 class="text-lg">{resource.title}</h3>
-                        <p class="recursive-mono text-xs text-muted-foreground">
+                        <p class="recursive-mono text-muted-foreground text-xs">
                             {resource.detail}
                         </p>
                     </div>
                 </div>
-                <p class="text-sm leading-relaxed text-muted-foreground">
+                <p class="text-muted-foreground text-sm leading-relaxed">
                     {resource.purpose}
                 </p>
                 <Button
@@ -839,12 +839,12 @@ async function copyColour(token: string, value: string) {
         {/each}
     </div>
     <aside
-        class="reveal flex flex-col justify-between gap-5 rounded-2xl border border-border bg-muted/60 p-6 sm:flex-row sm:items-center sm:p-8"
+        class="reveal border-border bg-muted/60 flex flex-col justify-between gap-5 rounded-2xl border p-6 sm:flex-row sm:items-center sm:p-8"
         aria-label="Brand support"
     >
         <div class="flex max-w-md flex-col gap-2">
             <h3 class="text-lg">Making something a little different?</h3>
-            <p class="text-sm text-muted-foreground">
+            <p class="text-muted-foreground text-sm">
                 If you’re unsure how to use the identity, ask us before changing
                 the artwork.
             </p>

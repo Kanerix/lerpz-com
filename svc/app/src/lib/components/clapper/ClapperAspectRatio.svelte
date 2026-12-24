@@ -54,16 +54,16 @@ const selected = $derived<AspectRatioOption>(
                 onclick={() => clapperStore.setAspectRatio(ratio.value)}
             >
                 <span
-                    class="flex size-4 items-center justify-center text-muted-foreground"
+                    class="text-muted-foreground flex size-4 items-center justify-center"
                 >
                     {@render glyph(ratio, 16)}
                 </span>
                 <span class="grow font-medium">{ratio.value}</span>
-                <span class="text-xs text-muted-foreground">{ratio.label}</span>
+                <span class="text-muted-foreground text-xs">{ratio.label}</span>
                 {#if isSelected}
                     <Icon
                         icon="fa6-solid:check"
-                        class="size-4 shrink-0 text-primary"
+                        class="text-primary size-4 shrink-0"
                     />
                 {/if}
             </DropdownMenuItem>

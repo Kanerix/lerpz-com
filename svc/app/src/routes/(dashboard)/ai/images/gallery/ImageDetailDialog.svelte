@@ -221,7 +221,7 @@ function handleOpenChange(details: { open: boolean }) {
                 <div class="flex min-w-0 flex-col md:flex-row">
                     <!-- Image -->
                     <div
-                        class="flex min-h-64 flex-1 items-center justify-center overflow-hidden bg-muted/40 p-4"
+                        class="bg-muted/40 flex min-h-64 flex-1 items-center justify-center overflow-hidden p-4"
                     >
                         {#key image.id}
                             <img
@@ -247,7 +247,7 @@ function handleOpenChange(details: { open: boolean }) {
                                 {#key analysis?.title || image.title}
                                     <div in:fade|global={{ duration: 250 }}>
                                         <DialogTitle
-                                            class="break-words text-base"
+                                            class="text-base break-words"
                                         >
                                             {analysis?.title ||
                                                 image.title ||
@@ -255,13 +255,13 @@ function handleOpenChange(details: { open: boolean }) {
                                         </DialogTitle>
                                     </div>
                                 {/key}
-                                <p class="text-xs text-muted-foreground">
+                                <p class="text-muted-foreground text-xs">
                                     Image details
                                 </p>
                             </div>
                             <DialogClose
                                 aria-label="Close"
-                                class="-mr-1 -mt-1 flex size-8 pointer-coarse:size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                                class="text-muted-foreground hover:bg-muted hover:text-foreground -mt-1 -mr-1 flex size-8 shrink-0 items-center justify-center rounded-full transition-colors pointer-coarse:size-11"
                             >
                                 <Icon icon="fa6-solid:xmark" class="size-4" />
                             </DialogClose>
@@ -278,13 +278,13 @@ function handleOpenChange(details: { open: boolean }) {
                                 }}
                             >
                                 <span
-                                    class="text-xs font-medium text-muted-foreground"
+                                    class="text-muted-foreground text-xs font-medium"
                                 >
                                     Prompt
                                 </span>
                                 <div class="max-h-48 overflow-y-auto">
                                     <p
-                                        class="break-words pr-3 pb-1 text-sm leading-relaxed"
+                                        class="pr-3 pb-1 text-sm leading-relaxed break-words"
                                     >
                                         {image.prompt}
                                     </p>
@@ -333,7 +333,7 @@ function handleOpenChange(details: { open: boolean }) {
                                     }}
                                 >
                                     <dt
-                                        class="text-xs font-medium text-muted-foreground"
+                                        class="text-muted-foreground text-xs font-medium"
                                     >
                                         Tags
                                     </dt>
@@ -365,7 +365,7 @@ function handleOpenChange(details: { open: boolean }) {
                                             </div>
                                         {:else}
                                             <span
-                                                class="text-sm text-muted-foreground"
+                                                class="text-muted-foreground text-sm"
                                             >
                                                 No tags yet.
                                             </span>
@@ -414,7 +414,7 @@ function handleOpenChange(details: { open: boolean }) {
                         class="flex w-full flex-col overflow-hidden border-t md:w-48 md:shrink-0 md:border-t-0 md:border-l"
                     >
                         <p
-                            class="px-4 pt-4 pb-2 text-xs font-medium text-muted-foreground"
+                            class="text-muted-foreground px-4 pt-4 pb-2 text-xs font-medium"
                         >
                             More images
                         </p>
@@ -427,11 +427,11 @@ function handleOpenChange(details: { open: boolean }) {
                                         />
                                     {/each}
                                 {:else if nearbyQuery.isError}
-                                    <p class="text-xs text-destructive">
+                                    <p class="text-destructive text-xs">
                                         Failed to load more images.
                                     </p>
                                 {:else if nearbyImages.length === 0}
-                                    <p class="text-xs text-muted-foreground">
+                                    <p class="text-muted-foreground text-xs">
                                         No more images to show.
                                     </p>
                                 {:else}
@@ -441,7 +441,7 @@ function handleOpenChange(details: { open: boolean }) {
                                             onclick={() =>
                                                 onSelectImage?.(item)}
                                             title={item.title ?? item.prompt}
-                                            class="group relative aspect-square overflow-hidden rounded-lg border border-border bg-muted/30 outline-none transition hover:border-primary/50 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                                            class="group border-border bg-muted/30 hover:border-primary/50 focus-visible:outline-ring relative aspect-square overflow-hidden rounded-lg border transition outline-none hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2"
                                             in:fly|global={{
                                                 y: 12,
                                                 duration: 300,

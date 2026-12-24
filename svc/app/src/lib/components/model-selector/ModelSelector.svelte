@@ -208,7 +208,7 @@ function handleListKeydown(e: KeyboardEvent) {
                 {#if isSelected}
                     <Icon
                         icon="fa6-solid:check"
-                        class="size-4 shrink-0 text-primary"
+                        class="text-primary size-4 shrink-0"
                     />
                 {/if}
                 <Icon
@@ -248,7 +248,7 @@ function handleListKeydown(e: KeyboardEvent) {
     <PopoverTrigger
         {disabled}
         class={cn(
-            "inline-flex min-h-9 min-w-0 max-w-full items-center gap-1.5 rounded-4xl px-3 text-sm",
+            "inline-flex min-h-9 max-w-full min-w-0 items-center gap-1.5 rounded-4xl px-3 text-sm",
             "border border-transparent bg-transparent transition-colors",
             "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
             "data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground",
@@ -280,7 +280,7 @@ function handleListKeydown(e: KeyboardEvent) {
         >
             {#if view === "providers"}
                 <div
-                    class="shrink-0 px-3 pt-3 pb-1.5 text-xs font-medium text-muted-foreground"
+                    class="text-muted-foreground shrink-0 px-3 pt-3 pb-1.5 text-xs font-medium"
                 >
                     Providers
                 </div>
@@ -291,7 +291,7 @@ function handleListKeydown(e: KeyboardEvent) {
                         aria-label="Available providers"
                     >
                         {#if isModelsLoading}
-                            <li class="px-3 py-2 text-sm text-muted-foreground">
+                            <li class="text-muted-foreground px-3 py-2 text-sm">
                                 <Icon
                                     icon="fa6-solid:spinner"
                                     class="mr-1.5 inline animate-spin"
@@ -299,7 +299,7 @@ function handleListKeydown(e: KeyboardEvent) {
                                 Loading models…
                             </li>
                         {:else if providers.length === 0}
-                            <li class="px-3 py-2 text-sm text-muted-foreground">
+                            <li class="text-muted-foreground px-3 py-2 text-sm">
                                 No models available
                             </li>
                         {:else}
@@ -310,7 +310,7 @@ function handleListKeydown(e: KeyboardEvent) {
                                 <li>
                                     <button
                                         type="button"
-                                        class="flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-2 text-left text-sm transition-colors hover:bg-muted focus-visible:bg-muted"
+                                        class="hover:bg-muted focus-visible:bg-muted flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-2 text-left text-sm transition-colors"
                                         data-picker-item={provider.value}
                                         onkeydown={handleListKeydown}
                                         onclick={() =>
@@ -324,13 +324,13 @@ function handleListKeydown(e: KeyboardEvent) {
                                             >{provider.label}</span
                                         >
                                         <span
-                                            class="text-xs text-muted-foreground"
+                                            class="text-muted-foreground text-xs"
                                             >{provider.models.length}</span
                                         >
                                         {#if hasSelectedModel}
                                             <Icon
                                                 icon="fa6-solid:check"
-                                                class="size-4 shrink-0 text-primary"
+                                                class="text-primary size-4 shrink-0"
                                             />
                                         {/if}
                                         <Icon
@@ -347,7 +347,7 @@ function handleListKeydown(e: KeyboardEvent) {
                 <div class="flex shrink-0 items-center gap-2 border-b p-2">
                     <button
                         type="button"
-                        class="flex shrink-0 cursor-pointer items-center gap-1.5 rounded-md px-2 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                        class="text-muted-foreground hover:bg-muted hover:text-foreground flex shrink-0 cursor-pointer items-center gap-1.5 rounded-md px-2 py-1.5 text-sm font-medium transition-colors"
                         onclick={backToProviders}
                     >
                         <Icon icon="fa6-solid:angle-left" class="size-3.5" />
@@ -366,7 +366,7 @@ function handleListKeydown(e: KeyboardEvent) {
                         aria-label={`${activeProvider?.label ?? "Provider"} models`}
                     >
                         {#if isModelsLoading}
-                            <li class="px-3 py-2 text-sm text-muted-foreground">
+                            <li class="text-muted-foreground px-3 py-2 text-sm">
                                 <Icon
                                     icon="fa6-solid:spinner"
                                     class="mr-1.5 inline animate-spin"
@@ -374,14 +374,14 @@ function handleListKeydown(e: KeyboardEvent) {
                                 Loading models…
                             </li>
                         {:else if !activeProvider}
-                            <li class="px-3 py-2 text-sm text-muted-foreground">
+                            <li class="text-muted-foreground px-3 py-2 text-sm">
                                 No models available
                             </li>
                         {:else}
                             {#if favoriteModels.length > 0}
                                 <li
                                     aria-hidden="true"
-                                    class="px-2.5 pt-1 pb-1 text-xs font-medium text-muted-foreground"
+                                    class="text-muted-foreground px-2.5 pt-1 pb-1 text-xs font-medium"
                                 >
                                     Favorites
                                 </li>
@@ -390,7 +390,7 @@ function handleListKeydown(e: KeyboardEvent) {
                                 {/each}
                                 <li
                                     aria-hidden="true"
-                                    class="px-2.5 pt-2 pb-1 text-xs font-medium text-muted-foreground"
+                                    class="text-muted-foreground px-2.5 pt-2 pb-1 text-xs font-medium"
                                 >
                                     All models
                                 </li>
@@ -410,7 +410,7 @@ function handleListKeydown(e: KeyboardEvent) {
                     <button
                         bind:this={detailBackButton}
                         type="button"
-                        class="flex cursor-pointer items-center gap-1.5 rounded-md px-2 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                        class="text-muted-foreground hover:bg-muted hover:text-foreground flex cursor-pointer items-center gap-1.5 rounded-md px-2 py-1.5 text-sm font-medium transition-colors"
                         onclick={backToList}
                     >
                         <Icon icon="fa6-solid:angle-left" class="size-3.5" />
@@ -454,7 +454,7 @@ function handleListKeydown(e: KeyboardEvent) {
                                     {detailModel.label}
                                 </h3>
                                 {#if detailModel.provider}
-                                    <p class="text-xs text-muted-foreground">
+                                    <p class="text-muted-foreground text-xs">
                                         {detailModel.provider}
                                     </p>
                                 {/if}
@@ -463,7 +463,7 @@ function handleListKeydown(e: KeyboardEvent) {
 
                         {#if detailModel.description}
                             <p
-                                class="text-sm leading-relaxed text-muted-foreground"
+                                class="text-muted-foreground text-sm leading-relaxed"
                             >
                                 {detailModel.description}
                             </p>
@@ -473,7 +473,7 @@ function handleListKeydown(e: KeyboardEvent) {
                             detailModel.features.length > 0}
                             <div class="flex flex-col gap-2">
                                 <span
-                                    class="text-xs font-medium text-muted-foreground"
+                                    class="text-muted-foreground text-xs font-medium"
                                 >
                                     Tags
                                 </span>
@@ -496,7 +496,7 @@ function handleListKeydown(e: KeyboardEvent) {
 
                         <div class="flex flex-col gap-3">
                             <span
-                                class="text-xs font-medium text-muted-foreground"
+                                class="text-muted-foreground text-xs font-medium"
                             >
                                 Settings
                             </span>
@@ -507,7 +507,7 @@ function handleListKeydown(e: KeyboardEvent) {
                                             >Reasoning</span
                                         >
                                         <span
-                                            class="text-xs text-muted-foreground"
+                                            class="text-muted-foreground text-xs"
                                         >
                                             Let the model think through problems
                                             step by step.
@@ -539,7 +539,7 @@ function handleListKeydown(e: KeyboardEvent) {
                                     </div>
                                 </div>
                             {:else}
-                                <p class="text-xs text-muted-foreground">
+                                <p class="text-muted-foreground text-xs">
                                     This model has no configurable settings.
                                 </p>
                             {/if}
@@ -566,7 +566,7 @@ function handleListKeydown(e: KeyboardEvent) {
                 </div>
             {:else}
                 <div
-                    class="flex flex-1 items-center justify-center p-4 text-sm text-muted-foreground"
+                    class="text-muted-foreground flex flex-1 items-center justify-center p-4 text-sm"
                 >
                     Select a model to see details
                 </div>

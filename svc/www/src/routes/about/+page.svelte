@@ -35,11 +35,11 @@ const principles = [
 <section class="page-intro enter flex flex-col">
     <p class="section-label">01 / About Lerpz</p>
     <h1 class="page-title max-w-2xl">About Lerpz</h1>
-    <p class="max-w-2xl text-xl leading-relaxed text-muted-foreground">
+    <p class="text-muted-foreground max-w-2xl text-xl leading-relaxed">
         I build independent software at Lerpz. I got tired of paying for five
         different AI tools, so I started Lerpz AI to bring them together.
     </p>
-    <p class="max-w-2xl leading-relaxed text-muted-foreground">
+    <p class="text-muted-foreground max-w-2xl leading-relaxed">
         Most places end up with AI scattered all over. A chat tool here, an
         image generator there, separate logins and separate bills, and nobody
         quite sure who's allowed to use what. Lerpz AI is my attempt at
@@ -48,7 +48,7 @@ const principles = [
 </section>
 
 <figure
-    class="reveal relative isolate flex min-h-80 min-w-0 flex-col wrap-anywhere justify-between overflow-hidden rounded-2xl border border-border bg-card p-6 sm:min-h-112 sm:p-10"
+    class="reveal border-border bg-card relative isolate flex min-h-80 min-w-0 flex-col justify-between overflow-hidden rounded-2xl border p-6 wrap-anywhere sm:min-h-112 sm:p-10"
 >
     <CompanyArtwork scene="structure" class="absolute inset-0 h-full w-full" />
     <span class="section-label relative"
@@ -58,7 +58,7 @@ const principles = [
         <span class="section-heading max-w-xl"
             >Bring it all into the picture.</span
         >
-        <span class="recursive-mono text-xs text-muted-foreground"
+        <span class="recursive-mono text-muted-foreground text-xs"
             >Lerpz / An independent project</span
         >
     </figcaption>
@@ -75,16 +75,16 @@ const principles = [
     <ol class="flex min-w-0 flex-col">
         {#each principles as principle, i (principle.title)}
             <li
-                class="grid min-w-0 grid-cols-1 gap-3 border-t border-border py-8 sm:grid-cols-[2rem_minmax(0,1fr)] sm:gap-6"
+                class="border-border grid min-w-0 grid-cols-1 gap-3 border-t py-8 sm:grid-cols-[2rem_minmax(0,1fr)] sm:gap-6"
             >
-                <span class="recursive-mono text-xs text-muted-foreground">
+                <span class="recursive-mono text-muted-foreground text-xs">
                     {String(i + 1).padStart(2, "0")}
                 </span>
                 <div class="flex min-w-0 flex-col gap-2">
                     <h3 class="text-xl font-semibold tracking-tight">
                         {principle.title}
                     </h3>
-                    <p class="max-w-2xl leading-relaxed text-muted-foreground">
+                    <p class="text-muted-foreground max-w-2xl leading-relaxed">
                         {principle.description}
                     </p>
                 </div>
@@ -93,10 +93,10 @@ const principles = [
     </ol>
 </section>
 
-<section class="page-section reveal flex flex-col gap-6 border-t border-border">
+<section class="page-section reveal border-border flex flex-col gap-6 border-t">
     <p class="section-label">03 / The person behind it</p>
     <h2 class="section-heading max-w-2xl">Get to know the builder, too.</h2>
-    <p class="max-w-2xl leading-relaxed text-muted-foreground">
+    <p class="text-muted-foreground max-w-2xl leading-relaxed">
         My CV has the official version: jobs, education, where I've worked. The
         code is public too, if you'd rather just read that. Or you can ask me
         something.

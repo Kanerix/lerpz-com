@@ -95,23 +95,23 @@ const title = $derived.by(() => {
             >
                 <a
                     href="/ai/chats"
-                    class="hidden text-muted-foreground underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:inline"
+                    class="text-muted-foreground focus-visible:outline-ring hidden underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 sm:inline"
                     >Workspace</a
                 >
                 {#if section}
                     <Icon
                         icon="fa6-solid:angle-right"
-                        class="hidden size-2.5 shrink-0 text-muted-foreground sm:block"
+                        class="text-muted-foreground hidden size-2.5 shrink-0 sm:block"
                         aria-hidden="true"
                     />
                     <a
                         href={section.href}
-                        class="hidden text-muted-foreground underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:inline"
+                        class="text-muted-foreground focus-visible:outline-ring hidden underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 sm:inline"
                         >{section.label}</a
                     >
                     <Icon
                         icon="fa6-solid:angle-right"
-                        class="hidden size-2.5 shrink-0 text-muted-foreground sm:block"
+                        class="text-muted-foreground hidden size-2.5 shrink-0 sm:block"
                         aria-hidden="true"
                     />
                 {/if}

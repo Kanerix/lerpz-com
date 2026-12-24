@@ -52,14 +52,14 @@ const archivedChats = $derived(
                 <h1 class="text-2xl font-semibold tracking-tight">
                     Chat history
                 </h1>
-                <p class="text-sm text-muted-foreground">
+                <p class="text-muted-foreground text-sm">
                     Browse and manage all of your conversations.
                 </p>
             </div>
             <div class="relative w-full sm:max-w-xs">
                 <Icon
                     icon="fa6-solid:magnifying-glass"
-                    class="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground"
+                    class="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2"
                 />
                 <Input
                     value={search}
@@ -90,7 +90,7 @@ const archivedChats = $derived(
             <section class="flex flex-col gap-3">
                 <div class="flex items-center gap-2">
                     <h2
-                        class="text-sm font-semibold uppercase tracking-wide text-muted-foreground"
+                        class="text-muted-foreground text-sm font-semibold tracking-wide uppercase"
                     >
                         All chats
                     </h2>
@@ -100,7 +100,7 @@ const archivedChats = $derived(
                 </div>
                 {#if activeChats.length === 0}
                     <p
-                        class="rounded-lg border border-dashed border-border px-4 py-10 text-center text-sm text-muted-foreground"
+                        class="border-border text-muted-foreground rounded-lg border border-dashed px-4 py-10 text-center text-sm"
                     >
                         {normalizedSearch
                             ? "No chats match your search."
@@ -116,10 +116,10 @@ const archivedChats = $derived(
                     <div class="flex items-center gap-2">
                         <Icon
                             icon="fa6-solid:box-archive"
-                            class="size-3.5 text-muted-foreground"
+                            class="text-muted-foreground size-3.5"
                         />
                         <h2
-                            class="text-sm font-semibold uppercase tracking-wide text-muted-foreground"
+                            class="text-muted-foreground text-sm font-semibold tracking-wide uppercase"
                         >
                             Archived
                         </h2>

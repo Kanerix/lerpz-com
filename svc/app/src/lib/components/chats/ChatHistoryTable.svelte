@@ -114,11 +114,11 @@ function formatDate(value: string | null | undefined): string {
 }
 </script>
 
-<div class="overflow-x-auto rounded-xl border border-border">
+<div class="border-border overflow-x-auto rounded-xl border">
     <table class="w-full border-collapse text-sm">
         <thead>
             {#each table.getHeaderGroups() as headerGroup (headerGroup.id)}
-                <tr class="border-b border-border bg-muted/40">
+                <tr class="border-border bg-muted/40 border-b">
                     {#each headerGroup.headers as header (header.id)}
                         <th
                             class="px-3 py-2.5 text-left font-medium text-muted-foreground {header
@@ -132,7 +132,7 @@ function formatDate(value: string | null | undefined): string {
                                 <button
                                     type="button"
                                     onclick={header.column.getToggleSortingHandler()}
-                                    class="inline-flex cursor-pointer items-center gap-1.5 transition-colors hover:text-foreground"
+                                    class="hover:text-foreground inline-flex cursor-pointer items-center gap-1.5 transition-colors"
                                 >
                                     {headerText(header)}
                                     {#if header.column.getIsSorted() === "asc"}
@@ -169,7 +169,7 @@ function formatDate(value: string | null | undefined): string {
             {#each table.getRowModel().rows as row (row.id)}
                 {@const isPending = pendingIds.includes(row.original.id)}
                 <tr
-                    class="border-b border-border/60 transition-colors last:border-0 hover:bg-muted/40"
+                    class="border-border/60 hover:bg-muted/40 border-b transition-colors last:border-0"
                 >
                     <td class="w-1/4 max-w-0 px-3 py-2.5">
                         <a
@@ -180,20 +180,20 @@ function formatDate(value: string | null | undefined): string {
                             {row.original.title ?? "Untitled"}
                         </a>
                     </td>
-                    <td class="px-3 py-2.5 text-muted-foreground">
+                    <td class="text-muted-foreground px-3 py-2.5">
                         <Badge variant="secondary">
                             {row.original.model}
                         </Badge>
                     </td>
                     <td
-                        class="whitespace-nowrap px-3 py-2.5 text-muted-foreground"
+                        class="text-muted-foreground px-3 py-2.5 whitespace-nowrap"
                     >
                         {formatDate(
                             row.original.updated_at ?? row.original.created_at,
                         )}
                     </td>
                     <td
-                        class="whitespace-nowrap px-3 py-2.5 text-muted-foreground"
+                        class="text-muted-foreground px-3 py-2.5 whitespace-nowrap"
                     >
                         {formatDate(row.original.created_at)}
                     </td>

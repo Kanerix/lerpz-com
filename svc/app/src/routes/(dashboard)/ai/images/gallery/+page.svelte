@@ -167,13 +167,13 @@ const skeletonHeights = [220, 300, 180, 260, 200, 320, 240, 280];
                 <h1 class="text-2xl font-semibold tracking-tight">
                     Image gallery
                 </h1>
-                <p class="text-sm text-muted-foreground">
+                <p class="text-muted-foreground text-sm">
                     Every image you've generated, newest first.
                 </p>
             </div>
             {#if images.length > 0}
                 <span
-                    class="hidden shrink-0 items-center gap-1.5 rounded-full border border-border bg-muted/40 px-3 py-1 text-xs font-medium text-muted-foreground sm:inline-flex"
+                    class="border-border bg-muted/40 text-muted-foreground hidden shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium sm:inline-flex"
                 >
                     <Icon icon="fa6-solid:images" class="size-3" />
                     {images.length}{query.hasNextPage ? "+" : ""}
@@ -199,16 +199,16 @@ const skeletonHeights = [220, 300, 180, 260, 200, 320, 240, 280];
             />
         {:else if images.length === 0}
             <div
-                class="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-border px-4 py-20 text-center"
+                class="border-border flex flex-col items-center gap-3 rounded-2xl border border-dashed px-4 py-20 text-center"
             >
                 <span
-                    class="flex size-14 items-center justify-center rounded-2xl bg-muted text-muted-foreground/70"
+                    class="bg-muted text-muted-foreground/70 flex size-14 items-center justify-center rounded-2xl"
                 >
                     <Icon icon="fa6-solid:images" class="size-6" />
                 </span>
                 <div class="flex flex-col gap-1">
                     <p class="text-base font-medium">No images yet</p>
-                    <p class="text-sm text-muted-foreground">
+                    <p class="text-muted-foreground text-sm">
                         Generate an image and it'll show up here.
                     </p>
                 </div>
@@ -243,7 +243,7 @@ const skeletonHeights = [220, 300, 180, 260, 200, 320, 240, 280];
                         <button
                             type="button"
                             onclick={() => openDetail(image)}
-                            class="block w-full transform-gpu overflow-hidden rounded-2xl border border-border/60 bg-muted/30 text-left shadow-sm ring-0 transition-all duration-300 group-hover:-translate-y-1 group-hover:border-border group-hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                            class="border-border/60 bg-muted/30 group-hover:border-border focus-visible:ring-ring block w-full transform-gpu overflow-hidden rounded-2xl border text-left shadow-sm ring-0 transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-xl focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
                             title={image.title ?? image.prompt}
                         >
                             <img
@@ -253,7 +253,7 @@ const skeletonHeights = [220, 300, 180, 260, 200, 320, 240, 280];
                                 width={image.width}
                                 height={image.height}
                                 style="aspect-ratio: {image.width} / {image.height}"
-                                class="w-full bg-muted/30 object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                                class="bg-muted/30 w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                             >
                             <div
                                 class="pointer-events-none absolute inset-x-0 bottom-0 translate-y-1 bg-linear-to-t from-black/80 via-black/35 to-transparent p-3 pt-8 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100"
@@ -264,7 +264,7 @@ const skeletonHeights = [220, 300, 180, 260, 200, 320, 240, 280];
                                     {image.prompt}
                                 </p>
                                 <p
-                                    class="mt-1 text-[10px] uppercase tracking-wide text-white/60"
+                                    class="mt-1 text-[10px] tracking-wide text-white/60 uppercase"
                                 >
                                     {image.model}
                                 </p>
@@ -274,7 +274,7 @@ const skeletonHeights = [220, 300, 180, 260, 200, 320, 240, 280];
                         <DropdownMenu align="end" sideOffset={4}>
                             <DropdownMenuTrigger
                                 aria-label="Image options"
-                                class="absolute left-2 top-2 flex size-8 items-center justify-center rounded-lg bg-black/35 text-white opacity-0 outline-none backdrop-blur-sm transition-opacity hover:bg-black/55 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring group-hover:opacity-100 data-[state=open]:opacity-100"
+                                class="focus-visible:ring-ring absolute top-2 left-2 flex size-8 items-center justify-center rounded-lg bg-black/35 text-white opacity-0 backdrop-blur-sm transition-opacity outline-none group-hover:opacity-100 hover:bg-black/55 focus-visible:opacity-100 focus-visible:ring-2 data-[state=open]:opacity-100"
                             >
                                 {#if isPending}
                                     <Icon

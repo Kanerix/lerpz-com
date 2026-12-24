@@ -4,13 +4,13 @@ import { cva } from "class-variance-authority";
 export const thumbnailVariants = cva(
     [
         "group relative aspect-square cursor-pointer overflow-hidden rounded-lg",
-        "border bg-muted/30 outline-none transition",
-        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+        "bg-muted/30 border transition outline-none",
+        "focus-visible:outline-ring focus-visible:outline-2 focus-visible:outline-offset-2",
     ],
     {
         variants: {
             selected: {
-                true: "border-primary ring-2 ring-primary",
+                true: "border-primary ring-primary ring-2",
                 false: "border-border hover:border-primary/50",
             },
         },

@@ -47,7 +47,7 @@ let {
                 {title}
             </h2>
             <p
-                class="max-w-lg text-sm leading-relaxed text-muted-foreground sm:text-base"
+                class="text-muted-foreground max-w-lg text-sm leading-relaxed sm:text-base"
             >
                 {description}
             </p>

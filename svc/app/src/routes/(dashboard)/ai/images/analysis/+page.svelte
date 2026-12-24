@@ -289,14 +289,14 @@ const skeletonCount = 9;
                 <h1 class="text-2xl font-semibold tracking-tight">
                     Image analysis
                 </h1>
-                <p class="text-sm text-muted-foreground">
+                <p class="text-muted-foreground text-sm">
                     Detect a title and tags with a vision model, from your
                     generated images or one you bring yourself.
                 </p>
             </div>
 
             <div
-                class="inline-flex w-fit max-w-full flex-wrap rounded-lg border border-border bg-muted/30 p-1"
+                class="border-border bg-muted/30 inline-flex w-fit max-w-full flex-wrap rounded-lg border p-1"
             >
                 <Button
                     variant={mode === "gallery" ? "default" : "ghost"}
@@ -346,17 +346,17 @@ const skeletonCount = 9;
                             }}
                             ondragleave={() => (isDragging = false)}
                             ondrop={onDrop}
-                            class={`${dropZoneVariants({ dragging: isDragging })} relative focus-within:outline-2 focus-within:outline-ring`}
+                            class={`${dropZoneVariants({ dragging: isDragging })} focus-within:outline-ring relative focus-within:outline-2`}
                         >
                             <Icon
                                 icon="fa6-solid:cloud-arrow-up"
-                                class="size-8 text-muted-foreground/60"
+                                class="text-muted-foreground/60 size-8"
                             />
                             <div class="flex flex-col gap-1">
                                 <p class="text-base font-medium">
                                     {uploadName ?? "Drop an image here"}
                                 </p>
-                                <p class="text-sm text-muted-foreground">
+                                <p class="text-muted-foreground text-sm">
                                     {uploadName
                                         ? "Click to choose a different image."
                                         : "or click to browse. PNG or JPEG, up to 20 MB."}
@@ -402,17 +402,17 @@ const skeletonCount = 9;
                         />
                     {:else if images.length === 0}
                         <div
-                            class="flex flex-1 flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-border px-4 py-16 text-center"
+                            class="border-border flex flex-1 flex-col items-center justify-center gap-3 rounded-xl border border-dashed px-4 py-16 text-center"
                         >
                             <Icon
                                 icon="fa6-solid:images"
-                                class="size-8 text-muted-foreground/60"
+                                class="text-muted-foreground/60 size-8"
                             />
                             <div class="flex flex-col gap-1">
                                 <p class="text-base font-medium">
                                     No images yet
                                 </p>
-                                <p class="text-sm text-muted-foreground">
+                                <p class="text-muted-foreground text-sm">
                                     Generate an image and it'll show up here.
                                 </p>
                             </div>
@@ -431,7 +431,7 @@ const skeletonCount = 9;
                         </div>
                     {:else}
                         <div
-                            class="grid max-h-112 grid-cols-2 sm:grid-cols-3 gap-2 overflow-y-auto p-1"
+                            class="grid max-h-112 grid-cols-2 gap-2 overflow-y-auto p-1 sm:grid-cols-3"
                         >
                             {#each images as image (image.id)}
                                 {@const isSelected = image.id === selectedId}
@@ -452,7 +452,7 @@ const skeletonCount = 9;
                                     >
                                     {#if isSelected}
                                         <span
-                                            class="absolute right-1.5 top-1.5 flex size-5 items-center justify-center rounded-full bg-primary text-primary-foreground"
+                                            class="bg-primary text-primary-foreground absolute top-1.5 right-1.5 flex size-5 items-center justify-center rounded-full"
                                         >
                                             <Icon
                                                 icon="fa6-solid:check"
@@ -499,11 +499,11 @@ const skeletonCount = 9;
                 <CardContent class="flex flex-1 flex-col gap-6">
                     {#if !hasImage}
                         <div
-                            class="flex flex-1 flex-col items-center justify-center gap-3 text-center text-muted-foreground"
+                            class="text-muted-foreground flex flex-1 flex-col items-center justify-center gap-3 text-center"
                         >
                             <Icon
                                 icon="fa6-solid:magnifying-glass-chart"
-                                class="size-8 text-muted-foreground/60"
+                                class="text-muted-foreground/60 size-8"
                             />
                             <div class="flex flex-col gap-1">
                                 <p class="text-base font-medium">
@@ -520,7 +520,7 @@ const skeletonCount = 9;
                         </div>
                     {:else}
                         <div
-                            class="overflow-hidden rounded-xl border border-border bg-muted/30"
+                            class="border-border bg-muted/30 overflow-hidden rounded-xl border"
                         >
                             <img
                                 src={previewUrl}
@@ -543,7 +543,7 @@ const skeletonCount = 9;
                         {:else if analysis}
                             <div class="flex flex-col gap-2">
                                 <h3
-                                    class="text-sm font-medium text-muted-foreground"
+                                    class="text-muted-foreground text-sm font-medium"
                                 >
                                     Title
                                 </h3>
@@ -553,7 +553,7 @@ const skeletonCount = 9;
                             </div>
                             <div class="flex flex-col gap-2">
                                 <h3
-                                    class="text-sm font-medium text-muted-foreground"
+                                    class="text-muted-foreground text-sm font-medium"
                                 >
                                     Tags
                                 </h3>
@@ -566,13 +566,13 @@ const skeletonCount = 9;
                                         {/each}
                                     </div>
                                 {:else}
-                                    <p class="text-sm text-muted-foreground">
+                                    <p class="text-muted-foreground text-sm">
                                         No tags returned.
                                     </p>
                                 {/if}
                             </div>
                         {:else}
-                            <p class="text-sm text-muted-foreground">
+                            <p class="text-muted-foreground text-sm">
                                 This image hasn't been analysed yet.
                             </p>
                         {/if}

@@ -62,7 +62,7 @@ const unavailableItems = [
         {disabled}
         aria-label="Open settings menu"
         title="Open settings menu"
-        class="flex size-9 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-default disabled:opacity-50 pointer-coarse:size-11"
+        class="text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-ring flex size-9 shrink-0 items-center justify-center rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-default disabled:opacity-50 pointer-coarse:size-11"
     >
         <Icon icon="fa6-solid:plus" class="size-4" aria-hidden="true" />
     </PopoverTrigger>
@@ -78,7 +78,7 @@ const unavailableItems = [
                         menuContent?.parentElement?.getBoundingClientRect() ??
                         null}
                     triggerLabel="Model selection"
-                    class="min-h-10 w-full gap-3 rounded-lg px-3 text-sm [&>span]:max-w-none [&>span]:flex-1 [&>span]:text-left [&>svg:last-child]:rotate-90 pointer-coarse:min-h-11"
+                    class="min-h-10 w-full gap-3 rounded-lg px-3 text-sm pointer-coarse:min-h-11 [&>span]:max-w-none [&>span]:flex-1 [&>span]:text-left [&>svg:last-child]:rotate-90"
                     {disabled}
                     {models}
                     {isModelsLoading}

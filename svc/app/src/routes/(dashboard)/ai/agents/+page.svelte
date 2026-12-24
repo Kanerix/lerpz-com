@@ -142,14 +142,14 @@ async function create(event: SubmitEvent) {
             <h1 class="text-2xl font-semibold tracking-tight">
                 Create an agent
             </h1>
-            <p class="text-sm text-muted-foreground">
+            <p class="text-muted-foreground text-sm">
                 Give your agent a name and choose whether it keeps persistent
                 memory.
             </p>
         </header>
 
         {#if !enabled}
-            <p role="status" class="text-sm text-muted-foreground">
+            <p role="status" class="text-muted-foreground text-sm">
                 Sign in to create an agent.
             </p>
         {:else if memoryMode !== "none" && memoryQuery.isError}
@@ -168,7 +168,7 @@ async function create(event: SubmitEvent) {
         {#if unconfirmedAgent}
             <div
                 role="alert"
-                class="flex flex-col gap-2 border-l-2 border-destructive pl-4 text-sm"
+                class="border-destructive flex flex-col gap-2 border-l-2 pl-4 text-sm"
             >
                 <p class="font-medium">Agent creation may be incomplete.</p>
                 <p class="text-muted-foreground">
@@ -210,7 +210,7 @@ async function create(event: SubmitEvent) {
             >
                 <section class="flex flex-col gap-4">
                     <h2
-                        class="text-sm font-semibold uppercase tracking-wide text-muted-foreground"
+                        class="text-muted-foreground text-sm font-semibold tracking-wide uppercase"
                     >
                         Agent
                     </h2>
@@ -234,7 +234,7 @@ async function create(event: SubmitEvent) {
                         />
                         <p
                             id="agent-name-help"
-                            class="text-xs text-muted-foreground"
+                            class="text-muted-foreground text-xs"
                         >
                             Up to 40 lowercase letters, numbers or hyphens.
                             Start and end with a letter or number. Saved memory
@@ -247,11 +247,11 @@ async function create(event: SubmitEvent) {
                     <div class="flex flex-col gap-1">
                         <h2
                             id="memory-heading"
-                            class="text-sm font-semibold uppercase tracking-wide text-muted-foreground"
+                            class="text-muted-foreground text-sm font-semibold tracking-wide uppercase"
                         >
                             Persistent memory
                         </h2>
-                        <p class="text-xs text-muted-foreground">
+                        <p class="text-muted-foreground text-xs">
                             Keep saved memory across sessions. Deleting an agent
                             keeps its memory.
                         </p>
@@ -274,13 +274,13 @@ async function create(event: SubmitEvent) {
                         >
                             <Icon
                                 icon="fa6-solid:plus"
-                                class="mt-0.5 size-4 shrink-0 text-muted-foreground"
+                                class="text-muted-foreground mt-0.5 size-4 shrink-0"
                             />
                             <span class="flex flex-col gap-0.5">
                                 <span class="text-sm font-medium"
                                     >New memory</span
                                 >
-                                <span class="text-xs text-muted-foreground"
+                                <span class="text-muted-foreground text-xs"
                                     >Create persistent memory.</span
                                 >
                             </span>
@@ -297,13 +297,13 @@ async function create(event: SubmitEvent) {
                         >
                             <Icon
                                 icon="fa6-solid:database"
-                                class="mt-0.5 size-4 shrink-0 text-muted-foreground"
+                                class="text-muted-foreground mt-0.5 size-4 shrink-0"
                             />
                             <span class="flex flex-col gap-0.5">
                                 <span class="text-sm font-medium"
                                     >Use existing</span
                                 >
-                                <span class="text-xs text-muted-foreground"
+                                <span class="text-muted-foreground text-xs"
                                     >Reuse this agent's memory.</span
                                 >
                             </span>
@@ -319,13 +319,13 @@ async function create(event: SubmitEvent) {
                         >
                             <Icon
                                 icon="fa6-solid:ban"
-                                class="mt-0.5 size-4 shrink-0 text-muted-foreground"
+                                class="text-muted-foreground mt-0.5 size-4 shrink-0"
                             />
                             <span class="flex flex-col gap-0.5">
                                 <span class="text-sm font-medium"
                                     >No memory</span
                                 >
-                                <span class="text-xs text-muted-foreground"
+                                <span class="text-muted-foreground text-xs"
                                     >Run without saved memory.</span
                                 >
                             </span>
@@ -333,7 +333,7 @@ async function create(event: SubmitEvent) {
                     </div>
 
                     {#if memoryMode === "none"}
-                        <p class="text-xs text-muted-foreground">
+                        <p class="text-muted-foreground text-xs">
                             No persistent memory will be used. Any existing
                             memory is left untouched.
                         </p>
@@ -346,7 +346,7 @@ async function create(event: SubmitEvent) {
                         >
                             {#if memoryQuery.isPending}
                                 <p
-                                    class="flex items-center gap-2 text-muted-foreground"
+                                    class="text-muted-foreground flex items-center gap-2"
                                 >
                                     <Icon
                                         icon="fa6-solid:spinner"
@@ -360,10 +360,10 @@ async function create(event: SubmitEvent) {
                                     memory.
                                 </p>
                             {:else if matchingMemory}
-                                <p class="break-all font-mono">
+                                <p class="font-mono break-all">
                                     {matchingMemory.agent_name}
                                 </p>
-                                <p class="text-xs text-muted-foreground">
+                                <p class="text-muted-foreground text-xs">
                                     Status:
                                     <span class="capitalize"
                                         >{matchingMemory.status.replaceAll(
@@ -387,7 +387,7 @@ async function create(event: SubmitEvent) {
                                         reused.
                                     </p>
                                 {:else if matchingMemory.status === "pending"}
-                                    <p class="text-xs text-muted-foreground">
+                                    <p class="text-muted-foreground text-xs">
                                         Pending memory can be used to create an
                                         agent.
                                     </p>
@@ -416,7 +416,7 @@ async function create(event: SubmitEvent) {
                     <div class="flex flex-col gap-4">
                         <p
                             id="resource-limits-help"
-                            class="text-xs text-muted-foreground"
+                            class="text-muted-foreground text-xs"
                         >
                             Optional. Leave blank to use the defaults, or enter
                             whole numbers from 1 to 4294967295. 1000 millicores
@@ -470,7 +470,7 @@ async function create(event: SubmitEvent) {
                             </div>
                         </div>
                         {#if !validResourceLimits}
-                            <p role="alert" class="text-xs text-destructive">
+                            <p role="alert" class="text-destructive text-xs">
                                 Resource limits must be whole numbers from 1 to
                                 4294967295, or left blank.
                             </p>

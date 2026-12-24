@@ -18,7 +18,7 @@ let {
 </script>
 
 <Avatar {size} class={cn("shrink-0 rounded-none", className)}>
-    <AvatarFallback class="bg-transparent text-foreground">
+    <AvatarFallback class="text-foreground bg-transparent">
         <Icon
             icon={modelProviderIcon(provider)}
             class="size-full p-1"

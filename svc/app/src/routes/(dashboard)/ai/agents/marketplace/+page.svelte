@@ -138,7 +138,7 @@ function deploy(template: AgentTemplate) {
             <h1 class="text-2xl font-semibold tracking-tight">
                 Agent marketplace
             </h1>
-            <p class="text-sm text-muted-foreground">
+            <p class="text-muted-foreground text-sm">
                 Deploy a prebuilt agent in one click. Each template ships with a
                 recommended model and its own memory volume.
             </p>
@@ -165,7 +165,7 @@ function deploy(template: AgentTemplate) {
             <div class="relative w-full sm:max-w-xs">
                 <Icon
                     icon="fa6-solid:magnifying-glass"
-                    class="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground"
+                    class="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2"
                 />
                 <Input
                     value={search}
@@ -179,15 +179,15 @@ function deploy(template: AgentTemplate) {
 
         {#if filtered.length === 0}
             <div
-                class="flex flex-col items-center gap-3 rounded-xl border border-dashed border-border px-4 py-16 text-center"
+                class="border-border flex flex-col items-center gap-3 rounded-xl border border-dashed px-4 py-16 text-center"
             >
                 <Icon
                     icon="fa6-solid:store"
-                    class="size-8 text-muted-foreground/60"
+                    class="text-muted-foreground/60 size-8"
                 />
                 <div class="flex flex-col gap-1">
                     <p class="text-base font-medium">No templates found</p>
-                    <p class="text-sm text-muted-foreground">
+                    <p class="text-muted-foreground text-sm">
                         Try a different search or category.
                     </p>
                 </div>
@@ -198,18 +198,18 @@ function deploy(template: AgentTemplate) {
                 !normalizedSearch}
                 <section class="flex flex-col gap-3">
                     <h2
-                        class="text-sm font-semibold uppercase tracking-wide text-muted-foreground"
+                        class="text-muted-foreground text-sm font-semibold tracking-wide uppercase"
                     >
                         Featured
                     </h2>
                     <div class="grid gap-3 sm:grid-cols-2">
                         {#each featured as template (template.id)}
                             <div
-                                class="flex flex-col gap-4 rounded-2xl border border-border bg-gradient-to-br from-primary/5 to-transparent p-5"
+                                class="border-border from-primary/5 flex flex-col gap-4 rounded-2xl border bg-gradient-to-br to-transparent p-5"
                             >
                                 <div class="flex items-start gap-3">
                                     <span
-                                        class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary"
+                                        class="bg-primary/10 text-primary flex size-11 shrink-0 items-center justify-center rounded-xl"
                                     >
                                         <Icon
                                             icon={template.icon}
@@ -226,7 +226,7 @@ function deploy(template: AgentTemplate) {
                                             >
                                         </div>
                                         <p
-                                            class="text-xs text-muted-foreground"
+                                            class="text-muted-foreground text-xs"
                                         >
                                             by {template.author} ·
                                             {template.installs.toLocaleString()}
@@ -234,14 +234,14 @@ function deploy(template: AgentTemplate) {
                                         </p>
                                     </div>
                                 </div>
-                                <p class="text-sm text-muted-foreground">
+                                <p class="text-muted-foreground text-sm">
                                     {template.description}
                                 </p>
                                 <div
                                     class="mt-auto flex items-center justify-between gap-3"
                                 >
                                     <span
-                                        class="inline-flex items-center gap-1.5 text-xs text-muted-foreground"
+                                        class="text-muted-foreground inline-flex items-center gap-1.5 text-xs"
                                     >
                                         <Icon
                                             icon="fa6-solid:microchip"
@@ -268,23 +268,23 @@ function deploy(template: AgentTemplate) {
 
             <section class="flex flex-col gap-3">
                 <h2
-                    class="text-sm font-semibold uppercase tracking-wide text-muted-foreground"
+                    class="text-muted-foreground text-sm font-semibold tracking-wide uppercase"
                 >
                     {activeCategory === "All"
                         ? "All templates"
                         : activeCategory}
-                    <span class="ml-1 font-normal text-muted-foreground/70"
+                    <span class="text-muted-foreground/70 ml-1 font-normal"
                         >({filtered.length})</span
                     >
                 </h2>
                 <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                     {#each filtered as template (template.id)}
                         <div
-                            class="flex flex-col gap-3 rounded-2xl border border-border bg-card p-5"
+                            class="border-border bg-card flex flex-col gap-3 rounded-2xl border p-5"
                         >
                             <div class="flex items-start justify-between gap-2">
                                 <span
-                                    class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-muted text-foreground"
+                                    class="bg-muted text-foreground flex size-10 shrink-0 items-center justify-center rounded-xl"
                                 >
                                     <Icon
                                         icon={template.icon}
@@ -298,7 +298,7 @@ function deploy(template: AgentTemplate) {
                             <div class="flex flex-col gap-1">
                                 <h3 class="font-semibold">{template.name}</h3>
                                 <p
-                                    class="line-clamp-3 text-sm text-muted-foreground"
+                                    class="text-muted-foreground line-clamp-3 text-sm"
                                 >
                                     {template.description}
                                 </p>
@@ -312,7 +312,7 @@ function deploy(template: AgentTemplate) {
                                 class="mt-auto flex items-center justify-between gap-3 border-t pt-3"
                             >
                                 <span
-                                    class="inline-flex items-center gap-1.5 text-xs text-muted-foreground"
+                                    class="text-muted-foreground inline-flex items-center gap-1.5 text-xs"
                                 >
                                     <Icon
                                         icon="fa6-solid:download"

@@ -110,7 +110,7 @@ function handleOpenChange(details: { open: boolean }) {
                     <!-- Header: title + description -->
                     <div class="flex items-start gap-3 p-6 pb-4">
                         <span
-                            class="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-full bg-destructive/10 text-destructive"
+                            class="bg-destructive/10 text-destructive mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-full"
                         >
                             <Icon
                                 icon="fa6-solid:circle-exclamation"
@@ -125,7 +125,7 @@ function handleOpenChange(details: { open: boolean }) {
                         </div>
                         <DialogClose
                             aria-label="Close"
-                            class="-mr-2 -mt-2 flex size-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                            class="text-muted-foreground hover:bg-muted hover:text-foreground -mt-2 -mr-2 flex size-8 items-center justify-center rounded-full transition-colors"
                         >
                             <Icon icon="fa6-solid:xmark" class="size-4" />
                         </DialogClose>
@@ -135,12 +135,12 @@ function handleOpenChange(details: { open: boolean }) {
                     {#if logId}
                         <div class="px-6 pb-2">
                             <p
-                                class="mb-1.5 px-0.5 text-xs font-medium text-muted-foreground"
+                                class="text-muted-foreground mb-1.5 px-0.5 text-xs font-medium"
                             >
                                 Log ID
                             </p>
                             <div
-                                class="flex items-center gap-2 rounded-lg border bg-muted/40 px-3 py-2"
+                                class="bg-muted/40 flex items-center gap-2 rounded-lg border px-3 py-2"
                             >
                                 <p
                                     class="min-w-0 flex-1 truncate font-mono text-sm"
@@ -160,7 +160,7 @@ function handleOpenChange(details: { open: boolean }) {
                                     aria-label={copiedKey === "logId"
                                         ? "Copied Log ID"
                                         : "Copy Log ID"}
-                                    class="shrink-0 text-muted-foreground hover:bg-background hover:text-foreground"
+                                    class="text-muted-foreground hover:bg-background hover:text-foreground shrink-0"
                                 >
                                     <Icon
                                         icon={copiedKey === "logId"
@@ -176,7 +176,7 @@ function handleOpenChange(details: { open: boolean }) {
                                 </Button>
                             </div>
                             <p
-                                class="mt-1.5 px-0.5 text-xs text-muted-foreground"
+                                class="text-muted-foreground mt-1.5 px-0.5 text-xs"
                             >
                                 Share this Log ID with the developers so they
                                 can trace the error.
@@ -188,13 +188,13 @@ function handleOpenChange(details: { open: boolean }) {
                     {#if showDetails}
                         <div class="json-preview px-6 pt-2">
                             <div
-                                class="overflow-hidden rounded-lg border bg-muted/40"
+                                class="bg-muted/40 overflow-hidden rounded-lg border"
                             >
                                 <div
                                     class="flex items-center justify-between border-b px-3 py-1.5"
                                 >
                                     <span
-                                        class="font-mono text-xs font-medium text-muted-foreground"
+                                        class="text-muted-foreground font-mono text-xs font-medium"
                                     >
                                         Response
                                     </span>
@@ -210,7 +210,7 @@ function handleOpenChange(details: { open: boolean }) {
                                         aria-label={copiedKey === "response"
                                             ? "Copied response"
                                             : "Copy response"}
-                                        class="shrink-0 text-muted-foreground hover:bg-background hover:text-foreground"
+                                        class="text-muted-foreground hover:bg-background hover:text-foreground shrink-0"
                                     >
                                         <Icon
                                             icon={copiedKey === "response"
@@ -289,7 +289,7 @@ function handleOpenChange(details: { open: boolean }) {
                     <!-- Header: generic error summary -->
                     <div class="flex items-start gap-3 p-6 pb-4">
                         <span
-                            class="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-full bg-destructive/10 text-destructive"
+                            class="bg-destructive/10 text-destructive mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-full"
                         >
                             <Icon
                                 icon="fa6-solid:triangle-exclamation"
@@ -304,7 +304,7 @@ function handleOpenChange(details: { open: boolean }) {
                         </div>
                         <DialogClose
                             aria-label="Close"
-                            class="-mr-2 -mt-2 flex size-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                            class="text-muted-foreground hover:bg-muted hover:text-foreground -mt-2 -mr-2 flex size-8 items-center justify-center rounded-full transition-colors"
                         >
                             <Icon icon="fa6-solid:xmark" class="size-4" />
                         </DialogClose>
@@ -314,13 +314,13 @@ function handleOpenChange(details: { open: boolean }) {
                     {#if showDetails}
                         <div class="px-6 pt-2">
                             <div
-                                class="overflow-hidden rounded-lg border bg-muted/40"
+                                class="bg-muted/40 overflow-hidden rounded-lg border"
                             >
                                 <div
                                     class="flex items-center justify-between border-b px-3 py-1.5"
                                 >
                                     <span
-                                        class="font-mono text-xs font-medium text-muted-foreground"
+                                        class="text-muted-foreground font-mono text-xs font-medium"
                                     >
                                         Traceback
                                     </span>
@@ -336,7 +336,7 @@ function handleOpenChange(details: { open: boolean }) {
                                         aria-label={copiedKey === "traceback"
                                             ? "Copied traceback"
                                             : "Copy traceback"}
-                                        class="shrink-0 text-muted-foreground hover:bg-background hover:text-foreground"
+                                        class="text-muted-foreground hover:bg-background hover:text-foreground shrink-0"
                                     >
                                         <Icon
                                             icon={copiedKey === "traceback"
@@ -352,7 +352,7 @@ function handleOpenChange(details: { open: boolean }) {
                                     </Button>
                                 </div>
                                 <pre
-                                    class="max-h-64 overflow-auto p-3 font-mono text-xs leading-relaxed whitespace-pre-wrap break-words text-foreground/80"
+                                    class="text-foreground/80 max-h-64 overflow-auto p-3 font-mono text-xs leading-relaxed break-words whitespace-pre-wrap"
                                 >{traceback}</pre>
                             </div>
                         </div>

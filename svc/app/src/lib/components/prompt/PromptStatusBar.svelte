@@ -82,7 +82,7 @@ const status = $derived<Status>(
                 onclick={() => onShowError?.()}
                 in:fade={{ duration: 120 }}
                 out:fade={{ duration: 120 }}
-                class="pointer-events-auto flex max-w-full cursor-pointer items-center gap-1.5 rounded-full border border-destructive/30 bg-destructive/10 px-3 py-1 text-xs font-medium text-destructive shadow-sm transition-colors hover:bg-destructive/20"
+                class="border-destructive/30 bg-destructive/10 text-destructive hover:bg-destructive/20 pointer-events-auto flex max-w-full cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium shadow-sm transition-colors"
             >
                 <Icon
                     icon="fa6-solid:circle-exclamation"
@@ -95,7 +95,7 @@ const status = $derived<Status>(
                 in:fade={{ duration: 120 }}
                 out:fade={{ duration: 120 }}
                 role="alert"
-                class="pointer-events-auto flex max-w-full items-center gap-1.5 rounded-full border border-destructive/30 bg-destructive/10 px-3 py-1 text-xs font-medium text-destructive shadow-sm"
+                class="border-destructive/30 bg-destructive/10 text-destructive pointer-events-auto flex max-w-full items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium shadow-sm"
             >
                 <Icon
                     icon="fa6-solid:circle-exclamation"
@@ -110,7 +110,7 @@ const status = $derived<Status>(
             aria-hidden="true"
             in:fade={{ duration: 150 }}
             out:fade={{ duration: 150 }}
-            class="flex items-center gap-1.5 text-xs text-muted-foreground"
+            class="text-muted-foreground flex items-center gap-1.5 text-xs"
         >
             <Icon
                 icon="fa6-solid:spinner"
@@ -124,7 +124,7 @@ const status = $derived<Status>(
         <div
             in:fade={{ duration: 150 }}
             out:fade={{ duration: 300 }}
-            class="flex items-center gap-1.5 text-xs text-muted-foreground"
+            class="text-muted-foreground flex items-center gap-1.5 text-xs"
         >
             <Icon icon="fa6-regular:circle-check" class="size-3 shrink-0" />
             <span>Saved</span>

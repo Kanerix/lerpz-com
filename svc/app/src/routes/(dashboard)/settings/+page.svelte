@@ -78,10 +78,10 @@ async function save(event: SubmitEvent) {
 <ScrollArea class="h-full" orientation="vertical">
     <div class="mx-auto flex w-full max-w-2xl flex-col gap-8 px-4 py-8">
         <header class="flex items-center gap-3">
-            <Icon icon="fa6-solid:gear" class="size-6 text-primary" />
+            <Icon icon="fa6-solid:gear" class="text-primary size-6" />
             <div class="flex flex-col gap-1">
                 <h1 class="text-2xl font-semibold tracking-tight">Settings</h1>
-                <p class="text-sm text-muted-foreground">
+                <p class="text-muted-foreground text-sm">
                     Manage your profile, appearance and notification
                     preferences.
                 </p>
@@ -92,7 +92,7 @@ async function save(event: SubmitEvent) {
             <!-- Profile -->
             <section class="flex flex-col gap-4">
                 <h2
-                    class="text-sm font-semibold uppercase tracking-wide text-muted-foreground"
+                    class="text-muted-foreground text-sm font-semibold tracking-wide uppercase"
                 >
                     Profile
                 </h2>
@@ -103,7 +103,7 @@ async function save(event: SubmitEvent) {
                         <span class="truncate text-sm font-medium"
                             >{account?.name}</span
                         >
-                        <span class="truncate text-xs text-muted-foreground"
+                        <span class="text-muted-foreground truncate text-xs"
                             >{account?.username}</span
                         >
                     </div>
@@ -117,7 +117,7 @@ async function save(event: SubmitEvent) {
                         disabled
                         readonly
                     />
-                    <p class="text-xs text-muted-foreground">
+                    <p class="text-muted-foreground text-xs">
                         Your profile is managed by your organisation and can't
                         be changed here.
                     </p>
@@ -128,11 +128,11 @@ async function save(event: SubmitEvent) {
             <section class="flex flex-col gap-4">
                 <div class="flex flex-col gap-1">
                     <h2
-                        class="text-sm font-semibold uppercase tracking-wide text-muted-foreground"
+                        class="text-muted-foreground text-sm font-semibold tracking-wide uppercase"
                     >
                         Appearance
                     </h2>
-                    <p class="text-xs text-muted-foreground">
+                    <p class="text-muted-foreground text-xs">
                         Choose how Lerpz looks. System follows your device
                         setting.
                     </p>
@@ -148,7 +148,7 @@ async function save(event: SubmitEvent) {
                         value={$userPrefersMode}
                         onchange={(event) =>
                             setTheme(event.currentTarget.value)}
-                        class="min-h-11 w-full rounded-lg border border-input bg-input/30 px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-ring sm:w-60"
+                        class="border-input bg-input/30 focus-visible:outline-ring min-h-11 w-full rounded-lg border px-3 py-2 text-sm focus-visible:outline-2 sm:w-60"
                     >
                         {#each themeOptions as option (option.value)}
                             <option value={option.value}>{option.label}</option>
@@ -160,7 +160,7 @@ async function save(event: SubmitEvent) {
             <!-- Notifications -->
             <section class="flex flex-col gap-4">
                 <h2
-                    class="text-sm font-semibold uppercase tracking-wide text-muted-foreground"
+                    class="text-muted-foreground text-sm font-semibold tracking-wide uppercase"
                 >
                     Notifications
                 </h2>
@@ -177,7 +177,7 @@ async function save(event: SubmitEvent) {
                                 >
                                 <span
                                     id={`notification-${item.id}-description`}
-                                    class="text-xs text-muted-foreground"
+                                    class="text-muted-foreground text-xs"
                                     >{item.description}</span
                                 >
                             </span>
@@ -205,16 +205,16 @@ async function save(event: SubmitEvent) {
             <!-- Danger zone -->
             <section class="flex flex-col gap-4">
                 <h2
-                    class="text-sm font-semibold uppercase tracking-wide text-muted-foreground"
+                    class="text-muted-foreground text-sm font-semibold tracking-wide uppercase"
                 >
                     Account
                 </h2>
                 <div
-                    class="flex flex-col gap-3 rounded-xl border border-destructive/40 p-4 sm:flex-row sm:items-center sm:justify-between"
+                    class="border-destructive/40 flex flex-col gap-3 rounded-xl border p-4 sm:flex-row sm:items-center sm:justify-between"
                 >
                     <div class="flex flex-col gap-0.5">
                         <span class="text-sm font-medium">Sign out</span>
-                        <span class="text-xs text-muted-foreground">
+                        <span class="text-muted-foreground text-xs">
                             End your session on this device.
                         </span>
                     </div>

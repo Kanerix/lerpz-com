@@ -38,7 +38,7 @@ const tools = [
 
 <section
     id="tools"
-    class="reveal flex scroll-mt-24 flex-col gap-10 border-t border-border py-16 md:py-24"
+    class="reveal border-border flex scroll-mt-24 flex-col gap-10 border-t py-16 md:py-24"
 >
     <div class="grid gap-6 md:grid-cols-2 md:items-end">
         <div class="flex flex-col gap-4">
@@ -48,7 +48,7 @@ const tools = [
             </h2>
         </div>
         <p
-            class="max-w-md text-base leading-relaxed text-muted-foreground md:justify-self-end"
+            class="text-muted-foreground max-w-md text-base leading-relaxed md:justify-self-end"
         >
             The same tools and models for everyone in your organisation. Choose
             a starting point and make something of your own.
@@ -57,7 +57,7 @@ const tools = [
     <div class="grid gap-5 md:grid-cols-3">
         {#each tools as tool (tool.name)}
             <Card
-                class="surface-interactive overflow-hidden rounded-2xl bg-card"
+                class="surface-interactive bg-card overflow-hidden rounded-2xl"
             >
                 <CardContent class="flex flex-1 flex-col gap-5 p-6">
                     <div class="flex items-center justify-between gap-3">
@@ -73,7 +73,7 @@ const tools = [
                         {tool.title}
                     </h3>
                     <p
-                        class="flex-1 text-sm leading-relaxed text-muted-foreground"
+                        class="text-muted-foreground flex-1 text-sm leading-relaxed"
                     >
                         {tool.description}
                     </p>
@@ -90,11 +90,11 @@ const tools = [
         {/each}
     </div>
     <div
-        class="flex flex-col justify-between gap-4 border-y border-border py-6 sm:flex-row sm:items-center"
+        class="border-border flex flex-col justify-between gap-4 border-y py-6 sm:flex-row sm:items-center"
     >
         <div class="flex flex-col gap-1">
             <h3 class="text-base font-medium">Already have an image?</h3>
-            <p class="text-sm text-muted-foreground">
+            <p class="text-muted-foreground text-sm">
                 Ask questions about it with image analysis.
             </p>
         </div>

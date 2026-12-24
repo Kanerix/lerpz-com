@@ -52,10 +52,10 @@ async function refresh() {
                 <Button href="/ai/agents/sessions" variant="ghost" size="sm"
                     >Back to agents</Button
                 >
-                <h1 class="break-all text-2xl font-semibold tracking-tight">
+                <h1 class="text-2xl font-semibold tracking-tight break-all">
                     {runtime?.name || agent}
                 </h1>
-                <p class="text-sm text-muted-foreground">Your private agent.</p>
+                <p class="text-muted-foreground text-sm">Your private agent.</p>
             </div>
             <Button
                 variant="outline"
@@ -67,7 +67,7 @@ async function refresh() {
         </header>
 
         {#if !enabled}
-            <p role="status" class="text-sm text-muted-foreground">
+            <p role="status" class="text-muted-foreground text-sm">
                 Sign in to view this agent.
             </p>
         {:else}
@@ -88,12 +88,12 @@ async function refresh() {
                 </div>
             {/if}
             {#if query.isPending}
-                <p role="status" class="text-sm text-muted-foreground">
+                <p role="status" class="text-muted-foreground text-sm">
                     Loading agent…
                 </p>
             {:else if runtime}
                 <section
-                    class="flex flex-col gap-4 border-t border-border pt-6"
+                    class="border-border flex flex-col gap-4 border-t pt-6"
                 >
                     <div class="flex flex-wrap items-center gap-3">
                         <h2>Agent</h2>

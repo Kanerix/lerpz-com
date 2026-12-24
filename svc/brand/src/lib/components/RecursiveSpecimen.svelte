@@ -50,10 +50,10 @@ function resetAxes() {
 
 <section
     aria-labelledby="specimen-title"
-    class="type-lab min-w-0 rounded-2xl border border-border bg-card"
+    class="type-lab border-border bg-card min-w-0 rounded-2xl border"
 >
     <div
-        class="flex min-w-0 max-w-full flex-wrap items-center justify-between gap-4 border-b border-border px-6 py-4 sm:px-8"
+        class="border-border flex max-w-full min-w-0 flex-wrap items-center justify-between gap-4 border-b px-6 py-4 sm:px-8"
     >
         <h3 class="section-label" id="specimen-title">
             Recursive / Type playground
@@ -61,19 +61,19 @@ function resetAxes() {
         <Button
             variant="ghost"
             size="sm"
-            class="min-h-11 min-w-0 max-w-full h-auto flex-wrap whitespace-normal wrap-anywhere"
+            class="h-auto min-h-11 max-w-full min-w-0 flex-wrap wrap-anywhere whitespace-normal"
             onclick={resetAxes}
             >Reset specimen</Button
         >
     </div>
     <div
-        class="grid grid-cols-1 min-w-0 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]"
+        class="grid min-w-0 grid-cols-1 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]"
     >
         <div class="flex min-w-0 flex-col justify-between gap-6 p-4 sm:p-8">
             <div
                 role="group"
                 aria-label="Typeface presets"
-                class="flex min-w-0 max-w-full flex-wrap gap-2"
+                class="flex max-w-full min-w-0 flex-wrap gap-2"
             >
                 {#each presets as preset}
                     <Button
@@ -85,7 +85,7 @@ function resetAxes() {
                             ? "secondary"
                             : "ghost"}
                         size="sm"
-                        class="min-h-11 min-w-0 max-w-full h-auto flex-wrap whitespace-normal wrap-anywhere"
+                        class="h-auto min-h-11 max-w-full min-w-0 flex-wrap wrap-anywhere whitespace-normal"
                         aria-pressed={weight === preset.weight &&
                             mono === preset.mono &&
                             casual === preset.casual &&
@@ -117,13 +117,13 @@ function resetAxes() {
                     maxlength="100"
                     bind:value={text}
                     aria-controls="recursive-preview"
-                    class="min-w-0 max-w-full w-full rounded-lg border border-input bg-background px-4 py-3 text-base text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                    class="border-input bg-background text-foreground focus-visible:outline-ring w-full max-w-full min-w-0 rounded-lg border px-4 py-3 text-base focus-visible:outline-2 focus-visible:outline-offset-2"
                 >
             </div>
         </div>
         <fieldset
             aria-describedby="specimen-help"
-            class="flex min-w-0 flex-col gap-4 border-t border-border bg-muted/40 p-4 sm:p-8 lg:border-t-0 lg:border-l"
+            class="border-border bg-muted/40 flex min-w-0 flex-col gap-4 border-t p-4 sm:p-8 lg:border-t-0 lg:border-l"
         >
             <legend class="sr-only">Adjust the Recursive font axes</legend>
             <p class="section-label">Five axes. One family.</p>
@@ -133,7 +133,7 @@ function resetAxes() {
                     class="flex flex-wrap justify-between gap-3 text-sm"
                     ><span
                         >Weight
-                        <code class="text-xs text-muted-foreground"
+                        <code class="text-muted-foreground text-xs"
                             >wght</code
                         ></span
                     ><span aria-hidden="true" class="recursive-mono"
@@ -148,7 +148,7 @@ function resetAxes() {
                     step="10"
                     bind:value={weight}
                     aria-controls="recursive-preview"
-                    class="min-h-11 w-full cursor-pointer accent-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                    class="accent-primary focus-visible:outline-ring min-h-11 w-full cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4"
                 >
             </div>
             <div class="flex flex-col gap-3">
@@ -157,7 +157,7 @@ function resetAxes() {
                     class="flex flex-wrap justify-between gap-3 text-sm"
                     ><span
                         >Monospace
-                        <code class="text-xs text-muted-foreground"
+                        <code class="text-muted-foreground text-xs"
                             >MONO</code
                         ></span
                     ><span aria-hidden="true" class="recursive-mono"
@@ -172,7 +172,7 @@ function resetAxes() {
                     step="0.01"
                     bind:value={mono}
                     aria-controls="recursive-preview"
-                    class="min-h-11 w-full cursor-pointer accent-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                    class="accent-primary focus-visible:outline-ring min-h-11 w-full cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4"
                 >
             </div>
             <div class="flex flex-col gap-3">
@@ -181,7 +181,7 @@ function resetAxes() {
                     class="flex flex-wrap justify-between gap-3 text-sm"
                     ><span
                         >Casual
-                        <code class="text-xs text-muted-foreground"
+                        <code class="text-muted-foreground text-xs"
                             >CASL</code
                         ></span
                     ><span aria-hidden="true" class="recursive-mono"
@@ -196,7 +196,7 @@ function resetAxes() {
                     step="0.01"
                     bind:value={casual}
                     aria-controls="recursive-preview"
-                    class="min-h-11 w-full cursor-pointer accent-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                    class="accent-primary focus-visible:outline-ring min-h-11 w-full cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4"
                 >
             </div>
             <div class="flex flex-col gap-3">
@@ -205,7 +205,7 @@ function resetAxes() {
                     class="flex flex-wrap justify-between gap-3 text-sm"
                     ><span
                         >Slant
-                        <code class="text-xs text-muted-foreground"
+                        <code class="text-muted-foreground text-xs"
                             >slnt</code
                         ></span
                     ><span aria-hidden="true" class="recursive-mono"
@@ -220,13 +220,13 @@ function resetAxes() {
                     step="1"
                     bind:value={slant}
                     aria-controls="recursive-preview"
-                    class="min-h-11 w-full cursor-pointer accent-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                    class="accent-primary focus-visible:outline-ring min-h-11 w-full cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4"
                 >
             </div>
             <div class="flex flex-col gap-3">
                 <label for="recursive-cursive" class="text-sm"
                     >Cursive
-                    <code class="text-xs text-muted-foreground"
+                    <code class="text-muted-foreground text-xs"
                         >CRSV</code
                     ></label
                 >
@@ -234,7 +234,7 @@ function resetAxes() {
                     id="recursive-cursive"
                     bind:value={cursive}
                     aria-controls="recursive-preview"
-                    class="min-w-0 max-w-full w-full rounded-lg border border-input bg-background px-3 py-3 text-base text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                    class="border-input bg-background text-foreground focus-visible:outline-ring w-full max-w-full min-w-0 rounded-lg border px-3 py-3 text-base focus-visible:outline-2 focus-visible:outline-offset-2"
                 >
                     <option value={0}>Roman forms</option>
                     <option value={0.5}>Automatic with slant</option>
@@ -243,7 +243,7 @@ function resetAxes() {
             </div>
             <p
                 id="specimen-help"
-                class="text-sm leading-relaxed text-muted-foreground"
+                class="text-muted-foreground text-sm leading-relaxed"
             >
                 Choose a preset or adjust each axis. Only this specimen changes;
                 the page keeps its own typography.

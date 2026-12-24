@@ -35,14 +35,14 @@ const channels = [
     <div class="flex flex-col gap-5">
         <p class="section-label">Contact</p>
         <h1 class="display-title max-w-2xl">Let's talk.</h1>
-        <p class="max-w-2xl text-lg leading-relaxed text-muted-foreground">
+        <p class="text-muted-foreground max-w-2xl text-lg leading-relaxed">
             Have a question, a request, or feedback about Lerpz AI? Reach out
             and we'll get back to you as soon as we can.
         </p>
     </div>
     <div
         aria-hidden="true"
-        class="relative h-56 overflow-hidden rounded-3xl border border-border bg-card md:h-80"
+        class="border-border bg-card relative h-56 overflow-hidden rounded-3xl border md:h-80"
     >
         <ProductArtwork
             scene="signal-exchange"
@@ -52,22 +52,22 @@ const channels = [
 </section>
 
 <section
-    class="reveal grid grid-cols-1 gap-8 border-t border-border py-12 md:grid-cols-2 md:py-16"
+    class="reveal border-border grid grid-cols-1 gap-8 border-t py-12 md:grid-cols-2 md:py-16"
 >
     {#each channels as channel (channel.title)}
-        <div class="flex flex-col gap-4 border-t border-border py-6">
+        <div class="border-border flex flex-col gap-4 border-t py-6">
             <div
-                class="flex size-9 items-center justify-center rounded-lg bg-muted text-muted-foreground"
+                class="bg-muted text-muted-foreground flex size-9 items-center justify-center rounded-lg"
             >
                 <Icon icon={channel.icon} class="size-5" />
             </div>
             <h2 class="text-base font-semibold">{channel.title}</h2>
-            <p class="text-sm leading-relaxed text-muted-foreground">
+            <p class="text-muted-foreground text-sm leading-relaxed">
                 {channel.description}
             </p>
             <a
                 href={channel.href}
-                class="mt-1 inline-flex w-fit items-center gap-2 text-sm font-medium text-primary transition-opacity hover:opacity-80"
+                class="text-primary mt-1 inline-flex w-fit items-center gap-2 text-sm font-medium transition-opacity hover:opacity-80"
             >
                 {channel.actionLabel}
                 <Icon icon="fa6-solid:arrow-right" class="size-3" />
@@ -77,7 +77,7 @@ const channels = [
 </section>
 
 <section
-    class="reveal flex flex-col gap-5 rounded-3xl border border-border bg-card p-6 mb-16 md:flex-row md:items-center md:justify-between md:p-10"
+    class="reveal border-border bg-card mb-16 flex flex-col gap-5 rounded-3xl border p-6 md:flex-row md:items-center md:justify-between md:p-10"
 >
     <div class="flex flex-col gap-1">
         <h2 class="text-xl font-semibold tracking-tight">Prefer email?</h2>

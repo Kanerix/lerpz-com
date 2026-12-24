@@ -105,7 +105,7 @@ async function confirmDelete() {
                 <h1 class="text-2xl font-semibold tracking-tight">
                     Agent sessions
                 </h1>
-                <p class="text-sm text-muted-foreground">
+                <p class="text-muted-foreground text-sm">
                     View and manage your agents.
                 </p>
             </div>
@@ -119,7 +119,7 @@ async function confirmDelete() {
         </header>
 
         {#if !enabled}
-            <p class="text-sm text-muted-foreground" role="status">
+            <p class="text-muted-foreground text-sm" role="status">
                 Sign in to manage your agents.
             </p>
         {:else}
@@ -141,12 +141,12 @@ async function confirmDelete() {
             {/if}
 
             {#if query.isPending}
-                <p class="text-sm text-muted-foreground" role="status">
+                <p class="text-muted-foreground text-sm" role="status">
                     Loading agents…
                 </p>
             {:else if query.data && agents.length === 0}
                 <p
-                    class="border-t border-border py-8 text-sm text-muted-foreground"
+                    class="border-border text-muted-foreground border-t py-8 text-sm"
                 >
                     {query.isError
                         ? "The last fetched list contained no agents."
@@ -154,13 +154,13 @@ async function confirmDelete() {
                 </p>
             {:else if agents.length > 0}
                 <ul
-                    class="flex flex-col divide-y divide-border border-y border-border"
+                    class="divide-border border-border flex flex-col divide-y border-y"
                 >
                     {#each agents as agent (agent.name)}
                         <li class="flex min-w-0 flex-col gap-4 py-6">
                             <div class="flex flex-wrap items-center gap-2">
                                 <h2
-                                    class="min-w-0 break-all text-sm font-semibold"
+                                    class="min-w-0 text-sm font-semibold break-all"
                                 >
                                     {agent.name}
                                 </h2>

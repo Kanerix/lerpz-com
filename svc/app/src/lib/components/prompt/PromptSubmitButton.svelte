@@ -36,7 +36,7 @@ let {
         variant="secondary"
         size="icon"
         class={cn(
-            "size-10 shrink-0 rounded-full border border-border",
+            "border-border size-10 shrink-0 rounded-full border",
             className,
         )}
         onclick={onStop}

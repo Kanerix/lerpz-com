@@ -51,17 +51,17 @@ const mode = $derived(modes.find((item) => item.id === selected) ?? modes[0]);
 
 <section
     id="platform"
-    class="page-section flex scroll-mt-24 flex-col gap-8 border-t border-border md:gap-10"
+    class="page-section border-border flex scroll-mt-24 flex-col gap-8 border-t md:gap-10"
 >
     <div
         class="reveal grid min-w-0 grid-cols-1 gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-12"
     >
         <p class="section-label">01 / The possibilities</p>
-        <div class="flex min-w-0 max-w-2xl flex-col gap-5">
+        <div class="flex max-w-2xl min-w-0 flex-col gap-5">
             <h2 class="section-heading">
                 A thought. A picture. Something to build on.
             </h2>
-            <p class="max-w-xl text-lg leading-relaxed text-muted-foreground">
+            <p class="text-muted-foreground max-w-xl text-lg leading-relaxed">
                 Lerpz AI offers different ways to work with AI, with one place
                 to bring them together.
             </p>
@@ -69,19 +69,19 @@ const mode = $derived(modes.find((item) => item.id === selected) ?? modes[0]);
     </div>
 
     <div
-        class="reveal min-w-0 overflow-hidden rounded-2xl border border-border bg-card"
+        class="reveal border-border bg-card min-w-0 overflow-hidden rounded-2xl border"
     >
         <div
-            class="flex min-w-0 flex-col flex-wrap justify-between gap-5 border-b border-border px-5 py-5 sm:px-8 lg:flex-row lg:items-center"
+            class="border-border flex min-w-0 flex-col flex-wrap justify-between gap-5 border-b px-5 py-5 sm:px-8 lg:flex-row lg:items-center"
         >
             <div class="flex flex-col gap-1">
                 <span class="text-sm font-medium">Follow an idea</span>
-                <span class="recursive-mono text-xs text-muted-foreground"
+                <span class="recursive-mono text-muted-foreground text-xs"
                     >Interactive concept / sample content</span
                 >
             </div>
             <div
-                class="flex min-w-0 max-w-full flex-wrap gap-1"
+                class="flex max-w-full min-w-0 flex-wrap gap-1"
                 role="group"
                 aria-label="Choose a workspace example"
             >
@@ -92,7 +92,7 @@ const mode = $derived(modes.find((item) => item.id === selected) ?? modes[0]);
                         aria-controls="workspace-example"
                         onclick={() => (selected = item.id)}
                         class={cn(
-                            "surface-interactive inline-flex min-h-11 min-w-0 max-w-full items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+                            "surface-interactive focus-visible:outline-ring inline-flex min-h-11 max-w-full min-w-0 items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2",
                             selected === item.id
                                 ? "bg-foreground text-background"
                                 : "text-muted-foreground hover:bg-muted hover:text-foreground",
@@ -123,23 +123,23 @@ const mode = $derived(modes.find((item) => item.id === selected) ?? modes[0]);
                             {mode.title}
                         </h3>
                         <p
-                            class="max-w-md text-sm leading-relaxed text-muted-foreground"
+                            class="text-muted-foreground max-w-md text-sm leading-relaxed"
                         >
                             {mode.description}
                         </p>
                     </div>
                     <div
-                        class="flex flex-col gap-5 border-t border-border pt-6"
+                        class="border-border flex flex-col gap-5 border-t pt-6"
                     >
                         <div class="flex flex-col gap-2">
                             <span
-                                class="recursive-mono text-xs tracking-wider text-muted-foreground uppercase"
+                                class="recursive-mono text-muted-foreground text-xs tracking-wider uppercase"
                                 >Example prompt</span
                             >
                             <p class="max-w-sm text-sm">{mode.prompt}</p>
                         </div>
                         <div
-                            class="flex flex-col gap-2 border-l-2 border-foreground/20 pl-4"
+                            class="border-foreground/20 flex flex-col gap-2 border-l-2 pl-4"
                         >
                             <p
                                 class="text-lg leading-snug font-medium tracking-tight"
@@ -147,7 +147,7 @@ const mode = $derived(modes.find((item) => item.id === selected) ?? modes[0]);
                                 {mode.response}
                             </p>
                             <p
-                                class="text-sm leading-relaxed text-muted-foreground"
+                                class="text-muted-foreground text-sm leading-relaxed"
                             >
                                 {mode.detail}
                             </p>
@@ -155,7 +155,7 @@ const mode = $derived(modes.find((item) => item.id === selected) ?? modes[0]);
                     </div>
                 </div>
                 <figure
-                    class="example-art relative isolate flex min-h-80 min-w-0 flex-col wrap-anywhere justify-between overflow-hidden border-t border-border bg-muted/30 p-6 sm:min-h-96 sm:p-8 lg:border-t-0 lg:border-l"
+                    class="example-art border-border bg-muted/30 relative isolate flex min-h-80 min-w-0 flex-col justify-between overflow-hidden border-t p-6 wrap-anywhere sm:min-h-96 sm:p-8 lg:border-t-0 lg:border-l"
                 >
                     <CompanyArtwork
                         scene={mode.id}
@@ -174,7 +174,7 @@ const mode = $derived(modes.find((item) => item.id === selected) ?? modes[0]);
             {/key}
         </div>
         <p
-            class="border-t border-border px-5 py-4 text-xs leading-relaxed text-muted-foreground sm:px-8"
+            class="border-border text-muted-foreground border-t px-5 py-4 text-xs leading-relaxed sm:px-8"
         >
             This is an illustrated example, not a live product view. The artwork
             and sample text are not generated outputs.
@@ -182,19 +182,19 @@ const mode = $derived(modes.find((item) => item.id === selected) ?? modes[0]);
     </div>
 
     <div
-        class="reveal grid min-w-0 grid-cols-1 gap-6 border-y border-border py-8 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-12"
+        class="reveal border-border grid min-w-0 grid-cols-1 gap-6 border-y py-8 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-12"
     >
         <div class="flex min-w-0 items-center gap-3">
             <Icon
                 icon="fa6-solid:sliders"
-                class="size-4 text-muted-foreground"
+                class="text-muted-foreground size-4"
                 aria-hidden="true"
             />
             <h3 class="text-base font-medium tracking-tight">
                 One set of rules.
             </h3>
         </div>
-        <p class="max-w-2xl leading-relaxed text-muted-foreground">
+        <p class="text-muted-foreground max-w-2xl leading-relaxed">
             Decide who can use which models in one place. Give your organisation
             a shared workspace, without separate rules for every tool.
         </p>

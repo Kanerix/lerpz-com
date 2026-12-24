@@ -216,7 +216,7 @@ function handleEnter() {
                 variant="outline"
                 size="sm"
                 onclick={() => chatboxStore.followAgentHandler?.()}
-                class="pointer-events-auto rounded-full bg-background/90 shadow-lg backdrop-blur"
+                class="bg-background/90 pointer-events-auto rounded-full shadow-lg backdrop-blur"
             >
                 <Icon icon="fa6-solid:arrow-down" class="size-3.5" />
                 Follow agent
@@ -295,7 +295,7 @@ function handleEnter() {
                 <Button
                     variant="ghost"
                     onclick={() => selectStarter(starter.prompt)}
-                    class="min-h-9 w-full justify-start gap-3 px-2 py-2 text-left text-sm font-normal text-muted-foreground"
+                    class="text-muted-foreground min-h-9 w-full justify-start gap-3 px-2 py-2 text-left text-sm font-normal"
                 >
                     <Icon
                         icon={starter.icon}

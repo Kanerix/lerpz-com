@@ -48,7 +48,7 @@ const channels = [
     <div class="enter flex min-w-0 flex-col gap-5">
         <p class="section-label">01 / Get in touch</p>
         <h1 class="page-title">Contact Lerpz</h1>
-        <p class="max-w-lg text-lg leading-relaxed text-muted-foreground">
+        <p class="text-muted-foreground max-w-lg text-lg leading-relaxed">
             Got a question about Lerpz or Lerpz AI, or want to tell me
             something's broken? Send it over and I'll reply when I can.
         </p>
@@ -58,7 +58,7 @@ const channels = [
         >
     </div>
     <figure
-        class="enter relative isolate flex min-h-80 min-w-0 flex-col wrap-anywhere justify-between overflow-hidden rounded-2xl border border-border bg-card p-6 sm:min-h-96 sm:p-8"
+        class="enter border-border bg-card relative isolate flex min-h-80 min-w-0 flex-col justify-between overflow-hidden rounded-2xl border p-6 wrap-anywhere sm:min-h-96 sm:p-8"
     >
         <CompanyArtwork
             scene="contact"
@@ -78,9 +78,9 @@ const channels = [
     class="reveal grid grid-cols-1 gap-x-10 pb-12 md:grid-cols-3 md:pb-20"
 >
     {#each channels as channel, i (channel.title)}
-        <div class="flex min-w-0 flex-col gap-5 border-t border-border py-8">
+        <div class="border-border flex min-w-0 flex-col gap-5 border-t py-8">
             <div
-                class="flex items-center justify-between gap-4 text-muted-foreground"
+                class="text-muted-foreground flex items-center justify-between gap-4"
             >
                 <span class="recursive-mono text-xs"
                     >{String(i + 1).padStart(2, "0")}</span
@@ -90,14 +90,14 @@ const channels = [
             <h2 class="text-2xl font-semibold tracking-tight">
                 {channel.title}
             </h2>
-            <p class="text-sm leading-relaxed text-muted-foreground">
+            <p class="text-muted-foreground text-sm leading-relaxed">
                 {channel.description}
             </p>
             <a
                 href={channel.href}
                 target={channel.external ? "_blank" : undefined}
                 rel={channel.external ? "noopener noreferrer" : undefined}
-                class="inline-flex min-h-11 min-w-0 w-fit max-w-full items-center gap-2 wrap-anywhere rounded-sm text-sm font-medium text-foreground underline underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                class="text-foreground focus-visible:outline-ring inline-flex min-h-11 w-fit max-w-full min-w-0 items-center gap-2 rounded-sm text-sm font-medium wrap-anywhere underline underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-4"
             >
                 <span class="min-w-0">{channel.actionLabel}</span>
                 <Icon icon="fa6-solid:arrow-right" class="size-3" />
@@ -107,7 +107,7 @@ const channels = [
 </section>
 
 <section
-    class="page-section reveal flex min-w-0 flex-col flex-wrap gap-8 border-t border-border md:flex-row md:items-center md:justify-between"
+    class="page-section reveal border-border flex min-w-0 flex-col flex-wrap gap-8 border-t md:flex-row md:items-center md:justify-between"
 >
     <div class="flex min-w-0 flex-col gap-5">
         <p class="section-label">02 / Start a conversation</p>
@@ -116,7 +116,7 @@ const channels = [
             Send it to
             <a
                 href={mailto}
-                class="wrap-anywhere rounded-sm text-foreground underline underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                class="text-foreground focus-visible:outline-ring rounded-sm wrap-anywhere underline underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-4"
             >
                 {site.contactEmail}
             </a>

@@ -18,14 +18,14 @@ const open = $derived(userToggled ?? streaming);
 const contentId = `thinking-${Math.random().toString(36).slice(2)}`;
 </script>
 
-<div class="flex flex-col text-muted-foreground">
+<div class="text-muted-foreground flex flex-col">
     <Button
         variant="ghost"
         size="xs"
         onclick={() => (userToggled = !open)}
         aria-expanded={open}
         aria-controls={contentId}
-        class="grid w-fit grid-cols-[1.5rem_auto_1.5rem] gap-3 rounded-md px-0 font-medium text-muted-foreground"
+        class="text-muted-foreground grid w-fit grid-cols-[1.5rem_auto_1.5rem] gap-3 rounded-md px-0 font-medium"
     >
         <Icon icon="fa6-solid:lightbulb" class="size-3.5 justify-self-center" />
         <span>{streaming ? "Thinking…" : "View reasoning"}</span>
@@ -45,7 +45,7 @@ const contentId = `thinking-${Math.random().toString(36).slice(2)}`;
         >
             <div aria-hidden="true" class="flex justify-center">
                 <span
-                    class="w-0.5 translate-x-px self-stretch bg-border"
+                    class="bg-border w-0.5 translate-x-px self-stretch"
                 ></span>
             </div>
             <div class="min-w-0">

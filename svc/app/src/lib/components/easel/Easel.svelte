@@ -223,7 +223,7 @@ function handleInput(e: Event) {
             rows="1"
             class={cn(
                 "min-w-0 flex-1 resize-none rounded-none bg-transparent p-0 text-base",
-                "leading-relaxed placeholder:text-muted-foreground focus-visible:outline-hidden",
+                "placeholder:text-muted-foreground leading-relaxed focus-visible:outline-hidden",
                 "disabled:cursor-wait disabled:opacity-60",
             )}
         ></textarea>

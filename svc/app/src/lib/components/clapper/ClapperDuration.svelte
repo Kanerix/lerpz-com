@@ -30,7 +30,7 @@ const selected = $derived(resolveDuration(clapperStore.duration));
         )}
         aria-label={`Clip duration, ${selected.value}s`}
     >
-        <Icon icon="fa6-regular:clock" class="size-3.5 text-muted-foreground" />
+        <Icon icon="fa6-regular:clock" class="text-muted-foreground size-3.5" />
         <span>{selected.value}s</span>
         <Icon icon="fa6-solid:angle-up" class="size-4 opacity-60" />
     </DropdownMenuTrigger>
@@ -44,13 +44,13 @@ const selected = $derived(resolveDuration(clapperStore.duration));
             >
                 <Icon
                     icon="fa6-regular:clock"
-                    class="size-3.5 text-muted-foreground"
+                    class="text-muted-foreground size-3.5"
                 />
                 <span class="grow font-medium">{duration.label}</span>
                 {#if isSelected}
                     <Icon
                         icon="fa6-solid:check"
-                        class="size-4 shrink-0 text-primary"
+                        class="text-primary size-4 shrink-0"
                     />
                 {/if}
             </DropdownMenuItem>

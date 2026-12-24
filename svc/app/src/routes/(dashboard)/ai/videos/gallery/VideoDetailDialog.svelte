@@ -120,7 +120,7 @@ function handleOpenChange(details: { open: boolean }) {
                 <div class="flex min-w-0 flex-col md:flex-row">
                     <!-- Video -->
                     <div
-                        class="relative flex min-h-64 flex-1 items-center justify-center overflow-hidden bg-linear-to-b from-muted/30 to-muted/60 p-4"
+                        class="from-muted/30 to-muted/60 relative flex min-h-64 flex-1 items-center justify-center overflow-hidden bg-linear-to-b p-4"
                     >
                         {#key video.id}
                             <!-- svelte-ignore a11y_media_has_caption -->
@@ -147,19 +147,19 @@ function handleOpenChange(details: { open: boolean }) {
                                 {#key video.title}
                                     <div in:fade|global={{ duration: 250 }}>
                                         <DialogTitle
-                                            class="break-words text-base"
+                                            class="text-base break-words"
                                         >
                                             {video.title || "Untitled"}
                                         </DialogTitle>
                                     </div>
                                 {/key}
-                                <p class="text-xs text-muted-foreground">
+                                <p class="text-muted-foreground text-xs">
                                     Video details
                                 </p>
                             </div>
                             <DialogClose
                                 aria-label="Close"
-                                class="-mr-1 -mt-1 flex size-8 pointer-coarse:size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                                class="text-muted-foreground hover:bg-muted hover:text-foreground -mt-1 -mr-1 flex size-8 shrink-0 items-center justify-center rounded-full transition-colors pointer-coarse:size-11"
                             >
                                 <Icon icon="fa6-solid:xmark" class="size-4" />
                             </DialogClose>
@@ -176,13 +176,13 @@ function handleOpenChange(details: { open: boolean }) {
                                 }}
                             >
                                 <span
-                                    class="text-xs font-medium text-muted-foreground"
+                                    class="text-muted-foreground text-xs font-medium"
                                 >
                                     Prompt
                                 </span>
                                 <div class="max-h-48 overflow-y-auto">
                                     <p
-                                        class="break-words pr-3 pb-1 text-sm leading-relaxed"
+                                        class="pr-3 pb-1 text-sm leading-relaxed break-words"
                                     >
                                         {video.prompt}
                                     </p>
@@ -252,7 +252,7 @@ function handleOpenChange(details: { open: boolean }) {
                         class="hidden w-48 shrink-0 flex-col overflow-hidden border-l lg:flex"
                     >
                         <p
-                            class="px-4 pt-4 pb-2 text-xs font-medium text-muted-foreground"
+                            class="text-muted-foreground px-4 pt-4 pb-2 text-xs font-medium"
                         >
                             More videos
                         </p>
@@ -265,11 +265,11 @@ function handleOpenChange(details: { open: boolean }) {
                                         />
                                     {/each}
                                 {:else if nearbyQuery.isError}
-                                    <p class="text-xs text-destructive">
+                                    <p class="text-destructive text-xs">
                                         Failed to load more videos.
                                     </p>
                                 {:else if nearbyVideos.length === 0}
-                                    <p class="text-xs text-muted-foreground">
+                                    <p class="text-muted-foreground text-xs">
                                         No more videos to show.
                                     </p>
                                 {:else}
@@ -279,7 +279,7 @@ function handleOpenChange(details: { open: boolean }) {
                                             onclick={() =>
                                                 onSelectVideo?.(item)}
                                             title={item.title ?? item.prompt}
-                                            class="group relative overflow-hidden rounded-lg border border-border bg-muted/30 outline-none transition hover:border-primary/50 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                                            class="group border-border bg-muted/30 hover:border-primary/50 focus-visible:outline-ring relative overflow-hidden rounded-lg border transition outline-none hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2"
                                             in:fly|global={{
                                                 y: 12,
                                                 duration: 300,

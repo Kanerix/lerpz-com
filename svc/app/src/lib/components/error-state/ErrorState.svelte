@@ -41,7 +41,7 @@ let {
 >
     <div
         class={cn(
-            "flex items-center justify-center rounded-full bg-destructive/10 text-destructive",
+            "bg-destructive/10 text-destructive flex items-center justify-center rounded-full",
             compact ? "size-9" : "size-11",
         )}
     >

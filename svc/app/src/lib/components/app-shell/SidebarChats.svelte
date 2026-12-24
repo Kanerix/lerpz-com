@@ -158,7 +158,7 @@ const groups = $derived.by(() => {
 {:else if query.isError && !query.data}
     <SidebarGroup>
         <SidebarGroupLabel
-            class="text-xs font-medium tracking-[0.12em] text-sidebar-foreground uppercase"
+            class="text-sidebar-foreground text-xs font-medium tracking-[0.12em] uppercase"
             >Recent chats</SidebarGroupLabel
         >
         <SidebarGroupContent>
@@ -175,19 +175,19 @@ const groups = $derived.by(() => {
 {:else if (query.data?.length ?? 0) === 0}
     <SidebarGroup>
         <SidebarGroupLabel
-            class="text-xs font-medium tracking-[0.12em] text-sidebar-foreground uppercase"
+            class="text-sidebar-foreground text-xs font-medium tracking-[0.12em] uppercase"
             >Recent chats</SidebarGroupLabel
         >
         <SidebarGroupContent>
             <div class="flex flex-col gap-2 px-2.5 py-4">
                 <Icon
                     icon="fa6-regular:message"
-                    class="size-5 text-sidebar-foreground/35"
+                    class="text-sidebar-foreground/35 size-5"
                 />
-                <p class="text-xs font-medium text-sidebar-foreground">
+                <p class="text-sidebar-foreground text-xs font-medium">
                     A fresh start.
                 </p>
-                <p class="text-xs leading-relaxed text-sidebar-foreground">
+                <p class="text-sidebar-foreground text-xs leading-relaxed">
                     Your conversations will appear here. Start with a new chat.
                 </p>
             </div>
@@ -197,7 +197,7 @@ const groups = $derived.by(() => {
     {#each groups as [label, items], gi}
         <SidebarGroup>
             <SidebarGroupLabel
-                class="px-3 text-xs font-medium tracking-wide text-muted-foreground uppercase"
+                class="text-muted-foreground px-3 text-xs font-medium tracking-wide uppercase"
                 >{label}</SidebarGroupLabel
             >
             <SidebarGroupContent>
@@ -221,11 +221,11 @@ const groups = $derived.by(() => {
                                         ? "page"
                                         : undefined}
                                     title={conv.title ?? "Untitled"}
-                                    class="h-10 gap-3 rounded-lg px-3 py-2 pr-9 text-xs text-sidebar-foreground data-[active=true]:bg-sidebar-accent data-[active=true]:text-sidebar-accent-foreground group-data-[state=collapsed]:justify-start"
+                                    class="text-sidebar-foreground data-[active=true]:bg-sidebar-accent data-[active=true]:text-sidebar-accent-foreground h-10 gap-3 rounded-lg px-3 py-2 pr-9 text-xs group-data-[state=collapsed]:justify-start"
                                 >
                                     <Icon
                                         icon="fa6-regular:message"
-                                        class="size-3 shrink-0 text-muted-foreground"
+                                        class="text-muted-foreground size-3 shrink-0"
                                     />
                                     <span class="min-w-0 truncate"
                                         >{conv.title ?? "Untitled"}</span
@@ -240,7 +240,7 @@ const groups = $derived.by(() => {
                                 <DropdownMenuTrigger
                                     data-sidebar="menu-action"
                                     aria-label={`Options for ${conv.title ?? "Untitled chat"}`}
-                                    class="chat-options absolute right-1.5 top-1/2 flex size-7 -translate-y-1/2 items-center justify-center rounded-md text-sidebar-foreground/60 opacity-0 outline-none transition-opacity hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-sidebar-ring group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 data-[state=open]:opacity-100"
+                                    class="chat-options text-sidebar-foreground/60 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-sidebar-ring absolute top-1/2 right-1.5 flex size-7 -translate-y-1/2 items-center justify-center rounded-md opacity-0 transition-opacity outline-none group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 data-[state=open]:opacity-100"
                                 >
                                     {#if isPending}
                                         <Icon

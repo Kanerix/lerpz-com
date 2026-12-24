@@ -52,7 +52,7 @@ const avatarFallback = $derived(
             sideOffset={4}
         >
             <DropdownMenuTrigger
-                class="flex h-14 min-h-14 w-full items-center gap-3 overflow-hidden rounded-none border-0 bg-transparent px-3 py-2.5 text-sidebar-foreground outline-none transition-[background-color,padding] duration-200 hover:bg-sidebar-accent focus-visible:ring-2 focus-visible:ring-sidebar-ring data-[state=open]:bg-sidebar-accent motion-reduce:transition-none group-data-[state=collapsed]:px-3.5"
+                class="text-sidebar-foreground hover:bg-sidebar-accent focus-visible:ring-sidebar-ring data-[state=open]:bg-sidebar-accent flex h-14 min-h-14 w-full items-center gap-3 overflow-hidden rounded-none border-0 bg-transparent px-3 py-2.5 transition-[background-color,padding] duration-200 outline-none group-data-[state=collapsed]:px-3.5 focus-visible:ring-2 motion-reduce:transition-none"
             >
                 <Avatar class="size-6 shrink-0 pointer-coarse:size-9">
                     <AvatarImage
@@ -67,7 +67,7 @@ const avatarFallback = $derived(
                     class="grid w-[calc(var(--sidebar-width)-5.25rem)] shrink-0 gap-0.5 text-left text-xs leading-tight pointer-coarse:w-[calc(var(--sidebar-width)-6rem)]"
                 >
                     <span class="truncate font-medium">{account?.name}</span>
-                    <span class="truncate text-xs text-muted-foreground"
+                    <span class="text-muted-foreground truncate text-xs"
                         >{account?.username}</span
                     >
                 </div>
@@ -75,7 +75,7 @@ const avatarFallback = $derived(
                 <span data-sidebar-details class="shrink-0">
                     <Icon
                         icon="fa6-solid:angles-up-down"
-                        class="size-3 text-sidebar-foreground/50"
+                        class="text-sidebar-foreground/50 size-3"
                         aria-hidden="true"
                     />
                 </span>
@@ -87,7 +87,7 @@ const avatarFallback = $derived(
                     <DropdownMenuLabel class="p-0 font-normal">
                         <div class="flex flex-col gap-3 px-3 py-3">
                             <span
-                                class="text-xs font-medium tracking-[0.12em] text-muted-foreground uppercase"
+                                class="text-muted-foreground text-xs font-medium tracking-[0.12em] uppercase"
                                 >Signed in</span
                             >
                             <div
@@ -109,7 +109,7 @@ const avatarFallback = $derived(
                                         >{account?.name}</span
                                     >
                                     <span
-                                        class="truncate text-xs text-muted-foreground"
+                                        class="text-muted-foreground truncate text-xs"
                                         >{account?.username}</span
                                     >
                                 </div>

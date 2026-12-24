@@ -69,10 +69,10 @@ function handleSelect(notification: AppNotification) {
             ? `Notifications, ${unreadCount} unread`
             : "Notifications"}
     >
-        <Icon icon="fa6-regular:bell" class="size-4 text-muted-foreground" />
+        <Icon icon="fa6-regular:bell" class="text-muted-foreground size-4" />
         {#if unreadCount > 0}
             <span
-                class="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-semibold leading-none text-primary-foreground"
+                class="bg-primary text-primary-foreground absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[10px] leading-none font-semibold"
             >
                 {badgeLabel}
             </span>
@@ -81,16 +81,16 @@ function handleSelect(notification: AppNotification) {
 
     <PopoverPositioner>
         <PopoverContent
-            class="flex w-90 max-h-[calc(100svh-2rem)] max-w-[calc(100vw-2rem)] flex-col overflow-y-auto rounded-2xl p-0"
+            class="flex max-h-[calc(100svh-2rem)] w-90 max-w-[calc(100vw-2rem)] flex-col overflow-y-auto rounded-2xl p-0"
         >
             <div
-                class="flex flex-wrap items-center justify-between gap-2 border-b bg-muted/30 px-5 py-4"
+                class="bg-muted/30 flex flex-wrap items-center justify-between gap-2 border-b px-5 py-4"
             >
                 <div class="flex flex-col gap-0.5">
                     <span class="text-sm font-semibold tracking-tight"
                         >Notifications</span
                     >
-                    <span class="text-xs text-muted-foreground"
+                    <span class="text-muted-foreground text-xs"
                         >{unreadCount > 0
                             ? `${unreadCount} unread ${unreadCount === 1 ? "update" : "updates"}`
                             : "Your workspace updates"}</span
@@ -99,7 +99,7 @@ function handleSelect(notification: AppNotification) {
                 {#if unreadCount > 0}
                     <button
                         type="button"
-                        class="pointer-coarse:min-h-11 rounded-md px-2 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+                        class="text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-ring rounded-md px-2 py-1 text-xs font-medium transition-colors focus-visible:outline-2 pointer-coarse:min-h-11"
                         onclick={() => notificationStore.markAllRead()}
                     >
                         Mark all read
@@ -112,17 +112,17 @@ function handleSelect(notification: AppNotification) {
                     class="flex flex-col items-center gap-3 px-6 py-12 text-center"
                 >
                     <span
-                        class="flex size-12 items-center justify-center rounded-2xl border border-border bg-muted/50"
+                        class="border-border bg-muted/50 flex size-12 items-center justify-center rounded-2xl border"
                     >
                         <Icon
                             icon="fa6-regular:bell"
-                            class="size-5 text-muted-foreground"
+                            class="text-muted-foreground size-5"
                         />
                     </span>
                     <div class="flex flex-col gap-1">
                         <p class="text-sm font-medium">You're all caught up.</p>
                         <p
-                            class="max-w-56 text-xs leading-relaxed text-muted-foreground"
+                            class="text-muted-foreground max-w-56 text-xs leading-relaxed"
                         >
                             Updates from your workspace will appear here.
                         </p>
@@ -137,12 +137,12 @@ function handleSelect(notification: AppNotification) {
                                     type="button"
                                     onclick={() => handleSelect(item)}
                                     class={cn(
-                                        "flex w-full items-start gap-3 px-5 py-4 text-left outline-none transition-colors hover:bg-accent/50 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
+                                        "hover:bg-accent/50 focus-visible:ring-ring flex w-full items-start gap-3 px-5 py-4 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-inset",
                                         !item.read && "bg-accent/30",
                                     )}
                                 >
                                     <span
-                                        class="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground"
+                                        class="bg-muted text-muted-foreground mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full"
                                     >
                                         <Icon
                                             icon={item.icon ?? "fa6-solid:bell"}
@@ -154,24 +154,24 @@ function handleSelect(notification: AppNotification) {
                                     >
                                         <span class="flex items-center gap-2">
                                             <span
-                                                class="break-words text-sm font-medium"
+                                                class="text-sm font-medium break-words"
                                                 >{item.title}</span
                                             >
                                             {#if !item.read}
                                                 <span
-                                                    class="size-2 shrink-0 rounded-full bg-primary"
+                                                    class="bg-primary size-2 shrink-0 rounded-full"
                                                     aria-label="Unread"
                                                 ></span>
                                             {/if}
                                         </span>
                                         {#if item.body}
                                             <span
-                                                class="break-words text-xs leading-relaxed text-muted-foreground"
+                                                class="text-muted-foreground text-xs leading-relaxed break-words"
                                                 >{item.body}</span
                                             >
                                         {/if}
                                         <span
-                                            class="text-xs text-muted-foreground"
+                                            class="text-muted-foreground text-xs"
                                         >
                                             {formatRelative(item.createdAt)}
                                         </span>

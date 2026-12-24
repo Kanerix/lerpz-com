@@ -50,13 +50,13 @@ const messages = $derived(
 </script>
 
 {#if !isLive && query.isLoading}
-    <div class="mx-auto max-w-200 flex flex-col gap-4 pt-4 pb-8 px-4">
+    <div class="mx-auto flex max-w-200 flex-col gap-4 px-4 pt-4 pb-8">
         <div class="flex justify-end gap-3">
             <Skeleton class="h-10 w-56 rounded-2xl rounded-br-md" />
-            <Skeleton class="size-7 rounded-full shrink-0 mt-1" />
+            <Skeleton class="mt-1 size-7 shrink-0 rounded-full" />
         </div>
         <div class="flex justify-start gap-3">
-            <Skeleton class="size-7 rounded-full shrink-0 mt-1" />
+            <Skeleton class="mt-1 size-7 shrink-0 rounded-full" />
             <Skeleton class="h-24 w-80 rounded-2xl rounded-bl-md" />
         </div>
     </div>

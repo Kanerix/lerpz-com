@@ -95,7 +95,7 @@ const sections: AdminSection[] = [
             <header class="flex items-center gap-3">
                 <Icon
                     icon="fa6-solid:shield-halved"
-                    class="size-6 text-primary"
+                    class="text-primary size-6"
                 />
                 <div class="flex flex-1 items-center gap-2">
                     <h1 class="text-2xl font-semibold tracking-tight">Admin</h1>
@@ -103,9 +103,9 @@ const sections: AdminSection[] = [
                 </div>
             </header>
 
-            <p class="text-sm text-muted-foreground">
+            <p class="text-muted-foreground text-sm">
                 Signed in as
-                <span class="font-medium text-foreground"
+                <span class="text-foreground font-medium"
                     >{msalStore.activeAccount?.name}</span
                 >. These tools are only visible to accounts with the Lerpz.Admin
                 role.
@@ -117,7 +117,7 @@ const sections: AdminSection[] = [
                         <div class="flex items-center gap-2">
                             <Icon
                                 icon="fa6-solid:database"
-                                class="size-4 text-muted-foreground"
+                                class="text-muted-foreground size-4"
                             />
                             <CardTitle>Models</CardTitle>
                         </div>
@@ -127,7 +127,7 @@ const sections: AdminSection[] = [
                         >
                     </CardHeader>
                     <CardContent class="mt-auto flex flex-col gap-3">
-                        <p class="text-sm text-muted-foreground">
+                        <p class="text-muted-foreground text-sm">
                             Database-only models are kept.
                         </p>
                         <Button
@@ -160,7 +160,7 @@ const sections: AdminSection[] = [
                             <div class="flex items-center gap-2">
                                 <Icon
                                     icon={section.icon}
-                                    class="size-4 text-muted-foreground"
+                                    class="text-muted-foreground size-4"
                                 />
                                 <CardTitle>{section.title}</CardTitle>
                             </div>
@@ -169,7 +169,7 @@ const sections: AdminSection[] = [
                             >
                         </CardHeader>
                         <CardContent
-                            class="mt-auto text-sm text-muted-foreground"
+                            class="text-muted-foreground mt-auto text-sm"
                             >Not built yet.</CardContent
                         >
                     </Card>

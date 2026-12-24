@@ -14,15 +14,15 @@ const backgrounds = [
 
 <figure
     aria-labelledby="logo-caption"
-    class="min-w-0 rounded-2xl border border-border bg-card"
+    class="border-border bg-card min-w-0 rounded-2xl border"
 >
     <div
-        class="flex min-w-0 max-w-full flex-wrap items-center justify-between gap-4 border-b border-border p-4 sm:px-6"
+        class="border-border flex max-w-full min-w-0 flex-wrap items-center justify-between gap-4 border-b p-4 sm:px-6"
     >
         <div
             role="group"
             aria-label="Logo specimen background"
-            class="flex min-w-0 max-w-full flex-wrap gap-1"
+            class="flex max-w-full min-w-0 flex-wrap gap-1"
         >
             {#each backgrounds as option}
                 <Button
@@ -30,14 +30,14 @@ const backgrounds = [
                         ? "secondary"
                         : "ghost"}
                     size="sm"
-                    class="min-h-11 min-w-0 max-w-full h-auto flex-wrap whitespace-normal wrap-anywhere"
+                    class="h-auto min-h-11 max-w-full min-w-0 flex-wrap wrap-anywhere whitespace-normal"
                     aria-pressed={background === option.token}
                     onclick={() => {
                         background = option.token;
                     }}
                 >
                     <span
-                        class="size-3 rounded-full border border-border"
+                        class="border-border size-3 rounded-full border"
                         style:background-color={`var(--${option.token})`}
                         aria-hidden="true"
                     ></span>
@@ -48,7 +48,7 @@ const backgrounds = [
         <Button
             variant="ghost"
             size="sm"
-            class="min-h-11 min-w-0 max-w-full h-auto flex-wrap whitespace-normal wrap-anywhere"
+            class="h-auto min-h-11 max-w-full min-w-0 flex-wrap wrap-anywhere whitespace-normal"
             aria-pressed={showClearSpace}
             onclick={() => {
                 showClearSpace = !showClearSpace;
@@ -69,7 +69,7 @@ const backgrounds = [
             <img
                 src={asset("/lerpz.svg")}
                 alt="Original Lerpz logo, unmodified"
-                class="size-32 min-w-0 max-w-full object-contain sm:size-40"
+                class="size-32 max-w-full min-w-0 object-contain sm:size-40"
                 width="160"
                 height="160"
                 loading="lazy"
@@ -78,7 +78,7 @@ const backgrounds = [
     </div>
     <figcaption
         id="logo-caption"
-        class="flex flex-wrap justify-between gap-3 border-t border-border px-6 py-4 text-sm text-muted-foreground"
+        class="border-border text-muted-foreground flex flex-wrap justify-between gap-3 border-t px-6 py-4 text-sm"
     >
         <span class="recursive-mono">Original symbol / SVG</span>
         <span>Guides illustrate breathing room, not part of the logo.</span>

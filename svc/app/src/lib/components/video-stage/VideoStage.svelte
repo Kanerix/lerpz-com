@@ -105,19 +105,19 @@ const showProgress = $derived(isLoading && !isBackgrounded);
             <!-- Generating: aspect-correct shimmer with progress affordances. -->
             <div
                 in:scale={{ duration: 200, start: 0.98 }}
-                class="stage-frame relative m-auto flex shrink-0 flex-col items-center justify-center gap-4 rounded-2xl border bg-muted/40 p-4 shadow-lg"
+                class="stage-frame bg-muted/40 relative m-auto flex shrink-0 flex-col items-center justify-center gap-4 rounded-2xl border p-4 shadow-lg"
                 style="--ar-w:{ratio.w};--ar-h:{ratio.h}"
             >
                 <div
                     class="shimmer pointer-events-none absolute inset-0 rounded-2xl"
                 ></div>
                 <div
-                    class="relative flex size-14 shrink-0 items-center justify-center rounded-full bg-background/70 text-primary shadow-sm backdrop-blur"
+                    class="bg-background/70 text-primary relative flex size-14 shrink-0 items-center justify-center rounded-full shadow-sm backdrop-blur"
                 >
                     <Icon icon="fa6-solid:film" class="size-6" />
                     <Icon
                         icon="fa6-solid:spinner"
-                        class="absolute -right-1 -bottom-1 size-5 animate-spin rounded-full bg-background p-0.5 text-muted-foreground"
+                        class="bg-background text-muted-foreground absolute -right-1 -bottom-1 size-5 animate-spin rounded-full p-0.5"
                     />
                 </div>
                 <div
@@ -127,7 +127,7 @@ const showProgress = $derived(isLoading && !isBackgrounded);
                     {#key quoteIndex}
                         <p
                             in:fade={{ duration: 300 }}
-                            class="text-xs text-muted-foreground"
+                            class="text-muted-foreground text-xs"
                         >
                             {quotes[quoteIndex]}
                         </p>
@@ -137,7 +137,7 @@ const showProgress = $derived(isLoading && !isBackgrounded);
                     class="relative flex shrink-0 flex-wrap items-center justify-center gap-2"
                 >
                     <span
-                        class="flex items-center gap-1.5 rounded-full border bg-background/70 px-2.5 py-1 font-mono text-xs text-muted-foreground backdrop-blur"
+                        class="bg-background/70 text-muted-foreground flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-xs backdrop-blur"
                     >
                         <Icon icon="fa6-regular:clock" class="size-3" />
                         {elapsedLabel}
@@ -146,7 +146,7 @@ const showProgress = $derived(isLoading && !isBackgrounded);
                         <Button
                             variant="outline"
                             size="sm"
-                            class="rounded-full bg-background/70 backdrop-blur"
+                            class="bg-background/70 rounded-full backdrop-blur"
                             onclick={onBackground}
                             title="Keep rendering and notify me when it's done"
                         >
@@ -167,26 +167,26 @@ const showProgress = $derived(isLoading && !isBackgrounded);
                 class="m-auto flex flex-col items-center gap-3 px-4 text-center"
             >
                 <span
-                    class="relative flex size-12 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground/80"
+                    class="bg-muted text-muted-foreground/80 relative flex size-12 shrink-0 items-center justify-center rounded-full"
                 >
                     <Icon icon="fa6-solid:film" class="size-5" />
                     <Icon
                         icon="fa6-solid:spinner"
-                        class="absolute -right-1 -bottom-1 size-4 animate-spin rounded-full bg-background p-0.5 text-muted-foreground"
+                        class="bg-background text-muted-foreground absolute -right-1 -bottom-1 size-4 animate-spin rounded-full p-0.5"
                     />
                 </span>
                 <div class="space-y-1">
                     <p class="text-base font-medium">
                         Rendering in the background
                     </p>
-                    <p class="max-w-sm text-sm text-muted-foreground">
+                    <p class="text-muted-foreground max-w-sm text-sm">
                         You'll get a notification when the video is ready. It
                         keeps going even if you leave this page.
                     </p>
                 </div>
                 <div class="flex flex-wrap items-center justify-center gap-2">
                     <span
-                        class="flex items-center gap-1.5 rounded-full border bg-muted/40 px-2.5 py-1 font-mono text-xs text-muted-foreground"
+                        class="bg-muted/40 text-muted-foreground flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-xs"
                     >
                         <Icon icon="fa6-regular:clock" class="size-3" />
                         {elapsedLabel}
@@ -210,10 +210,10 @@ const showProgress = $derived(isLoading && !isBackgrounded);
             <!-- Failed: surface the reason and offer a retry. -->
             <div
                 in:scale={{ duration: 200, start: 0.98 }}
-                class="m-auto flex w-full max-w-md flex-col items-center gap-4 rounded-2xl border border-destructive/30 bg-destructive/5 p-8 text-center"
+                class="border-destructive/30 bg-destructive/5 m-auto flex w-full max-w-md flex-col items-center gap-4 rounded-2xl border p-8 text-center"
             >
                 <span
-                    class="flex size-12 shrink-0 items-center justify-center rounded-full bg-destructive/10 text-destructive"
+                    class="bg-destructive/10 text-destructive flex size-12 shrink-0 items-center justify-center rounded-full"
                 >
                     <Icon
                         icon="fa6-solid:triangle-exclamation"
@@ -222,7 +222,7 @@ const showProgress = $derived(isLoading && !isBackgrounded);
                 </span>
                 <div class="space-y-1">
                     <p class="text-base font-medium">Generation failed</p>
-                    <p class="text-sm text-muted-foreground">{error}</p>
+                    <p class="text-muted-foreground text-sm">{error}</p>
                 </div>
                 <div class="flex flex-wrap items-center justify-center gap-2">
                     {#if onRetry}

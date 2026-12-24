@@ -22,11 +22,11 @@ async function signIn() {
 >
     <div class="enter flex min-w-0 flex-col gap-6">
         <p class="section-label flex items-center gap-3">
-            <span class="h-px w-8 bg-foreground/40"></span> Your AI workspace
+            <span class="bg-foreground/40 h-px w-8"></span> Your AI workspace
         </p>
         <h1 class="display-title">Less switching.<br>More making.</h1>
         <p
-            class="max-w-lg text-lg leading-relaxed text-muted-foreground sm:text-xl"
+            class="text-muted-foreground max-w-lg text-lg leading-relaxed sm:text-xl"
         >
             Think it through. Give it a shape. Bring it to life. Chat, images
             and video, together in one workspace for your organisation.
@@ -56,14 +56,14 @@ async function signIn() {
             >
         </div>
         <div
-            class="flex flex-wrap gap-x-5 gap-y-2 border-t border-border pt-5 text-xs text-muted-foreground"
+            class="border-border text-muted-foreground flex flex-wrap gap-x-5 gap-y-2 border-t pt-5 text-xs"
         >
             <span>Your work account</span><span>Shared models</span
             ><span>A place to pick up again</span>
         </div>
     </div>
     <figure
-        class="enter relative isolate min-w-0 overflow-hidden rounded-3xl border border-border bg-card"
+        class="enter border-border bg-card relative isolate min-w-0 overflow-hidden rounded-3xl border"
     >
         <ProductArtwork
             scene="workspace"
@@ -74,16 +74,16 @@ async function signIn() {
         >
             <div class="flex flex-wrap items-center justify-between gap-4">
                 <span class="section-label">Workspace layers</span>
-                <span class="font-mono text-xs text-muted-foreground"
+                <span class="text-muted-foreground font-mono text-xs"
                     >FIG. 01</span
                 >
             </div>
             <div class="flex flex-wrap items-end justify-between gap-4">
                 <span
-                    class="min-w-0 max-w-56 text-2xl font-medium leading-tight tracking-tight sm:text-3xl"
+                    class="max-w-56 min-w-0 text-2xl leading-tight font-medium tracking-tight sm:text-3xl"
                     >Keep the idea together.</span
                 >
-                <span class="font-mono text-xs text-muted-foreground"
+                <span class="text-muted-foreground font-mono text-xs"
                     >Lerpz AI / Workspace</span
                 >
             </div>

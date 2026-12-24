@@ -151,7 +151,7 @@ const lastUpdated = $derived.by(() => {
     <h1 class="page-title">Service status</h1>
 
     <div
-        class="flex flex-col gap-4 rounded-2xl border border-border bg-card p-6 sm:flex-row sm:items-center sm:justify-between"
+        class="border-border bg-card flex flex-col gap-4 rounded-2xl border p-6 sm:flex-row sm:items-center sm:justify-between"
     >
         <div class="flex min-w-0 items-center gap-4">
             <span class="relative flex size-3 shrink-0">
@@ -182,7 +182,7 @@ const lastUpdated = $derived.by(() => {
                 >
                     {summary}
                 </h2>
-                <p class="text-sm text-muted-foreground">
+                <p class="text-muted-foreground text-sm">
                     {#if lastUpdated}
                         Last checked {lastUpdated}
                     {:else}
@@ -230,7 +230,7 @@ const lastUpdated = $derived.by(() => {
                 <CardHeader>
                     <div class="mb-3 flex items-center justify-between gap-3">
                         <div
-                            class="flex size-9 items-center justify-center rounded-lg bg-muted text-muted-foreground"
+                            class="bg-muted text-muted-foreground flex size-9 items-center justify-center rounded-lg"
                         >
                             <Icon icon={service.icon} class="size-5" />
                         </div>
@@ -256,7 +256,7 @@ const lastUpdated = $derived.by(() => {
 
     {#if !query.isLoading && !apiUp}
         <p
-            class="rounded-lg border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-destructive"
+            class="border-destructive/30 bg-destructive/10 text-destructive rounded-lg border px-4 py-3 text-sm"
         >
             We couldn't reach the health endpoint. Component statuses may be
             inaccurate.
