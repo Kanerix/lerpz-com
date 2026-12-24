@@ -124,6 +124,7 @@ function handleOpenChange(details: { open: boolean }) {
                     >
                         {#key video.id}
                             <!-- svelte-ignore a11y_media_has_caption -->
+                            <!-- biome-ignore lint/a11y/useMediaCaption: AI-generated videos do not include caption tracks. -->
                             <video
                                 src={video.url}
                                 controls

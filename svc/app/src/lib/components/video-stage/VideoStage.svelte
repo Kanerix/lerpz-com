@@ -249,6 +249,7 @@ const showProgress = $derived(isLoading && !isBackgrounded);
             >
                 <div class="flex w-full items-center justify-center">
                     <!-- svelte-ignore a11y_media_has_caption -->
+                    <!-- biome-ignore lint/a11y/useMediaCaption: AI-generated videos do not include caption tracks. -->
                     <video
                         src={video}
                         controls
