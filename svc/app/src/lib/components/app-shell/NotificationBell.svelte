@@ -160,8 +160,11 @@ function handleSelect(notification: AppNotification) {
                                             {#if !item.read}
                                                 <span
                                                     class="bg-primary size-2 shrink-0 rounded-full"
-                                                    aria-label="Unread"
+                                                    aria-hidden="true"
                                                 ></span>
+                                                <span class="sr-only"
+                                                    >Unread</span
+                                                >
                                             {/if}
                                         </span>
                                         {#if item.body}
