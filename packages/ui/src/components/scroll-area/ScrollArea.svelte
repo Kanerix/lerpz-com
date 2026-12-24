@@ -16,11 +16,9 @@ let {
 </script>
 
 <div data-slot="scroll-area" class={cn("relative overflow-hidden", className)}>
-    <!-- svelte-ignore a11y_no_noninteractive_tabindex (Native scroll viewports need keyboard focus for arrow and page scrolling.) -->
     <div
         bind:this={viewportRef}
         data-slot="scroll-area-viewport"
-        tabindex="0"
         class={cn(
             "focus-visible:outline-ring size-full rounded-[inherit] focus-visible:outline-2 focus-visible:-outline-offset-2",
             orientation === "vertical"
